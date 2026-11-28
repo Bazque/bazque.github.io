@@ -1,0 +1,14 @@
+name: Проверка сайта из-за границы
+on:
+  push:
+    branches: [claude/project-thread-mqe4yy]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://tut-tvoy-aromat.ru/quiz/ http://tut-tvoy-aromat.ru/ http://80.90.189.49/; do
+            echo "== $u"; curl -s -o /dev/null -m 25 -w 'code=%{http_code} connect=%{time_connect} tls=%{time_appconnect} total=%{time_total} size=%{size_download}\n' "$u" || echo "FAIL $?"
+          done
+          for p in 22 80 443; do timeout 10 bash -c "</dev/tcp/80.90.189.49/$p" && echo "tcp $p open" || echo "tcp $p FAIL"; done
+          curl -s ipinfo.io | head -8
