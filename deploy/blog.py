@@ -31,6 +31,21 @@ MONTHS = ["января", "февраля", "марта", "апреля", "ма�
 STATIC_PAGES = [("/", "weekly", "1.0"), ("/blog/", "weekly", "0.8"), ("/quiz/", "monthly", "0.6"),
                 ("/obraz/", "monthly", "0.6"), ("/en/", "monthly", "0.3")]
 
+METRIKA = """<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114928328', 'ym');
+
+    ym(114928328, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114928328" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+"""
+
 ICON = ('<svg viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="1" width="8" height="5" rx="1.5"/>'
         '<path d="M11 8 4 5.5v6L11 9l7 2.5v-6z" stroke-linejoin="round"/><rect x="2" y="9" width="18" height="16" rx="4"/></svg>')
 
@@ -80,7 +95,7 @@ def head(title, desc, url, image, og_type="article", extra=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/blog/blog.css">
-{extra}</head>
+{extra}{METRIKA}</head>
 <body>
 """
 
