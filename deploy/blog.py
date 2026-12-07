@@ -75,7 +75,10 @@ def head(title, desc, url, image, og_type="article", extra=""):
 <meta property="og:description" content="{d}">
 <meta property="og:image" content="{SITE}{image}">
 <meta name="theme-color" content="#F3EBDD">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-120.png" type="image/png" sizes="120x120">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/blog/blog.css">
 {extra}</head>
 <body>
@@ -241,6 +244,30 @@ def build_sitemap(posts):
     (ROOT / "sitemap.xml").write_text(xml, encoding="utf-8")
 
 
+def build_teaser(posts):
+    """Блок «Блог» на главной между <!--BLOG--> и <!--/BLOG--> (три свежие статьи)."""
+    idx = ROOT / "index.html"
+    s = idx.read_text(encoding="utf-8")
+    if "<!--BLOG-->" not in s:
+        return
+    tpl = '<a class="b-card" href="blog/{slug}/"><small>{kicker}</small><b>{title}</b><span>{desc}</span></a>'
+    cards = "".join(tpl.format(slug=p["slug"], kicker=html.escape(p["kicker"]), title=html.escape(p["title"]),
+                               desc=html.escape(p["description"])) for p in posts[:3])
+    block = f"""<!--BLOG-->
+<section class="blog-teaser" id="blog">
+  <div class="wrap">
+    <div class="kicker">Блог</div>
+    <h2>Об ароматах простыми словами</h2>
+    <p class="lead">Как выбрать аромат себе и в подарок, не разбираясь в молекулах и сложных названиях.</p>
+    <div class="b-grid">{cards}</div>
+    <a class="btn btn-ghost" href="blog/">Все статьи</a>
+  </div>
+</section>
+<!--/BLOG-->"""
+    s = re.sub(r"<!--BLOG-->.*?<!--/BLOG-->", lambda m: block, s, flags=re.S)
+    idx.write_text(s, encoding="utf-8")
+
+
 def main():
     posts = [parse(f) for f in sorted(POSTS.glob("*.md"))]
     posts = [p for p in posts if p.get("draft", "").lower() not in ("yes", "да", "true")]
@@ -249,6 +276,7 @@ def main():
         build_post(p, [o for o in posts if o is not p])
     build_index(posts)
     build_sitemap(posts)
+    build_teaser(posts)
     print(f"Готово: статей {len(posts)}, sitemap.xml обновлён.")
 
 
