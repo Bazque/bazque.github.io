@@ -11,12 +11,15 @@
 <link rel="canonical" href="https://tut-tvoy-aromat.ru/">
 <link rel="alternate" hreflang="ru" href="https://tut-tvoy-aromat.ru/">
 <link rel="alternate" hreflang="en" href="https://tut-tvoy-aromat.ru/en/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-120.png" type="image/png" sizes="120x120">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Тут твой аромат">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://tut-tvoy-aromat.ru/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Тут твой аромат", "alternateName": "Tut Tvoy Aromat", "description": "Парфюмерный бутик из Санкт-Петербурга с авторской системой подбора ароматов. Распивы от 2 мл, пробники и миниатюры, полноразмерные флаконы, готовые боксы и новогодние парфюмерные адвенты с доставкой по России.", "url": "https://tut-tvoy-aromat.ru/", "logo": "https://tut-tvoy-aromat.ru/favicon.svg", "image": "https://tut-tvoy-aromat.ru/img/hero-dlya-nego.jpg", "email": "tuttvoyaromat@yandex.ru", "priceRange": "от 290 ₽", "address": {"@type": "PostalAddress", "addressLocality": "Санкт-Петербург", "addressCountry": "RU"}, "areaServed": {"@type": "Country", "name": "Россия"}, "sameAs": ["https://instagram.com/tut_tvoy_aromat", "https://vk.ru/tut_tvoy_aromat", "https://t.me/tut_tvoy_aromat", "https://max.ru/channel_tut_tvoy_aromat"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Тут твой аромат", "alternateName": "Tut Tvoy Aromat", "description": "Парфюмерный бутик из Санкт-Петербурга с авторской системой подбора ароматов. Распивы от 2 мл, пробники и миниатюры, полноразмерные флаконы, готовые боксы и новогодние парфюмерные адвенты с доставкой по России.", "url": "https://tut-tvoy-aromat.ru/", "logo": "https://tut-tvoy-aromat.ru/img/logo-512.png", "image": "https://tut-tvoy-aromat.ru/img/hero-dlya-nego.jpg", "email": "tuttvoyaromat@yandex.ru", "priceRange": "от 290 ₽", "address": {"@type": "PostalAddress", "addressLocality": "Санкт-Петербург", "addressCountry": "RU"}, "areaServed": {"@type": "Country", "name": "Россия"}, "sameAs": ["https://instagram.com/tut_tvoy_aromat", "https://vk.ru/tut_tvoy_aromat", "https://t.me/tut_tvoy_aromat", "https://max.ru/channel_tut_tvoy_aromat"]}</script>
 
 <meta name="theme-color" content="#F3EBDD">
 <style>
@@ -364,6 +367,45 @@ footer .links{display:flex;gap:22px;flex-wrap:wrap}
 footer a{text-decoration:none}
 footer a:hover{color:#fff}
 
+
+/* светлая тема (07.12): белая основа, кремовые акцентные блоки */
+body{background:#fff}
+header{background:rgba(255,255,255,.94)}
+.hero-pics .p2{border-color:#fff}
+.about,.boxes-sec,.anketa,.partners,.contacts,.blog-teaser{background:var(--cream)}
+.advent,.catalog,.tg{background:#fff}
+.about,.advent,.anketa,.catalog,.partners{border-color:var(--line)}
+.pillars li,.nums div{background:#fff}
+.assort a{background:var(--cream);border-color:transparent}
+.trust div,.tg-card{background:var(--cream);border-color:transparent}
+.raspiv{color:var(--ink)}
+.raspiv .kicker,.raspiv .blk{color:var(--choc)}
+.raspiv h2,.raspiv .sub-h,.raspiv .path h3,.path h3,.a-know{color:var(--ink)}
+.raspiv .lead{color:#3b3330}
+.raspiv .a-note{color:var(--brown)}
+.a-know{border-left-color:var(--choc)}
+.raspiv .blk{border-color:var(--line)}
+.raspiv .blk::after{filter:none}
+.r-grid div,.raspiv .r-grid div{background:#fff;border-color:var(--line)}
+.r-grid b,.raspiv .r-grid b{color:var(--choc)}
+.raspiv .btn-main{background:var(--choc);color:#fff}
+.raspiv .btn-ghost{border-color:var(--choc);color:var(--choc)}
+.raspiv .spark,footer .spark{color:var(--beige)}
+footer{background:#fff;color:#5a4d46;border-top:1px solid var(--line)}
+footer .logo{color:var(--ink)}
+footer .lockup i{color:var(--choc)}
+footer a:hover{color:var(--choc)}
+/* блог на главной */
+.blog-teaser .b-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:32px 0 28px}
+.b-card{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:18px;padding:24px;text-decoration:none;color:var(--ink);border:1px solid transparent;transition:border-color .15s,transform .15s}
+.b-card:hover{border-color:var(--choc);transform:translateY(-2px)}
+.b-card small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--choc)}
+.b-card b{font:600 24px/1.15 Cormorant,Georgia,serif}
+.b-card span{font-size:14.5px;color:#5a4d46}
+@media(max-width:860px){.blog-teaser .b-grid{grid-template-columns:1fr}}
+nav a.nav-blog{color:var(--choc);font-weight:700}
+.path{background:#fff;border-color:var(--line)}
+.path p{color:#5a4d46}
 </style>
 </head>
 <body>
@@ -381,7 +423,7 @@ footer a:hover{color:#fff}
       <a href="#catalog">Каталог</a>
       <a href="#partners">Партнёрам</a>
       <a href="#how">Как заказать</a>
-      <a href="blog/">Блог</a>
+      <a class="nav-blog" href="blog/">Блог</a>
     </nav>
     <div class="cmenu">
       <a class="lang" href="en/" lang="en" aria-label="English version">EN</a>
@@ -591,7 +633,7 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section id="boxes">
+<section class="boxes-sec" id="boxes">
   <div class="wrap">
     <div class="blk" data-i="box"><span>02</span>Готовые боксы</div>
     <h2>Наборы на любой случай</h2>
@@ -899,6 +941,18 @@ footer a:hover{color:#fff}
     </div>
   </div>
 </section>
+
+<!--BLOG-->
+<section class="blog-teaser" id="blog">
+  <div class="wrap">
+    <div class="kicker">Блог</div>
+    <h2>Об ароматах простыми словами</h2>
+    <p class="lead">Как выбрать аромат себе и в подарок, не разбираясь в молекулах и сложных названиях.</p>
+    <div class="b-grid"><a class="b-card" href="blog/parfyum-v-podarok-na-novyj-god/"><small>Подарки на Новый год</small><b>Какой парфюм подарить на Новый год, если не знаете вкус человека</b><span>Как подарить аромат на Новый год и не промахнуться: наборы распивов, парфюмерные адвенты и подбор по характеру человека. Подарки от 990 ₽ с доставкой по России.</span></a><a class="b-card" href="blog/parfyumernyj-advent-kalendar/"><small>Новогодний адвент</small><b>Парфюмерный адвент-календарь: как он устроен и кому его подарить</b><span>Новогодний парфюмерный адвент: 7 коробочек, 6 ароматов от 2 мл и подарок. Версии для неё и для него, от 3 350 ₽, доставка по России. Рассказываем, что внутри.</span></a><a class="b-card" href="blog/raspiv-otlivant-miniatyura/"><small>Простыми словами</small><b>Распив, отливант, миниатюра и пробник: в чём разница и что выбрать</b><span>Простыми словами о форматах парфюмерии: что такое распив и отливант, чем они отличаются от миниатюры и пробника, сколько это распылений и как проверить оригинальность.</span></a></div>
+    <a class="btn btn-ghost" href="blog/">Все статьи</a>
+  </div>
+</section>
+<!--/BLOG-->
 
 <section class="tg">
   <div class="wrap">
