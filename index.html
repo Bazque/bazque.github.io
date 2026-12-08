@@ -267,7 +267,55 @@ h1,h2{text-wrap:balance}
 .a-pic{width:100%;height:100%;max-height:520px;object-fit:cover;border-radius:24px;align-self:stretch}
 .g-note{margin-top:22px;color:rgba(255,255,255,.82);font-size:15px;max-width:640px}
 @media(max-width:720px){.g-grid{grid-template-columns:1fr}.g-pic{height:200px}.hero{min-height:auto}}
-@media (prefers-reduced-motion:reduce){.scroll-cue::after{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}.deco-b,.deco-b2,.spark,.blk::after,.hero-pics .p2{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+/* распив-лаборатория */
+.lab-sec .lead{margin-bottom:4px}
+.shelf-wrap{position:relative}
+.shelf{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.shelf>button{flex:0 0 118px;scroll-snap-align:start;border:1.5px solid var(--line);border-radius:18px;background:#fff;padding:12px 8px 10px;cursor:pointer;font:inherit;text-align:center;color:var(--ink);transition:transform .25s,border-color .25s,box-shadow .25s}
+.shelf>button:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(107,46,42,.12)}
+.shelf>button[aria-selected=true]{border-color:var(--choc);box-shadow:0 0 0 2px var(--choc) inset}
+.shelf>button[hidden]{display:none}
+.shelf .th{height:88px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
+.shelf .th img{max-height:88px;max-width:96px;width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
+.shelf .th svg{height:78px}
+.shelf small{display:block;font-size:11px;color:var(--brown);line-height:1.2}
+.shelf b{display:block;font-size:13px;font-weight:600;line-height:1.2}
+.shelf em{display:block;font:600 12px/1.3 Inter,sans-serif;font-style:normal;color:var(--choc);margin-top:4px;font-weight:600}
+.shelf-nav{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--choc);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.shelf-nav.prev{left:-14px}.shelf-nav.next{right:-14px}
+@media(max-width:720px){.shelf-nav{display:none}}
+.lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center;margin-top:14px;background:var(--cream);border-radius:28px;padding:28px}
+.stage{position:relative;height:440px;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 85%,#fff 0,var(--paper) 45%,var(--cream) 100%)}
+.stage .table{position:absolute;left:0;right:0;bottom:0;height:62px;background:linear-gradient(#e9dcc6,#dccab0);border-top:1px solid #d4c0a3}
+#bottle,.ph-bottle{position:absolute;height:230px;width:auto;left:70px;bottom:62px;transform-origin:50% 50%;transition:transform 1s cubic-bezier(.5,0,.2,1),left 1s cubic-bezier(.5,0,.2,1),bottom 1s cubic-bezier(.5,0,.2,1);filter:drop-shadow(0 14px 14px rgba(0,0,0,.18));z-index:2}
+.ph-bottle{width:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;font-size:12px;color:var(--brown)}
+.ph-bottle svg{height:190px}
+#bottle[hidden],.ph-bottle[hidden]{display:none}
+.swap{animation:labpop .45s ease}
+@keyframes labpop{0%{opacity:0;transform:translateY(16px) scale(.94)}100%{opacity:1}}
+#stream{position:absolute;width:5px;border-radius:3px;height:0;z-index:1;background:linear-gradient(var(--liq),var(--liq2));opacity:.85;transition:height .45s linear}
+.atom{position:absolute;right:120px;bottom:62px;width:58px;height:210px;transition:opacity .5s,transform .5s}
+.atom svg{width:100%;height:100%;overflow:visible}
+.atom.gone{opacity:0;transform:translateY(30px)}
+#cap{transition:transform .5s,opacity .5s}.atom.open #cap{transform:translate(28px,-30px) rotate(25deg);opacity:0}
+.ml{position:absolute;right:18px;top:18px;z-index:3;font:600 44px/1 Cormorant,serif;color:var(--choc);text-align:right;background:rgba(255,255,255,.9);padding:10px 16px 8px;border-radius:16px;box-shadow:0 6px 18px rgba(107,46,42,.12);transition:opacity .4s}
+.ml small{display:block;font:500 13px/1.3 Inter,sans-serif;color:var(--brown)}
+.ml.gone{opacity:0}
+.panel .brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--brown);margin-bottom:4px}
+.panel h3{font:600 36px/1.05 Cormorant,serif}
+.panel p{color:#4a3a30;margin:10px 0 18px;font-size:15px}
+.vol{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.vol button{flex:1;min-width:92px;min-height:46px;font:inherit;font-weight:600;padding:10px;border-radius:14px;border:1.5px solid var(--choc);background:#fff;color:var(--choc);cursor:pointer;transition:.2s}
+.vol button[aria-pressed=true]{background:var(--choc);color:#fff}
+.vol button:disabled{opacity:.55;cursor:progress}
+.panel .price{font:600 50px/1 Cormorant,serif;color:var(--ink);min-height:54px;margin-bottom:18px}
+.panel .price small{font:500 14px/1.4 Inter,sans-serif;color:var(--brown);display:block;margin-top:6px}
+.fl{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 14px/1.2 Inter,sans-serif;color:var(--brown)}
+.fl span{display:flex;flex-direction:column}.fl b{font:600 28px/1.05 Cormorant,serif;color:var(--ink);white-space:nowrap}
+.lab-note{margin-top:16px;font-size:14px;color:var(--brown);max-width:720px}
+@media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr);padding:14px;gap:18px}.stage{height:360px}#bottle{height:180px}.ph-bottle svg{height:150px}.atom{right:60px;height:170px;width:48px}.ml{right:10px;top:10px;font-size:30px;padding:8px 12px 6px}.panel h3{font-size:30px}}
+
+@media (prefers-reduced-motion:reduce){#bottle,#stream,#fill,.atom,#cap{transition:none!important}.scroll-cue::after{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}.deco-b,.deco-b2,.spark,.blk::after,.hero-pics .p2{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
 /* catalog */
 .catalog{background:var(--paper);border-top:1px solid var(--line);position:relative}
 .cat-filter{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
@@ -737,7 +785,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
 <section class="anketa raspiv" id="anketa">
   <div class="wrap a-grid">
     <div>
-      <div class="blk" data-i="pick"><span>04</span>Распивы и подбор</div>
+      <div class="blk" data-i="pick"><span>04</span>Подбор аромата</div>
       <h2>Подберём аромат под ваш запрос</h2>
       <p class="lead">Предложим несколько вариантов: распив, миниатюру или полноразмерный флакон, в зависимости от того, что вам ближе. Подбор бесплатный.</p>
       <div class="path">
@@ -760,181 +808,54 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
 </section>
 
 <!--CAT-->
-<section class="catalog" id="catalog">
+<section class="catalog lab-sec" id="catalog">
   <div class="wrap">
-    <div class="kicker">Каталог</div>
-    <h2>Ароматы в наличии</h2>
-    <p class="lead">Нажмите на аромат: внутри описание и цены. Объём уточним перед заказом.</p>
-    <div class="cat-filter" role="group">
+    <div class="blk" data-i="pick"><span>05</span>Распивы</div>
+    <h2>Нальём столько, сколько нужно</h2>
+    <p class="lead">Выберите аромат на полке, потом объём. Мы разливаем из оригинального флакона в атомайзер, и вы сразу видите цену.</p>
+    <div class="cat-filter" id="labf" role="group" aria-label="Фильтр ароматов">
       <button type="button" data-f="all" aria-pressed="true">Все</button>
       <button type="button" data-f="fresh" aria-pressed="false">Свежие</button>
       <button type="button" data-f="warm" aria-pressed="false">Тёплые и сладкие</button>
       <button type="button" data-f="floral" aria-pressed="false">Цветочные и нежные</button>
       <button type="button" data-f="him" aria-pressed="false">Для него и унисекс</button>
     </div>
-    <ul class="cat-list" id="catlist">
-      <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Amouage · <span class="cat-uni">унисекс</span></small>Guidance 46</span><span class="cat-tag">от 1 400 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Глубокий и роскошный нишевый аромат.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 1 400 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Amouage Guidance 46">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Antonio Banderas</small>Her Secret Temptation</span><span class="cat-tag">от 290 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Лёгкий сладкий аромат.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Antonio Banderas Her Secret Temptation">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="him">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Antonio Banderas</small>The Golden Secret</span><span class="cat-tag">от 290 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Свежий мужской аромат на каждый день.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Antonio Banderas The Golden Secret">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="him">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Armaf</small>Club de Nuit Iconic</span><span class="cat-tag">от 290 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Свежий «костюмный» мужской аромат, уверенный.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Armaf Club de Nuit Iconic">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="him">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Bvlgari</small>Tygar</span><span class="cat-tag">от 1 300 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Свежий и дерзкий мужской аромат.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 1 300 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Bvlgari Tygar">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Bybozo</small>Habibi</span><span class="cat-tag">от 590 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Лёгкая пряная вишня с нотами свежести и магнетизма.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 590 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Bybozo Habibi">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="fresh him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Byredo · <span class="cat-uni">унисекс</span></small>Mojave Ghost</span><span class="cat-tag">от 1 790 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Мягкий и воздушный. Близкий к коже и очень роскошный аромат.</p><ul class="cat-prices"><li><span>пробник целиком, 2 мл</span><b>1 790 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Byredo Mojave Ghost">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Carine Roitfeld · <span class="cat-uni">унисекс</span></small>Lawrence</span><span class="cat-tag">от 890 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Интимный и привлекающий внимание аромат с характером.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 890 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Carine Roitfeld Lawrence">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Chanel</small>Coco Mademoiselle</span><span class="cat-tag">от 290 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Элегантная классика на все времена.</p><ul class="cat-prices"><li><span>пробник целиком, 1,4 мл</span><b>290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Chanel Coco Mademoiselle">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Chanel</small>Coco Noir</span><span class="cat-tag">от 790 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Тёмный и элегантный. Вечерний шик.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 790 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Chanel Coco Noir">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Chopard</small>Rose Malaki</span><span class="cat-tag">от 402 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Роскошная роза для особого случая.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 402 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Chopard Rose Malaki">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Coach</small>Floral</span><span class="cat-tag">от 472 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Нежный и романтичный.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 472 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Coach Floral">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="fresh">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>DKNY</small>Be Delicious</span><span class="cat-tag">от 490 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Хрустящее и свежее яблоко, никого не оставит равнодушным.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: DKNY Be Delicious">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="him">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>DKNY</small>Be Delicious Men</span><span class="cat-tag">от 490 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Лёгкий и свежий мужской аромат.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: DKNY Be Delicious Men">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Essential Parfums · <span class="cat-uni">унисекс</span></small>Ambre Latte</span><span class="cat-tag">от 800 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Мягкий и уютный, как плед и горячая кружка какао.</p><ul class="cat-prices"><li><span>пробник целиком, 2 мл</span><b>800 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Essential Parfums Ambre Latte">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Essential Parfums · <span class="cat-uni">унисекс</span></small>Bois Impérial</span><span class="cat-tag">от 573 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Благородный и древесный.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 573 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Essential Parfums Bois Impérial">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="floral him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Ex Nihilo · <span class="cat-uni">унисекс</span></small>Fleur Narcotique</span><span class="cat-tag">от 490 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Светлый и цветочный, кружит голову.</p><ul class="cat-prices"><li><span>пробник целиком, 1,4 мл</span><b>490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Ex Nihilo Fleur Narcotique">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Filippo Sorcinelli · <span class="cat-uni">унисекс</span></small>Ennui Noir</span><span class="cat-tag">от 300 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Тёмный и бархатный, с загадкой.</p><ul class="cat-prices"><li><span>пробник целиком, 1 мл</span><b>300 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Filippo Sorcinelli Ennui Noir">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Filippo Sorcinelli · <span class="cat-uni">унисекс</span></small>Notre-Dame Notte di Natale</span><span class="cat-tag">от 600 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Торжественный и тёплый, как рождественская ночь.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 600 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Filippo Sorcinelli Notre-Dame Notte di Natale">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="floral him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Filippo Sorcinelli · <span class="cat-uni">унисекс</span></small>Quando Rapita in Estasi</span><span class="cat-tag">от 300 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Нежный и чувственный, как момент восторга.</p><ul class="cat-prices"><li><span>пробник целиком, 1 мл</span><b>300 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Filippo Sorcinelli Quando Rapita in Estasi">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Filippo Sorcinelli · <span class="cat-uni">унисекс</span></small>UNUM But Not Today</span><span class="cat-tag">от 600 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Глубокий и задумчивый, для особого настроения.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 600 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Filippo Sorcinelli UNUM But Not Today">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm him">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Giorgio Armani</small>Stronger With You</span><span class="cat-tag">от 590 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Тёплый и сладковатый мужской аромат, мягкий и обаятельный.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 590 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Giorgio Armani Stronger With You">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="him">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Guerlain</small>Homme L&#x27;Eau</span><span class="cat-tag">от 390 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Свежий и лёгкий мужской аромат на каждый день.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 390 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Guerlain Homme L&#x27;Eau">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="fresh him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Jo Malone · <span class="cat-uni">унисекс</span></small>Wood Sage &amp; Sea Salt</span><span class="cat-tag">от 700 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Свежий, как прогулка у моря.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 700 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Jo Malone Wood Sage &amp; Sea Salt">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="fresh him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Juliette Has a Gun · <span class="cat-uni">унисекс</span></small>Not a Perfume Superdose</span><span class="cat-tag">от 400 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Усиленная версия «чистой кожи»: такой же лёгкий, но заметнее и дольше.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 400 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Juliette Has a Gun Not a Perfume Superdose">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Kilian</small>Angels&#x27; Share</span><span class="cat-tag">от 1 200 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Тёплый и праздничный, как десерт зимним вечером в гостях.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 1 200 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Kilian Angels&#x27; Share">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="fresh him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Le Labo · <span class="cat-uni">унисекс</span></small>Another 13</span><span class="cat-tag">от 1 900 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Тихий и очень личный, звучит как ваша кожа.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 1 900 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Le Labo Another 13">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Maison Margiela · <span class="cat-uni">унисекс</span></small>Replica By the Fireplace</span><span class="cat-tag">от 790 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Тёплый и уютный, как вечер у огня в загородном доме.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 790 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Maison Margiela Replica By the Fireplace">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Mancera · <span class="cat-uni">унисекс</span></small>Aoud Café</span><span class="cat-tag">от 490 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Сладкий и уютный, как вечер в любимой кофейне.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Mancera Aoud Café">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Mancera · <span class="cat-uni">унисекс</span></small>Aoud Orchid</span><span class="cat-tag">от 490 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Тёплый, плотный и сладкий. Для холодных вечеров и тех, кто любит заметный шлейф.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Mancera Aoud Orchid">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Montale</small>Roses Musk</span><span class="cat-tag">от 290 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Мягкий, романтичный и уютный.</p><ul class="cat-prices"><li><span>пробник целиком, 1 мл</span><b>290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Montale Roses Musk">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Nasomatto · <span class="cat-uni">унисекс</span></small>Black Afgano</span><span class="cat-tag">от 800 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Тёмный, густой и смелый. Для тех, кто не боится заметного аромата.</p><ul class="cat-prices"><li><span>пробник целиком, 1 мл</span><b>800 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Nasomatto Black Afgano">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="fresh">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>RudRoss</small>Montana</span><span class="cat-tag">от 490 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Спокойный и чистый. Аромат человека, у которого всё в порядке.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: RudRoss Montana">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>RudRoss</small>Vanilla Love</span><span class="cat-tag">от 390 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Сладкий и уютный, как любимый десерт.</p><ul class="cat-prices"><li><span>пробник целиком, 2 мл</span><b>390 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: RudRoss Vanilla Love">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="warm">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Yves Saint Laurent</small>Black Opium</span><span class="cat-tag">от 890 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Сладкий и бодрящий. Для вечера и свиданий.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 890 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Yves Saint Laurent Black Opium">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Zielinski &amp; Rozen</small>Powder</span><span class="cat-tag">от 290 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Мягкий и нежный.</p><ul class="cat-prices"><li><span>пробник целиком, 2 мл</span><b>290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Zielinski &amp; Rozen Powder">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Лэтуаль · Letoile</small>Belochka</span><span class="cat-tag">от 100 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Сочный и нежный цветочно-фруктовый аромат с грушей и красными ягодами.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 100 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Лэтуаль · Letoile Belochka">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Новая Заря · Nouvelle Etoile</small>Злато Скифов · Or des Scythes</span><span class="cat-tag">от 70 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Классика с историей: тёплый, благородный и немного винтажный.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 70 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Новая Заря · Nouvelle Etoile Злато Скифов · Or des Scythes">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Новая Заря · Nouvelle Etoile</small>Красная Москва · Krasnaya Moskva</span><span class="cat-tag">от 70 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Легендарная классика с вековой историей, торжественная и узнаваемая.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 70 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Новая Заря · Nouvelle Etoile Красная Москва · Krasnaya Moskva">Заказать</button></div>
-      </li>
-      <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Новая Заря · Nouvelle Etoile</small>Кузнецкий мост · Kuznetsky Most</span><span class="cat-tag">от 100 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Элегантный цветочный аромат с ирисом и ландышем, немного винтажный.</p><ul class="cat-prices"><li><span>распив от 2 мл</span><b>от 100 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата и нужный объём: Новая Заря · Nouvelle Etoile Кузнецкий мост · Kuznetsky Most">Заказать</button></div>
-      </li>
-    </ul>
-    <div class="cat-more"><button type="button" class="btn btn-ghost" id="catmore" data-more="Показать все ароматы" data-less="Свернуть">Показать все ароматы</button></div>
+    <div class="shelf-wrap">
+      <button type="button" class="shelf-nav prev" aria-label="Листать полку назад">‹</button>
+      <div class="shelf" id="shelf" role="listbox" aria-label="Ароматы в наличии"></div>
+      <button type="button" class="shelf-nav next" aria-label="Листать полку вперёд">›</button>
+    </div>
+    <div class="lab">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="table"></div>
+        <div id="stream"></div>
+        <img id="bottle" alt="">
+        <div class="ph-bottle" id="phb"><svg viewBox="0 0 120 200"><rect x="44" y="6" width="32" height="30" rx="5" fill="#cbb79a"/><rect x="52" y="34" width="16" height="12" fill="#b9a383"/><rect x="14" y="46" width="92" height="148" rx="22" fill="rgba(255,255,255,.75)" stroke="#d9c7ae" stroke-width="3"/><rect x="18" y="96" width="84" height="94" rx="18" fill="var(--liq,#e2bd8a)" opacity=".7"/></svg></div>
+        <div class="atom" id="atom">
+          <svg viewBox="0 0 58 210">
+            <defs>
+              <clipPath id="glass"><rect x="9" y="58" width="40" height="148" rx="12"/></clipPath>
+              <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity=".7"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop id="l1" offset="0" stop-color="#d9a35b"/><stop id="l2" offset="1" stop-color="#9c5a22"/></linearGradient>
+            </defs>
+            <g id="cap"><rect x="20" y="0" width="18" height="16" rx="4" fill="#2b2b2b"/><rect x="25" y="16" width="8" height="10" fill="#9a9a9a"/><rect x="12" y="26" width="34" height="32" rx="6" fill="#c9b08a"/><rect x="12" y="26" width="34" height="32" rx="6" fill="url(#shine)"/></g>
+            <g clip-path="url(#glass)"><rect x="9" y="58" width="40" height="148" fill="rgba(255,255,255,.55)"/><rect id="fill" x="9" y="206" width="40" height="0" fill="url(#liq)"/></g>
+            <rect x="9" y="58" width="40" height="148" rx="12" fill="url(#shine)" stroke="rgba(107,46,42,.35)" stroke-width="1.5"/>
+            <g font-family="Inter,sans-serif" font-size="8" fill="rgba(107,46,42,.6)"><line x1="49" x2="56" y1="148" y2="148" stroke="rgba(107,46,42,.5)"/><text x="58" y="151">2</text><line x1="49" x2="56" y1="70" y2="70" stroke="rgba(107,46,42,.5)"/><text x="58" y="73">5</text></g>
+          </svg>
+        </div>
+        <div class="ml" id="ml">0 мл<small>в атомайзере</small></div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div class="brand" id="pBrand"></div>
+        <h3 id="pName"></h3>
+        <p id="pText"></p>
+        <div class="vol" id="vol"></div>
+        <div class="price" id="price"></div>
+        <button class="btn btn-main js-contact" id="labcta" aria-haspopup="true" aria-expanded="false">Напишите нам в сообщения</button>
+      </div>
+    </div>
+    <p class="lab-note">Цены флаконов меняются у поставщиков, поэтому подтвердим цену перед заказом. Распив можно взять любого объёма от 2 мл: напишите, сколько нужно.</p>
   </div>
 </section>
 
@@ -974,7 +895,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
 <section class="partners" id="partners">
   <div class="wrap p-grid">
     <div>
-      <div class="blk" data-i="part"><span>05</span>Партнёрам: брендам и дистрибьюторам</div>
+      <div class="blk" data-i="part"><span>06</span>Партнёрам: брендам и дистрибьюторам</div>
       <h2>Знакомим людей с ароматами</h2>
       <p class="lead">«Тут твой аромат» собирает ароматы в подарочные адвенты и боксы. Человек несколько дней слушает аромат на себе (2 мл — это около 40 распылений), а понравившийся покупает полным флаконом.</p>
       <div class="nums">
@@ -1112,6 +1033,75 @@ for(let i=0;i<n;i++){const e=document.createElement('span');e.className='spark s
 const side=(i+si)%2,x=(m?.5:1.5)+((si*37+i*53)%(m?3:5)),y=6+((i*83+si*29)%86),sz=10+((i*7+si*5)%9);
 e.style.cssText=(side?'right:':'left:')+x+'%;top:'+y+'%;--sz:'+sz+'px;animation-delay:'+(((i*1.3+si*.7)%4.5).toFixed(1))+'s';sec.appendChild(e)}})
 const h=document.querySelector('.hero');if(h)[[30,'left:4%;top:55%',13],[31,'right:5%;top:48%',16],[32,'left:30%;top:4%',10],[33,'right:30%;bottom:6%',12]].forEach(([k,pos,sz])=>{const e=document.createElement('span');e.className='spark sp-l';e.setAttribute('aria-hidden','true');e.innerHTML=st;e.style.cssText=pos+';--sz:'+sz+'px;animation-delay:'+(k%5*.9)+'s';h.appendChild(e)})})();
+</script>
+<script>/* распив-лаборатория */
+const LAB=[{"b":"Amouage","n":"Guidance 46","g":"warm him uni","d":"Глубокий и роскошный нишевый аромат.","u":true,"img":"guidance","k":"r","p2":1400,"f":[[100,35530]],"c":["#d9a35b","#8a4a1a"]},{"b":"Antonio Banderas","n":"Her Secret Temptation","g":"floral","d":"Лёгкий сладкий аромат.","u":false,"img":"","k":"r","p2":290,"p5":390,"f":[[80,2100]],"c":["#f0c2c6","#c0707f"]},{"b":"Antonio Banderas","n":"The Golden Secret","g":"him","d":"Свежий мужской аромат на каждый день.","u":false,"img":"","k":"r","p2":290,"p5":490,"f":[[50,2560],[100,2250]],"c":["#efe0b0","#c49a4a"]},{"b":"Armaf","n":"Club de Nuit Iconic","g":"him","d":"Свежий «костюмный» мужской аромат, уверенный.","u":false,"img":"","k":"r","p2":290,"p5":490,"f":[[30,2110],[200,10550]],"c":["#efe0b0","#c49a4a"]},{"b":"Bvlgari","n":"Tygar","g":"him","d":"Свежий и дерзкий мужской аромат.","u":false,"img":"tygar","k":"r","p2":1300,"p5":3490,"f":[[60,31860]],"c":["#efe0b0","#c49a4a"]},{"b":"Bybozo","n":"Habibi","g":"warm","d":"Лёгкая пряная вишня с нотами свежести и магнетизма.","u":false,"img":"habibi","k":"r","p2":590,"p5":1190,"f":[[18,3220],[75,10200]],"c":["#eaa0a8","#a23a4a"]},{"b":"Byredo","n":"Mojave Ghost","g":"fresh him uni","d":"Мягкий и воздушный. Близкий к коже и очень роскошный аромат.","u":true,"img":"mojave","k":"p","pp":1790,"pl":"2 мл","f":[[50,12230],[100,17750]],"c":["#f2e7bf","#cdb063"]},{"b":"Carine Roitfeld","n":"Lawrence","g":"warm him uni","d":"Интимный и привлекающий внимание аромат с характером.","u":true,"img":"lawrence","k":"r","p2":890,"p5":1990,"f":[[90,5260]],"c":["#d9a35b","#8a4a1a"]},{"b":"Chanel","n":"Coco Mademoiselle","g":"floral","d":"Элегантная классика на все времена.","u":false,"img":"mademoiselle","k":"p","pp":290,"pl":"1,4 мл","f":[[35,11270],[100,24070]],"c":["#f0c2c6","#c0707f"]},{"b":"Chanel","n":"Coco Noir","g":"warm","d":"Тёмный и элегантный. Вечерний шик.","u":false,"img":"coconoir","k":"r","p2":790,"p5":1490,"f":[[50,13160],[100,17740]],"c":["#d7a15a","#7a4515"]},{"b":"Chopard","n":"Rose Malaki","g":"floral","d":"Роскошная роза для особого случая.","u":false,"img":"malaki","k":"r","p2":402,"f":[[80,6280]],"c":["#f0c2c6","#c0707f"]},{"b":"Coach","n":"Floral","g":"floral","d":"Нежный и романтичный.","u":false,"img":"coach","k":"r","p2":472,"f":[[30,3010],[50,4190],[90,5710]],"c":["#f0c2c6","#c0707f"]},{"b":"DKNY","n":"Be Delicious","g":"fresh","d":"Хрустящее и свежее яблоко, никого не оставит равнодушным.","u":false,"img":"","k":"r","p2":490,"p5":990,"f":[[30,3090],[50,4500],[100,4590]],"c":["#f2e7bf","#cdb063"]},{"b":"DKNY","n":"Be Delicious Men","g":"him","d":"Лёгкий и свежий мужской аромат.","u":false,"img":"","k":"r","p2":490,"p5":990,"c":["#efe0b0","#c49a4a"]},{"b":"Essential Parfums","n":"Ambre Latte","g":"warm him uni","d":"Мягкий и уютный, как плед и горячая кружка какао.","u":true,"img":"ambrelatte","k":"p","pp":800,"pl":"2 мл","f":[[100,13090]],"c":["#d9a35b","#8a4a1a"]},{"b":"Essential Parfums","n":"Bois Impérial","g":"him uni","d":"Благородный и древесный.","u":true,"img":"bois-imperial","k":"r","p2":573,"f":[[100,10350]],"c":["#efe0b0","#c49a4a"]},{"b":"Ex Nihilo","n":"Fleur Narcotique","g":"floral him uni","d":"Светлый и цветочный, кружит голову.","u":true,"img":"fleur","k":"p","pp":490,"pl":"1,4 мл","f":[[50,14150],[100,17200]],"c":["#f0c2c6","#c0707f"]},{"b":"Filippo Sorcinelli","n":"Ennui Noir","g":"warm him uni","d":"Тёмный и бархатный, с загадкой.","u":true,"img":"ennui","k":"p","pp":300,"pl":"1 мл","f":[[100,16370]],"c":["#d9a35b","#8a4a1a"]},{"b":"Filippo Sorcinelli","n":"Notre-Dame Notte di Natale","g":"warm him uni","d":"Торжественный и тёплый, как рождественская ночь.","u":true,"img":"sorc-natale","k":"r","p2":600,"c":["#d9a35b","#8a4a1a"]},{"b":"Filippo Sorcinelli","n":"Quando Rapita in Estasi","g":"floral him uni","d":"Нежный и чувственный, как момент восторга.","u":true,"img":"quando","k":"p","pp":300,"pl":"1 мл","c":["#f0c2c6","#c0707f"]},{"b":"Filippo Sorcinelli","n":"UNUM But Not Today","g":"warm him uni","d":"Глубокий и задумчивый, для особого настроения.","u":true,"img":"sorc-bnt","k":"r","p2":600,"f":[[100,17530]],"c":["#d9a35b","#8a4a1a"]},{"b":"Giorgio Armani","n":"Stronger With You","g":"warm him","d":"Тёплый и сладковатый мужской аромат, мягкий и обаятельный.","u":false,"img":"stronger","k":"r","p2":590,"f":[[30,4600],[50,5270],[100,6760]],"c":["#d9a35b","#8a4a1a"]},{"b":"Guerlain","n":"Homme L'Eau","g":"him","d":"Свежий и лёгкий мужской аромат на каждый день.","u":false,"img":"guerlain","k":"r","p2":390,"p5":690,"c":["#efe0b0","#c49a4a"]},{"b":"Jo Malone","n":"Wood Sage & Sea Salt","g":"fresh him uni","d":"Свежий, как прогулка у моря.","u":true,"img":"woodsage","k":"r","p2":700,"f":[[30,5160],[50,7700],[100,10290]],"c":["#f2e7bf","#cdb063"]},{"b":"Juliette Has a Gun","n":"Not a Perfume Superdose","g":"fresh him uni","d":"Усиленная версия «чистой кожи»: такой же лёгкий, но заметнее и дольше.","u":true,"img":"superdose","k":"r","p2":400,"f":[[50,5220],[100,6300]],"c":["#f2e7bf","#cdb063"]},{"b":"Kilian","n":"Angels' Share","g":"warm","d":"Тёплый и праздничный, как десерт зимним вечером в гостях.","u":false,"img":"angels","k":"r","p2":1200,"p5":2690,"f":[[30,13090],[50,18260],[100,27640]],"c":["#d9a35b","#8a4a1a"]},{"b":"Le Labo","n":"Another 13","g":"fresh him uni","d":"Тихий и очень личный, звучит как ваша кожа.","u":true,"img":"another13","k":"r","p2":1900,"f":[[15,13160],[50,25870],[100,36140]],"c":["#f2e7bf","#cdb063"]},{"b":"Maison Margiela","n":"Replica By the Fireplace","g":"warm him uni","d":"Тёплый и уютный, как вечер у огня в загородном доме.","u":true,"img":"fireplace","k":"r","p2":790,"p5":1490,"f":[[30,7220],[100,9700]],"c":["#d9a35b","#8a4a1a"]},{"b":"Mancera","n":"Aoud Café","g":"warm him uni","d":"Сладкий и уютный, как вечер в любимой кофейне.","u":true,"img":"aoudcafe","k":"r","p2":490,"p5":990,"f":[[60,5830],[120,8600]],"c":["#d9a35b","#8a4a1a"]},{"b":"Mancera","n":"Aoud Orchid","g":"warm him uni","d":"Тёплый, плотный и сладкий. Для холодных вечеров и тех, кто любит заметный шлейф.","u":true,"img":"aoudorchid","k":"r","p2":490,"p5":990,"f":[[60,5610],[120,6940]],"c":["#d9a35b","#8a4a1a"]},{"b":"Montale","n":"Roses Musk","g":"floral","d":"Мягкий, романтичный и уютный.","u":false,"img":"rosesmusk","k":"p","pp":290,"pl":"1 мл","f":[[20,2950],[50,5780],[100,7420]],"c":["#f0c2c6","#c0707f"]},{"b":"Nasomatto","n":"Black Afgano","g":"warm him uni","d":"Тёмный, густой и смелый. Для тех, кто не боится заметного аромата.","u":true,"img":"afgano","k":"p","pp":800,"pl":"1 мл","f":[[30,11990]],"c":["#8a5a2a","#3a2210"]},{"b":"RudRoss","n":"Montana","g":"fresh","d":"Спокойный и чистый. Аромат человека, у которого всё в порядке.","u":false,"img":"montana","k":"r","p2":490,"p5":790,"f":[[95,7270]],"c":["#f2e7bf","#cdb063"]},{"b":"RudRoss","n":"Vanilla Love","g":"warm","d":"Сладкий и уютный, как любимый десерт.","u":false,"img":"vanillalove","k":"p","pp":390,"pl":"2 мл","f":[[95,7270]],"c":["#d9a35b","#8a4a1a"]},{"b":"Yves Saint Laurent","n":"Black Opium","g":"warm","d":"Сладкий и бодрящий. Для вечера и свиданий.","u":false,"img":"blackopium","k":"r","p2":890,"p5":1990,"f":[[30,5980],[50,8090],[90,11830]],"c":["#d8a3bd","#6a2c4f"]},{"b":"Zielinski & Rozen","n":"Powder","g":"floral","d":"Мягкий и нежный.","u":false,"img":"","k":"p","pp":290,"pl":"2 мл","c":["#f0c2c6","#c0707f"]},{"b":"Лэтуаль · Letoile","n":"Belochka","g":"floral","d":"Сочный и нежный цветочно-фруктовый аромат с грушей и красными ягодами.","u":false,"img":"","k":"r","p2":100,"f":[[50,4170]],"c":["#f0c2c6","#c0707f"]},{"b":"Новая Заря · Nouvelle Etoile","n":"Злато Скифов · Or des Scythes","g":"floral","d":"Классика с историей: тёплый, благородный и немного винтажный.","u":false,"img":"zlato","k":"r","p2":70,"c":["#f0c2c6","#c0707f"]},{"b":"Новая Заря · Nouvelle Etoile","n":"Красная Москва · Krasnaya Moskva","g":"floral","d":"Легендарная классика с вековой историей, торжественная и узнаваемая.","u":false,"img":"krasmoskva","k":"r","p2":70,"c":["#f0c2c6","#c0707f"]},{"b":"Новая Заря · Nouvelle Etoile","n":"Кузнецкий мост · Kuznetsky Most","g":"floral","d":"Элегантный цветочный аромат с ирисом и ландышем, немного винтажный.","u":false,"img":"","k":"r","p2":100,"c":["#f0c2c6","#c0707f"]}];
+{
+const $l=s=>document.querySelector(s);
+const shelf=$l('#shelf');if(shelf){
+const bottle=$l('#bottle'),phb=$l('#phb'),stream=$l('#stream'),fill=$l('#fill'),stage=$l('#stage'),atom=$l('#atom'),mlb=$l('#ml'),price=$l('#price'),vol=$l('#vol'),cta=$l('#labcta');
+const fmt=n=>n.toLocaleString('ru-RU').replace(/\s/g,' ')+' ₽';
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=null,busy=false,chosen=null;
+const phSvg='<svg viewBox="0 0 120 200" aria-hidden="true"><rect x="44" y="6" width="32" height="30" rx="5" fill="#cbb79a"/><rect x="14" y="46" width="92" height="148" rx="22" fill="#fff" stroke="#d9c7ae" stroke-width="3"/><rect x="18" y="110" width="84" height="80" rx="18" fill="#e9d3b0"/></svg>';
+shelf.innerHTML=LAB.map((a,i)=>`<button type="button" role="option" aria-selected="false" data-i="${i}" data-g="${esc(a.g)}"><span class="th">${a.img?`<img src="img/fl/${esc(a.img)}.webp" alt="" loading="lazy">`:phSvg}</span><small>${esc(a.b)}</small><b>${esc(a.n)}</b><em>${a.k==='r'?'от '+fmt(a.p2):fmt(a.pp)}</em></button>`).join('');
+const btns=[...shelf.children];
+document.querySelectorAll('#labf button').forEach(f=>f.addEventListener('click',()=>{
+ document.querySelectorAll('#labf button').forEach(x=>x.setAttribute('aria-pressed',x===f));
+ btns.forEach(b=>b.hidden=f.dataset.f!=='all'&&!b.dataset.g.split(' ').includes(f.dataset.f));shelf.scrollTo({left:0,behavior:'smooth'})}));
+document.querySelectorAll('.shelf-nav').forEach(n=>n.addEventListener('click',()=>shelf.scrollBy({left:(n.classList.contains('next')?1:-1)*shelf.clientWidth*.8,behavior:'smooth'})));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fig=()=>cur.img?bottle:phb;
+const setFill=(ml,d)=>{const h=(ml/5)*148*.92;fill.style.transition=`y ${d}s linear,height ${d}s linear`;fill.setAttribute('y',206-h);fill.setAttribute('height',h);fill.style.y=(206-h)+'px';fill.style.height=h+'px'};
+const reset=()=>{[bottle,phb].forEach(e=>{e.style.transform='';e.style.left='';e.style.bottom=''});stream.style.height='0';atom.classList.remove('gone','open');mlb.classList.remove('gone')};
+const lock=on=>vol.querySelectorAll('button').forEach(b=>b.disabled=on);
+const name=()=>cur.b+' '+cur.n;
+const msg=()=>{if(!cur)return'';
+ if(chosen===2)return`Здравствуйте! Хочу распив ${name()}, 2 мл, ${fmt(cur.p2)}.`;
+ if(chosen===5)return`Здравствуйте! Хочу распив ${name()}, 5 мл${cur.p5?', '+fmt(cur.p5):''}.`;
+ if(chosen==='p')return`Здравствуйте! Хочу оригинальный пробник ${name()}, ${cur.pl}, ${fmt(cur.pp)}.`;
+ if(chosen==='full')return`Здравствуйте! Хочу полноразмерный флакон ${name()}. Подскажите, пожалуйста, какой объём есть в наличии?`;
+ return`Здравствуйте! Хочу заказать ${name()}. Подскажите, пожалуйста, какие есть объёмы?`};
+cta.dataset.msg=msg();
+function pick(i){if(busy)return;cur=LAB[i];chosen=null;
+ btns.forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));
+ reset();setFill(0,.3);
+ bottle.hidden=!cur.img;phb.hidden=!!cur.img;
+ const f=fig();f.classList.remove('swap');void f.offsetWidth;f.classList.add('swap');
+ if(cur.img){bottle.src=`img/fl/${cur.img}.webp`;bottle.alt=`${name()}, оригинальный флакон`}
+ $l('#l1').setAttribute('stop-color',cur.c[0]);$l('#l2').setAttribute('stop-color',cur.c[1]);
+ stream.style.setProperty('--liq',cur.c[0]);stream.style.setProperty('--liq2',cur.c[1]);phb.style.setProperty('--liq',cur.c[0]);
+ $l('#pBrand').textContent=cur.b+(cur.u?' · унисекс':'');$l('#pName').textContent=cur.n;$l('#pText').textContent=cur.d;
+ const opts=cur.k==='r'?[['2','2 мл'],['5','5 мл'],['full','Флакон']]:[['p','Пробник '+cur.pl],['full','Флакон']];
+ vol.innerHTML=opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="false">${esc(t)}</button>`).join('');
+ vol.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>go(b)));
+ if(cur.k==='p'){atom.classList.add('gone');mlb.classList.add('gone')}
+ mlb.innerHTML='0 мл<small>в атомайзере</small>';
+ price.innerHTML='&nbsp;<small>Выберите объём</small>';cta.dataset.msg=msg()}
+async function go(btn){if(busy||!cur)return;busy=true;const v=btn.dataset.v;chosen=v==='2'?2:v==='5'?5:v;cta.dataset.msg=msg();
+ vol.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn));lock(true);
+ price.innerHTML='&nbsp;<small>Наливаем…</small>';reset();setFill(0,.25);
+ {const sr=stage.getBoundingClientRect();if(sr.top<70||sr.top>innerHeight*.5)scrollBy({top:sr.top-80,behavior:'smooth'})}
+ if(v==='full'||v==='p'){atom.classList.add('gone');mlb.classList.add('gone');const f=fig();
+  f.style.left=((stage.clientWidth-f.offsetWidth)/2)+'px';f.style.transform='scale(1.12)';
+  if(v==='p')price.innerHTML=`${fmt(cur.pp)}<small>Оригинальный заводской пробник, ${esc(cur.pl)}</small>`;
+  else price.innerHTML=cur.f?`<span class="fl">${cur.f.map(([m,p])=>`<span>${m} мл<b>${fmt(p)}</b></span>`).join('')}</span><small>Оригинальный полноразмерный флакон. Цену подтвердим перед заказом</small>`:'Цена по запросу<small>Оригинальный полноразмерный флакон</small>';
+  await wait(800);busy=false;lock(false);return}
+ const n=chosen,f=fig();atom.classList.add('open');await wait(350);
+ const S=stage.getBoundingClientRect(),T=atom.getBoundingClientRect(),h=f.offsetHeight,w=f.offsetWidth,ang=118,rad=ang*Math.PI/180,r=h/2;
+ const tx=T.left-S.left+T.width/2,ty=T.top-S.top+20,cx=tx-Math.sin(rad)*r,cy=ty+Math.cos(rad)*r;
+ f.style.left=(cx-w/2)+'px';f.style.bottom=(S.height-(cy+h/2))+'px';f.style.transform=`rotate(${ang}deg)`;
+ await wait(1000);stream.style.left=(tx-2)+'px';stream.style.top=ty+'px';stream.style.height=(T.top-S.top+58-ty)+'px';await wait(300);
+ const d=n===2?1.6:3.2;setFill(n,d);const t0=performance.now();
+ (function tick(t){const k=Math.min(1,(t-t0)/(d*1000));mlb.innerHTML=(k*n).toFixed(1).replace('.',',')+' мл<small>в атомайзере</small>';if(k<1)requestAnimationFrame(tick)})(t0);
+ await wait(d*1000);stream.style.height='0';
+ price.innerHTML=n===2?`${fmt(cur.p2)}<small>Распив 2 мл в атомайзере</small>`:(cur.p5?`${fmt(cur.p5)}<small>Распив 5 мл в атомайзере</small>`:'Цена по запросу<small>Распив 5 мл: напишите нам, посчитаем</small>');
+ await wait(300);atom.classList.remove('open');f.style.left='';f.style.bottom='';f.style.transform='';
+ await wait(1000);busy=false;lock(false)}
+btns.forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.i)));
+const start=LAB.findIndex(a=>a.n==='Aoud Café');pick(start<0?0:start);
+}}
+
 </script>
 </body>
 </html>
