@@ -177,7 +177,18 @@ button.btn{font-family:inherit;line-height:inherit}
 .bx-side .box2{max-width:440px;margin:0 auto}
 .bx-photo{display:block;width:100%;border-radius:20px;aspect-ratio:4/3;object-fit:cover;margin-top:18px}
 .box{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:6px 20px}
+details.box{display:block;padding:0}
+details.box summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto 22px;gap:4px 16px;align-items:center;padding:18px 0}
+details.box summary::-webkit-details-marker{display:none}
+details.box summary h3{font-size:24px}
+details.box summary .price{font-size:24px}
+details.box .chev{width:10px;height:10px;border-right:2px solid var(--choc);border-bottom:2px solid var(--choc);transform:rotate(45deg);transition:transform .25s;justify-self:center;margin-top:-4px}
+details.box[open] .chev{transform:rotate(-135deg);margin-top:4px}
+details.box .box-b{display:grid;gap:8px;padding:0 0 20px}
+details.box .box-b .btn{justify-self:start;margin-top:6px}
+@media(max-width:860px){.bx-photo{display:none}details.box summary h3,details.box summary .price{font-size:21px}}
 .box:first-child{padding-top:0}
+details.box:first-child summary{padding-top:0}
 .box h3{font-size:26px}
 .box p{grid-column:1/-1;font-size:15px;color:#4a403b}
 .box .comp{grid-column:1/-1;font-size:13.5px;color:var(--brown)}
@@ -788,36 +799,46 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
         <img class="bx-photo" src="img/boksy-firmennye.jpg" alt="Кремовые коробки с шоколадной лентой и роллеры с ароматами" loading="lazy">
       </div>
       <div>
-        <div class="box">
-          <h3>«Осень в Петербурге»</h3><div class="price">1 790 ₽<s>1 870 ₽</s></div>
-          <p>Когда сыро, темно в пять вечера и хочется завернуться в плед. Тёплые и сладкие ароматы.</p>
-          <div class="comp">Mancera Aoud Café · Mancera Aoud Orchid · YSL Black Opium</div>
-          <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Осень в Петербурге» за 1 790 ₽.">Хочу этот бокс</button>
-        </div>
-        <div class="box">
-          <h3>«Я знаю себе цену»</h3><div class="price">2 090 ₽<s>2 170 ₽</s></div>
-          <p>На свидание и ужин, когда хочется, чтобы на вас оборачивались. Тёмные, магнетичные ароматы.</p>
-          <div class="comp">Chanel Coco Noir · Mancera Aoud Orchid · Carine Roitfeld Lawrence. С заводским пробником Chanel Les Exclusifs 1932: 2 490 ₽</div>
-          <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Я знаю себе цену» за 2 090 ₽.">Хочу этот бокс</button>
-        </div>
-        <div class="box">
-          <h3>«Подозрительно всё в порядке»</h3><div class="price">1 090 ₽<s>1 380 ₽</s></div>
-          <p>Чистые и спокойные ароматы на каждый день. Для тех, кому говорят: «Чем от вас всегда так приятно пахнет?».</p>
-          <div class="comp">RudRoss Montana · DKNY Be Delicious · Juliette Has a Gun Not a Perfume Superdose</div>
-          <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Подозрительно всё в порядке» за 1 090 ₽.">Хочу этот бокс</button>
-        </div>
-        <div class="box">
-          <h3>«Для него»</h3><div class="price">990 ₽<s>1 170 ₽</s></div>
-          <p>Подарок мужчине, чтобы точно угодить. Свежие и понятные ароматы.</p>
-          <div class="comp">Armaf Club de Nuit Iconic · DKNY Be Delicious Men · Guerlain Homme L'Eau. Премиум с Bvlgari Tygar: 2 090 ₽</div>
-          <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Для него» за 990 ₽.">Хочу этот бокс</button>
-        </div>
-        <div class="box">
-          <h3>«Не могу решить»</h3><div class="price">1 890 ₽<s>2 260 ₽</s></div>
-          <p>Подарок, когда не знаете, что любит человек: по одному аромату из четырёх настроений.</p>
-          <div class="comp">DKNY Be Delicious · RudRoss Montana · Mancera Aoud Café · Chanel Coco Noir</div>
-          <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Не могу решить» за 1 890 ₽.">Хочу этот бокс</button>
-        </div>
+        <details class="box" name="bx" open>
+          <summary><h3>«Осень в Петербурге»</h3><div class="price">1 790 ₽<s>1 870 ₽</s></div><i class="chev" aria-hidden="true"></i></summary>
+          <div class="box-b">
+            <p>Когда сыро, темно в пять вечера и хочется завернуться в плед. Тёплые и сладкие ароматы.</p>
+            <div class="comp">Mancera Aoud Café · Mancera Aoud Orchid · YSL Black Opium</div>
+            <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Осень в Петербурге» за 1 790 ₽.">Хочу этот бокс</button>
+          </div>
+        </details>
+        <details class="box" name="bx">
+          <summary><h3>«Я знаю себе цену»</h3><div class="price">2 090 ₽<s>2 170 ₽</s></div><i class="chev" aria-hidden="true"></i></summary>
+          <div class="box-b">
+            <p>На свидание и ужин, когда хочется, чтобы на вас оборачивались. Тёмные, магнетичные ароматы.</p>
+            <div class="comp">Chanel Coco Noir · Mancera Aoud Orchid · Carine Roitfeld Lawrence. С заводским пробником Chanel Les Exclusifs 1932: 2 490 ₽</div>
+            <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Я знаю себе цену» за 2 090 ₽.">Хочу этот бокс</button>
+          </div>
+        </details>
+        <details class="box" name="bx">
+          <summary><h3>«Подозрительно всё в порядке»</h3><div class="price">1 090 ₽<s>1 380 ₽</s></div><i class="chev" aria-hidden="true"></i></summary>
+          <div class="box-b">
+            <p>Чистые и спокойные ароматы на каждый день. Для тех, кому говорят: «Чем от вас всегда так приятно пахнет?».</p>
+            <div class="comp">RudRoss Montana · DKNY Be Delicious · Juliette Has a Gun Not a Perfume Superdose</div>
+            <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Подозрительно всё в порядке» за 1 090 ₽.">Хочу этот бокс</button>
+          </div>
+        </details>
+        <details class="box" name="bx">
+          <summary><h3>«Для него»</h3><div class="price">990 ₽<s>1 170 ₽</s></div><i class="chev" aria-hidden="true"></i></summary>
+          <div class="box-b">
+            <p>Подарок мужчине, чтобы точно угодить. Свежие и понятные ароматы.</p>
+            <div class="comp">Armaf Club de Nuit Iconic · DKNY Be Delicious Men · Guerlain Homme L'Eau. Премиум с Bvlgari Tygar: 2 090 ₽</div>
+            <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Для него» за 990 ₽.">Хочу этот бокс</button>
+          </div>
+        </details>
+        <details class="box" name="bx">
+          <summary><h3>«Не могу решить»</h3><div class="price">1 890 ₽<s>2 260 ₽</s></div><i class="chev" aria-hidden="true"></i></summary>
+          <div class="box-b">
+            <p>Подарок, когда не знаете, что любит человек: по одному аромату из четырёх настроений.</p>
+            <div class="comp">DKNY Be Delicious · RudRoss Montana · Mancera Aoud Café · Chanel Coco Noir</div>
+            <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Не могу решить» за 1 890 ₽.">Хочу этот бокс</button>
+          </div>
+        </details>
         <div class="box box-personal">
           <h3>Персональный бокс</h3><div class="price">цена зависит от состава</div>
           <p>Расскажите, что вам нравится, или сыграйте в одну из наших игр ниже, и мы соберём бокс из ароматов под ваш вкус.</p>
