@@ -378,6 +378,11 @@ footer.has-sp{overflow:hidden}
 @media(max-width:700px){.c-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.c-grid{grid-template-columns:1fr}}
 .cmenu{position:relative}
+.cpop-msg{margin:4px 4px 8px;padding:12px;background:var(--cream);border-radius:12px}
+.cpop-msg small{display:block;font-size:12.5px;color:var(--brown);line-height:1.4}
+.cpop-msg p{margin:8px 0 10px;font-size:14px;line-height:1.45;color:var(--ink);background:#fff;border-radius:10px;padding:10px 12px;border:1px dashed var(--beige)}
+.cpop-msg button{font:inherit;font-size:13.5px;font-weight:600;color:var(--choc);background:none;border:1.5px solid var(--choc);border-radius:999px;padding:7px 14px;cursor:pointer}
+.box-order{grid-column:1/-1;justify-self:start;width:auto;margin-top:14px;padding:10px 16px;font-size:14px}
 .cpop{position:fixed;left:16px;top:16px;width:300px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(60,30,20,.22);padding:8px;z-index:40}
 .cpop a{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;text-decoration:none;color:var(--ink)}
 .cpop a:hover,.cpop a:focus-visible{background:var(--cream)}
@@ -674,26 +679,31 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
           <h3>«Осень в Петербурге»</h3><div class="price">1 790 ₽<s>1 870 ₽</s></div>
           <p>Когда сыро, темно в пять вечера и хочется завернуться в плед. Тёплые и сладкие ароматы.</p>
           <div class="comp">Mancera Aoud Café · Mancera Aoud Orchid · YSL Black Opium</div>
+          <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Осень в Петербурге» за 1 790 ₽.">Хочу этот бокс</button>
         </div>
         <div class="box">
           <h3>«Я знаю себе цену»</h3><div class="price">2 090 ₽<s>2 170 ₽</s></div>
           <p>На свидание и ужин, когда хочется, чтобы на вас оборачивались. Тёмные, магнетичные ароматы.</p>
           <div class="comp">Chanel Coco Noir · Mancera Aoud Orchid · Carine Roitfeld Lawrence. С заводским пробником Chanel Les Exclusifs 1932: 2 490 ₽</div>
+          <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Я знаю себе цену» за 2 090 ₽.">Хочу этот бокс</button>
         </div>
         <div class="box">
           <h3>«Подозрительно всё в порядке»</h3><div class="price">1 090 ₽<s>1 380 ₽</s></div>
           <p>Чистые и спокойные ароматы на каждый день. Для тех, кому говорят: «Чем от вас всегда так приятно пахнет?».</p>
           <div class="comp">RudRoss Montana · DKNY Be Delicious · Juliette Has a Gun Not a Perfume Superdose</div>
+          <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Подозрительно всё в порядке» за 1 090 ₽.">Хочу этот бокс</button>
         </div>
         <div class="box">
           <h3>«Для него»</h3><div class="price">990 ₽<s>1 170 ₽</s></div>
           <p>Подарок мужчине, чтобы точно угодить. Свежие и понятные ароматы.</p>
           <div class="comp">Armaf Club de Nuit Iconic · DKNY Be Delicious Men · Guerlain Homme L'Eau. Премиум с Bvlgari Tygar: 2 090 ₽</div>
+          <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Для него» за 990 ₽.">Хочу этот бокс</button>
         </div>
         <div class="box">
           <h3>«Не могу решить»</h3><div class="price">1 890 ₽<s>2 260 ₽</s></div>
           <p>Подарок, когда не знаете, что любит человек: по одному аромату из четырёх настроений.</p>
           <div class="comp">DKNY Be Delicious · RudRoss Montana · Mancera Aoud Café · Chanel Coco Noir</div>
+          <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Не могу решить» за 1 890 ₽.">Хочу этот бокс</button>
         </div>
         <div class="box box-personal">
           <h3>Персональный бокс</h3><div class="price">цена зависит от состава</div>
@@ -1036,6 +1046,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
 
       <div class="cpop" id="cpop" role="menu" hidden>
   <p class="cpop-hint" id="cpop-hint" hidden></p>
+  <div class="cpop-msg" id="cpop-msg" hidden><small>Мы уже написали сообщение за вас. Нажмите на удобный канал: текст скопируется, останется вставить его и отправить.</small><p id="cpop-text"></p><button type="button" id="cpop-copy">Скопировать текст</button></div>
         <a href="https://ig.me/m/tut_tvoy_aromat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><b>Директ Instagram</b><small>@tut_tvoy_aromat</small></span></a>
         <a href="https://vk.ru/tut_tvoy_aromat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7 9c.3 3.6 2.2 6 5.3 6v-2.3c1.2.1 2.1 1 2.5 2.3H17c-.5-1.8-1.7-2.9-2.6-3.3.9-.6 1.9-1.7 2.2-3.7h-1.8c-.4 1.5-1.5 2.6-2.5 2.7V9h-1.8v5c-1.3-.3-2.6-1.8-2.7-5z"/></svg><span><b>ВКонтакте</b><small>vk.ru/tut_tvoy_aromat</small></span></a>
         <a href="https://t.me/tut_tvoy_aromat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg><span><b>Telegram</b><small>t.me/tut_tvoy_aromat</small></span></a>
@@ -1064,10 +1075,21 @@ const place=t=>{const r=t.getBoundingClientRect(),w=cp.offsetWidth,h=cp.offsetHe
  let x=Math.min(Math.max(16,r.right-w),vw-w-16);if(r.width>w)x=Math.min(Math.max(16,r.left+(r.width-w)/2),vw-w-16);
  let y=r.bottom+10;if(y+h>vh-12&&r.top-h-10>12)y=r.top-h-10;if(y+h>vh-12)y=Math.max(12,vh-h-12);
  cp.style.left=x+'px';cp.style.top=y+'px'};
+const cpMsg=document.getElementById('cpop-msg'),cpText=document.getElementById('cpop-text'),cpCopy=document.getElementById('cpop-copy'),cpMail=cp.querySelector('a[href^="mailto:"]');let curMsg='';
+const msgFor=t=>{if(t.dataset.msg)return t.dataset.msg;
+ const card=t.closest('.advent .card');if(card){const h=card.querySelector('h3'),pr=card.querySelector('.price'),v=card.querySelector('.choose button[aria-pressed="true"]'),who=t.closest('#v-nego')?'для него':'для неё';
+  return 'Здравствуйте! Хочу заказать адвент '+who+' «'+h.textContent.replace(/\s+/g,' ').trim()+'»'+(v?', '+v.textContent.trim():'')+(pr?', '+pr.textContent.trim().replace(/ /g,'\u00a0'):'')+'.'}
+ const it=t.closest('.cat-item');if(it){const n=it.querySelector('.cat-name'),b=n.querySelector('small');const brand=b?b.textContent.split('·')[0].trim():'';const name=[...n.childNodes].filter(x=>x!==b).map(x=>x.textContent).join('').trim();
+  return 'Здравствуйте! Хочу заказать '+brand+' '+name+'. Подскажите, пожалуйста, какие есть объёмы и цены?'}
+ return ''};
+const copyTxt=async x=>{try{await navigator.clipboard.writeText(x);return true}catch(e){try{const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();return true}catch(_){return false}}};
+const setMsg=m=>{curMsg=m;cpMsg.hidden=!m;cpText.textContent=m;cpCopy.textContent='Скопировать текст';if(cpMail)cpMail.href='mailto:tuttvoyaromat@yandex.ru'+(m?'?subject='+encodeURIComponent('Заказ с сайта')+'&body='+encodeURIComponent(m):'')};
+cpCopy.addEventListener('click',async e=>{e.stopPropagation();if(await copyTxt(curMsg)){cpCopy.textContent='Скопировано ✓'}});
+cp.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(curMsg&&!a.href.startsWith('mailto:'))copyTxt(curMsg)}));
 document.querySelectorAll('.js-contact').forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();
  if(cur===t){close();return}
  if(cur)cur.setAttribute('aria-expanded',false);
- const hv=t.dataset.hint||'';hint.textContent=hv;hint.hidden=!hv;cp.hidden=false;place(t);cur=t;t.setAttribute('aria-expanded',true)}));
+ const mv=msgFor(t);setMsg(mv);const hv=mv?'':(t.dataset.hint||'');hint.textContent=hv;hint.hidden=!hv;cp.hidden=false;place(t);cur=t;t.setAttribute('aria-expanded',true)}));
 document.addEventListener('click',e=>{if(!cp.hidden&&!cp.contains(e.target))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 addEventListener('scroll',()=>{if(cur)place(cur)},{passive:true});addEventListener('resize',()=>{if(cur)place(cur)});
