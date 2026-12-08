@@ -127,6 +127,7 @@ nav a:hover{color:var(--choc)}
 .inside b{display:block;font-family:Cormorant,serif;font-size:30px;color:var(--choc);line-height:1}
 .inside span{font-size:14px;color:#4a403b}
 @media(max-width:760px){.inside{grid-template-columns:1fr 1fr}.adv-top{grid-template-columns:1fr}}
+.tabs-wrap{text-align:center;margin:44px 0 8px}.tabs-t{font:italic 400 clamp(24px,2.8vw,32px)/1.1 Cormorant,Georgia,serif;color:var(--choc);margin:0 0 14px}
 .tabs{display:inline-flex;background:var(--cream);border-radius:999px;padding:5px;gap:4px}
 .tabs button{font:600 15px Inter,sans-serif;border:0;background:none;padding:11px 22px;border-radius:999px;cursor:pointer;color:#5a4d46}
 .tabs button[aria-selected=true]{background:var(--choc);color:#fff}
@@ -605,10 +606,6 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
         <h2>Новогодний парфюмерный адвент</h2>
         <p class="lead">Семь дней, семь коробочек. Две версии: розовая для неё и чёрная для него. Открываете по одной коробочке в день и слушаете каждый аромат на себе.</p>
       </div>
-      <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-tab="neyo">Для неё</button>
-        <button role="tab" aria-selected="false" data-tab="nego">Для него</button>
-      </div>
     </div>
 
     <div class="adv-open">
@@ -636,6 +633,13 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
       <div><b>Коробка</b><span>с магнитной крышкой остаётся для вашего гардероба</span></div>
     </div>
 
+    <div class="tabs-wrap">
+      <p class="tabs-t">Наполнение адвентов</p>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="neyo">Для неё</button>
+        <button role="tab" aria-selected="false" data-tab="nego">Для него</button>
+      </div>
+    </div>
     <!-- ДЛЯ НЕЁ -->
     <p class="swipe" aria-hidden="true">Листайте <span>→</span></p>
     <div class="variants" id="v-neyo">
