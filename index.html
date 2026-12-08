@@ -1203,5 +1203,6 @@ bs.forEach(b=>{b.addEventListener('click',()=>set(b,!b.classList.contains('open'
  if(hover){b.addEventListener('mouseenter',()=>set(b,true));b.addEventListener('mouseleave',()=>set(b,false))}});
 })();
 </script>
+<script>(function(){var k='y:'+location.pathname;addEventListener('pagehide',function(){try{sessionStorage.setItem(k,scrollY)}catch(e){}});var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var y=null;try{y=sessionStorage.getItem(k)}catch(e){}if(y&&n&&n.type==='back_forward'){var go=function(){scrollTo({top:+y,behavior:'instant'})};addEventListener('load',function(){go();setTimeout(go,300)})}var b=document.querySelector('a.back');if(b)b.addEventListener('click',function(e){try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}})})();</script>
 </body>
 </html>
