@@ -243,7 +243,31 @@ h1,h2{text-wrap:balance}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.in{opacity:1;transform:none}
 .hero-pics .p2{animation:floaty 8s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.deco-b,.deco-b2,.spark,.blk::after,.hero-pics .p2{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+/* v2: чёткие блоки, игры, переходы */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .35s ease both}::view-transition-new(root){animation:vt-in .45s ease both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-12px)}}@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
+.hero{min-height:calc(100svh - 70px);display:flex;align-items:center}
+.scroll-cue{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:14px;color:var(--brown);text-decoration:none}
+.scroll-cue::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(4px) rotate(45deg)}}
+.igry{background:var(--choc);color:#fff}
+.igry h2,.igry .blk{color:#fff}.igry .lead{color:rgba(255,255,255,.82)}
+.g-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.g-card{display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:24px;overflow:hidden;text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.g-card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 24px 50px rgba(0,0,0,.28)}
+.g-pic{height:260px;overflow:hidden;background:var(--cream);display:flex;align-items:flex-start;justify-content:center}
+.g-pic img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s ease}
+.g-card:hover .g-pic img{transform:scale(1.05)}
+.g-txt{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.g-txt small{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brown)}
+.g-txt h3{font:600 30px/1.05 Cormorant,serif;color:var(--choc)}
+.g-txt p{font-size:15px;color:#4a403b;flex:1}
+.g-go{align-self:flex-start;margin-top:8px;background:var(--choc);color:#fff;font-weight:600;padding:11px 20px;border-radius:999px}
+.a-pic{width:100%;height:100%;max-height:520px;object-fit:cover;border-radius:24px;align-self:stretch}
+.g-note{margin-top:22px;color:rgba(255,255,255,.82);font-size:15px;max-width:640px}
+@media(max-width:720px){.g-grid{grid-template-columns:1fr}.g-pic{height:200px}.hero{min-height:auto}}
+@media (prefers-reduced-motion:reduce){.scroll-cue::after{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}.deco-b,.deco-b2,.spark,.blk::after,.hero-pics .p2{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
 /* catalog */
 .catalog{background:var(--paper);border-top:1px solid var(--line);position:relative}
 .cat-filter{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
@@ -432,11 +456,11 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
     <nav>
       <a href="#advent">Адвенты</a>
       <a href="#boxes">Боксы</a>
-      <a href="#anketa">Подбор аромата</a>
-      <a href="#catalog">Каталог</a>
+      <a href="#igry">Игры</a>
+      <a href="#catalog">Распивы</a>
+      <a class="nav-blog" href="blog/">Блог</a>
       <a href="#partners">Партнёрам</a>
       <a href="#how">Как заказать</a>
-      <a class="nav-blog" href="blog/">Блог</a>
     </nav>
     <div class="cmenu">
       <a class="lang" href="en/" lang="en" aria-label="English version">EN</a>
@@ -452,21 +476,13 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
     <div>
       <div class="kicker">Парфюмерный бутик · Санкт-Петербург<br>Доставка по всей России</div>
       <h1>Найдём аромат,<br class="mbr"> который <em>звучит<br class="mbr"> как&nbsp;вы</em></h1>
-      <ul class="assort">
-        <li><a href="#raspiv">Распивы от 2 мл</a></li>
-        <li><a href="#raspiv">Пробники и миниатюры</a></li>
-        <li><a href="#raspiv">Полноразмерные флаконы</a></li>
-        <li><a href="#anketa">Персональные боксы</a></li>
-        <li><a href="#advent">Адвенты для неё и для него</a></li>
-      </ul>
-      <p class="lead">Парфюмерия от доступной до нишевой. Полноразмерные флаконы продаём по ценам ниже, чем в сетевых магазинах, а персональный бокс соберём по анкете из 5 вопросов.</p>
+      <p class="lead">Парфюмерия от доступной до нишевой. Полноразмерные флаконы продаём по ценам ниже, чем в сетевых магазинах, а персональный бокс соберём под ваш вкус или по результату нашей игры.</p>
       <div class="ctas">
-        <a class="btn btn-main" href="#anketa">
+        <button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z" stroke-linejoin="round"/></svg>
-          Подобрать аромат</a>
-        <a class="btn btn-ghost" href="#advent">Подобрать адвент</a>
-        <a class="btn btn-ghost" href="#boxes">Подобрать бокс</a>
+          Напишите нам в сообщения</button>
       </div>
+      <a class="scroll-cue" href="#advent">Листайте: адвенты, боксы, игры и распивы</a>
     </div>
     <div class="hero-pics">
       <img class="p1" src="img/hero-dlya-nego.jpg" alt="Открытый адвент для него: письмо под крышкой и семь пронумерованных коробочек">
@@ -681,18 +697,37 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
         </div>
         <div class="box box-personal">
           <h3>Персональный бокс</h3><div class="price">цена зависит от состава</div>
-          <p>Ответьте на 5 вопросов о том, что вам нравится, и мы соберём бокс из ароматов под ваш вкус.</p>
-          <div class="comp"><a class="btn btn-main" href="#anketa">Пройти анкету</a></div>
+          <p>Расскажите, что вам нравится, или сыграйте в одну из наших игр ниже, и мы соберём бокс из ароматов под ваш вкус.</p>
+          <div class="comp"><a class="btn btn-main" href="#igry">К играм</a></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<section class="igry" id="igry">
+  <div class="wrap">
+    <div class="blk" data-i="pick"><span>03</span>Игры</div>
+    <h2>Поиграйте, а мы подберём аромат</h2>
+    <p class="lead">Две короткие игры для тех, кто не хочет разбираться в нотах и названиях. Выберите ту, что больше по душе. Каждая занимает 1–2 минуты и работает прямо в телефоне.</p>
+    <div class="g-grid">
+      <a class="g-card" href="quiz/">
+        <div class="g-pic"><img src="img/igra-portret.jpg" alt="Карточки парфюмерных портретов: «Подозрительно всё в порядке», «Белая рубашка на ветру», «Плед, и никуда не надо»" loading="lazy"></div>
+        <div class="g-txt"><small>7 вопросов · 2 минуты</small><h3>Парфюмерный портрет</h3><p>Вопросы о привычках, воспоминаниях и о том, что лежит у вас в сумке. В конце получите свою карточку-портрет и три аромата, которые стоит послушать.</p><span class="g-go">Играть</span></div>
+      </a>
+      <a class="g-card" href="obraz/">
+        <div class="g-pic"><img src="img/igra-obraz.jpg" alt="Экран игры: персонажи «Она» и «Он», которых можно одеть" loading="lazy"></div>
+        <div class="g-txt"><small>для творческих · 2 минуты</small><h3>Соберите образ персонажу</h3><p>Оденьте героя из нашего гардероба, отправьте его на свидание, в театр или на дачу, и мы подберём три аромата под этот образ.</p><span class="g-go">Играть</span></div>
+      </a>
+    </div>
+    <p class="g-note">В конце игры вы получите код. Напишите нам этот код в сообщения, и мы подберём пробники под ваш результат.</p>
+  </div>
+</section>
+
 <section class="anketa raspiv" id="anketa">
   <div class="wrap a-grid">
     <div>
-      <div class="blk" data-i="pick"><span>03</span>Подбор аромата</div>
+      <div class="blk" data-i="pick"><span>04</span>Распивы и подбор</div>
       <h2>Подберём аромат под ваш запрос</h2>
       <p class="lead">Предложим несколько вариантов: распив, миниатюру или полноразмерный флакон, в зависимости от того, что вам ближе. Подбор бесплатный.</p>
       <div class="path">
@@ -700,24 +735,8 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
         <p>Напишите название или опишите аромат своими словами. Укажите нужный объём или сумму, в которую хотите уложиться, и мы предложим варианты.</p>
         <button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Напишите название аромата или опишите его, укажите объём или бюджет">Написать нам</button>
       </div>
-      <div class="path">
-        <h3>Не знаете, что выбрать?</h3>
-        <p>Ответьте на 5 вопросов анкеты и укажите бюджет. Отправьте ответы туда, где вам удобно: в Instagram, ВКонтакте, Telegram, MAX или на почту. Мы подберём несколько вариантов.</p>
-        <div class="a-btns">
-          <button class="btn btn-main" id="copyq" type="button">Скопировать вопросы</button>
-          <button class="btn btn-ghost js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Вставьте вопросы, допишите ответы и отправьте нам">Отправить ответы</button>
-        </div>
-      </div>
-      <p class="a-note">Сайт не сохраняет ваши ответы. Вы отправляете их нам сами, в обычной переписке.</p>
     </div>
-    <ol class="a-list" id="qlist">
-      <li><h3>Где вам хорошо?</h3><p>Можно выбрать несколько.</p><ul><li>кофейня с выпечкой и корицей</li><li>лес после дождя</li><li>море, соль, белая рубашка</li><li>вечерний бар, бархат, свечи</li><li>сад с цветами весной</li></ul></li>
-      <li><h3>Какой аромат вы уже любили или любите?</h3><p>Название или просто запомнившийся запах на ком-то.</p></li>
-      <li><h3>Какие запахи точно не ваши?</h3><p>Например: сладкое, пудра, табак, «бабушкины» цветы, резкая свежесть.</p></li>
-      <li><h3>Куда будете носить?</h3><ul><li>каждый день и на работу</li><li>на свидания и вечером</li><li>хочу «свой» аромат на всё</li><li>это подарок: кому и какой это человек?</li></ul></li>
-      <li><h3>Что хочется, чтобы думали о вас, когда вы проходите мимо?</h3><ul><li>«какой чистый и свежий аромат»</li><li>«хочу узнать, кто это»</li><li>«рядом с этим человеком спокойно и уютно»</li><li>«этот человек знает себе цену»</li></ul></li>
-      <li class="a-budget"><h3>Ваш бюджет</h3><p>Примерная сумма, на которую рассчитываете: на распивы, бокс или полноразмерный флакон.</p></li>
-    </ol>
+    <img class="a-pic" src="img/g-atomaizer.jpg" alt="Распив аромата в атомайзер" loading="lazy">
   </div>
   <div class="wrap">
     <h3 class="sub-h">Форматы и цены</h3>
@@ -911,10 +930,41 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
 
 <!--/CAT-->
 
+
+<!--BLOG-->
+<section class="blog-teaser" id="blog">
+  <div class="wrap">
+    <div class="kicker">Блог</div>
+    <h2>Об ароматах простыми словами</h2>
+    <p class="lead">Как выбрать аромат себе и в подарок, не разбираясь в молекулах и сложных названиях.</p>
+    <div class="b-grid"><a class="b-card" href="blog/parfyum-v-podarok-na-novyj-god/"><small>Подарки на Новый год</small><b>Какой парфюм подарить на Новый год, если не знаете вкус человека</b><span>Как подарить аромат на Новый год и не промахнуться: наборы распивов, парфюмерные адвенты и подбор по характеру человека. Подарки от 990 ₽ с доставкой по России.</span></a><a class="b-card" href="blog/parfyumernyj-advent-kalendar/"><small>Новогодний адвент</small><b>Парфюмерный адвент-календарь: как он устроен и кому его подарить</b><span>Новогодний парфюмерный адвент: 7 коробочек, 6 ароматов от 2 мл и подарок. Версии для неё и для него, от 3 350 ₽, доставка по России. Рассказываем, что внутри.</span></a><a class="b-card" href="blog/raspiv-otlivant-miniatyura/"><small>Простыми словами</small><b>Распив, отливант, миниатюра и пробник: в чём разница и что выбрать</b><span>Простыми словами о форматах парфюмерии: что такое распив и отливант, чем они отличаются от миниатюры и пробника, сколько это распылений и как проверить оригинальность.</span></a></div>
+    <a class="btn btn-ghost" href="blog/">Все статьи</a>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">Как заказать</div>
+    <h2>Четыре шага до вашего аромата</h2>
+    <div class="steps">
+      <div><h3>Напишите нам</h3><p>Куда удобно: директ Instagram, ВКонтакте, Telegram или почта (<a href="#contacts">все контакты</a>). Расскажите, что выбрали или для кого ищете подарок.</p></div>
+      <div><h3>Подберём бесплатно</h3><p>Зададим пару вопросов о вкусе и настроении и предложим варианты.</p></div>
+      <div><h3>Упакуем как подарок</h3><p>Коробка, лента, тишью и пупырка с сердечками. Можно сразу дарить.</p></div>
+      <div><h3>Доставим</h3><p>Лично по договорённости в Санкт-Петербурге. По России сервисами доставки: СДЭК, Яндекс Доставка, 5Post, Почта России, а также через Ozon и Wildberries.</p></div>
+    </div>
+    <div class="trust">
+      <div><h3>Только оригиналы</h3><p>Работаем только с оригинальными ароматами во всех форматах: от полноразмерных флаконов до распивов в наших адвентах и боксах.</p></div>
+      <div><h3>Расскажем просто</h3><p>Рассказываем об ароматах легко и понятно: какое у аромата настроение, как он раскрывается на коже и с чем его носить.</p></div>
+    </div>
+  </div>
+</section>
+
+<!--/BLOG-->
+
 <section class="partners" id="partners">
   <div class="wrap p-grid">
     <div>
-      <div class="blk" data-i="part"><span>04</span>Партнёрам: брендам и дистрибьюторам</div>
+      <div class="blk" data-i="part"><span>05</span>Партнёрам: брендам и дистрибьюторам</div>
       <h2>Знакомим людей с ароматами</h2>
       <p class="lead">«Тут твой аромат» собирает ароматы в подарочные адвенты и боксы. Человек несколько дней слушает аромат на себе (2 мл — это около 40 распылений), а понравившийся покупает полным флаконом.</p>
       <div class="nums">
@@ -937,35 +987,6 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
     </div>
   </div>
 </section>
-
-<section id="how">
-  <div class="wrap">
-    <div class="kicker">Как заказать</div>
-    <h2>Четыре шага до вашего аромата</h2>
-    <div class="steps">
-      <div><h3>Напишите нам</h3><p>Куда удобно: директ Instagram, ВКонтакте, Telegram или почта (<a href="#contacts">все контакты</a>). Расскажите, что выбрали или для кого ищете подарок.</p></div>
-      <div><h3>Подберём бесплатно</h3><p>Зададим пару вопросов о вкусе и настроении и предложим варианты.</p></div>
-      <div><h3>Упакуем как подарок</h3><p>Коробка, лента, тишью и пупырка с сердечками. Можно сразу дарить.</p></div>
-      <div><h3>Доставим</h3><p>Лично по договорённости в Санкт-Петербурге. По России сервисами доставки: СДЭК, Яндекс Доставка, 5Post, Почта России, а также через Ozon и Wildberries.</p></div>
-    </div>
-    <div class="trust">
-      <div><h3>Только оригиналы</h3><p>Работаем только с оригинальными ароматами во всех форматах: от полноразмерных флаконов до распивов в наших адвентах и боксах.</p></div>
-      <div><h3>Расскажем просто</h3><p>Рассказываем об ароматах легко и понятно: какое у аромата настроение, как он раскрывается на коже и с чем его носить.</p></div>
-    </div>
-  </div>
-</section>
-
-<!--BLOG-->
-<section class="blog-teaser" id="blog">
-  <div class="wrap">
-    <div class="kicker">Блог</div>
-    <h2>Об ароматах простыми словами</h2>
-    <p class="lead">Как выбрать аромат себе и в подарок, не разбираясь в молекулах и сложных названиях.</p>
-    <div class="b-grid"><a class="b-card" href="blog/parfyum-v-podarok-na-novyj-god/"><small>Подарки на Новый год</small><b>Какой парфюм подарить на Новый год, если не знаете вкус человека</b><span>Как подарить аромат на Новый год и не промахнуться: наборы распивов, парфюмерные адвенты и подбор по характеру человека. Подарки от 990 ₽ с доставкой по России.</span></a><a class="b-card" href="blog/parfyumernyj-advent-kalendar/"><small>Новогодний адвент</small><b>Парфюмерный адвент-календарь: как он устроен и кому его подарить</b><span>Новогодний парфюмерный адвент: 7 коробочек, 6 ароматов от 2 мл и подарок. Версии для неё и для него, от 3 350 ₽, доставка по России. Рассказываем, что внутри.</span></a><a class="b-card" href="blog/raspiv-otlivant-miniatyura/"><small>Простыми словами</small><b>Распив, отливант, миниатюра и пробник: в чём разница и что выбрать</b><span>Простыми словами о форматах парфюмерии: что такое распив и отливант, чем они отличаются от миниатюры и пробника, сколько это распылений и как проверить оригинальность.</span></a></div>
-    <a class="btn btn-ghost" href="blog/">Все статьи</a>
-  </div>
-</section>
-<!--/BLOG-->
 
 <section class="tg">
   <div class="wrap">
@@ -1052,7 +1073,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 addEventListener('scroll',()=>{if(cur)place(cur)},{passive:true});addEventListener('resize',()=>{if(cur)place(cur)});
 const cq=document.getElementById('copyq');if(cq){const qt="Анкета подбора «Тут твой аромат»\n\n1. Где вам хорошо? (Можно выбрать несколько.)\n— кофейня с выпечкой и корицей\n— лес после дождя\n— море, соль, белая рубашка\n— вечерний бар, бархат, свечи\n— сад с цветами весной\nОтвет: \n\n2. Какой аромат вы уже любили или любите? (Название или просто запомнившийся запах на ком-то.)\nОтвет: \n\n3. Какие запахи точно не ваши? (Например: сладкое, пудра, табак, «бабушкины» цветы, резкая свежесть.)\nОтвет: \n\n4. Куда будете носить?\n— каждый день и на работу\n— на свидания и вечером\n— хочу «свой» аромат на всё\n— это подарок: кому и какой это человек?\nОтвет: \n\n5. Что хочется, чтобы думали о вас, когда вы проходите мимо?\n— «какой чистый и свежий аромат»\n— «хочу узнать, кто это»\n— «рядом с этим человеком спокойно и уютно»\n— «этот человек знает себе цену»\nОтвет: \n\nВаш бюджет (на распивы, бокс или флакон): ";cq.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(qt)}catch(e){const t=document.createElement('textarea');t.value=qt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}const o=cq.textContent;cq.textContent='Скопировано ✓';setTimeout(()=>cq.textContent=o,2200)})}
 document.documentElement.classList.add('js');
-(()=>{const sel='.card,.box,.path,.a-list>li,.gallery figure,.steps>div,.trust>div,.c-card,.cat-item,.p-list li,.nums>div,.r-grid>div,.inside>div';
+(()=>{const sel='.card,.box,.path,.a-list>li,.gallery figure,.steps>div,.trust>div,.c-card,.cat-item,.p-list li,.nums>div,.r-grid>div,.inside>div,.g-card,.b-card';
 const els=document.querySelectorAll(sel);if(!('IntersectionObserver' in window)){return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
 els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('rv');io.observe(el)})})();
