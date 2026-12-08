@@ -101,16 +101,27 @@ nav a:hover{color:var(--choc)}
 .advent{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .adv-top{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:28px}
 .badge{display:inline-block;background:var(--rose);color:var(--choc);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:16px}
-.adv-open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;margin:34px 0 44px}
-.adv-open .inside{grid-template-columns:1fr 1fr;margin:0}
-.boxshow{position:relative;margin:0;aspect-ratio:1440/1480;border-radius:22px;overflow:hidden;background:#F5EEE4;cursor:pointer;box-shadow:0 18px 50px -24px rgba(107,46,42,.35)}
-.boxshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease,transform .9s cubic-bezier(.2,.7,.2,1);transform:scale(1.015)}
-.boxshow img.on{opacity:1;transform:scale(1)}
-.boxshow figcaption{position:absolute;left:16px;bottom:14px;background:rgba(251,247,240,.92);color:var(--choc);font-size:13px;padding:7px 12px;border-radius:99px;pointer-events:none}
-.boxshow .dots{position:absolute;right:16px;bottom:18px;display:flex;gap:6px}
-.boxshow .dots i{width:7px;height:7px;border-radius:50%;background:rgba(107,46,42,.25);transition:background .3s}
-.boxshow .dots i.on{background:var(--choc)}
-@media(max-width:760px){.adv-open{grid-template-columns:1fr;gap:20px}}
+.adv-open{margin:40px 0 46px;text-align:center}
+.adv-open .ao-t{font:italic 400 clamp(26px,3.2vw,36px)/1.1 Cormorant,Georgia,serif;color:var(--choc);margin:0}
+.adv-open .ao-t b{font-style:normal;font-weight:600}
+.adv-open .ao-s{font-size:14px;color:var(--brown);margin:6px 0 0}
+.ao-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,3vw,48px);max-width:1040px;margin:0 auto}
+.box2{position:relative;margin:0;aspect-ratio:776/800;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.box2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 14px rgba(90,50,30,.22)) drop-shadow(12px 26px 26px rgba(90,50,30,.32));transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.box2 .op{opacity:0;transform:translateY(8px) scale(.985)}
+.box2.open .op{opacity:1;transform:none}
+.box2.open .cl{opacity:0}
+.box2:not(.open):hover .cl{transform:translateY(-6px) rotate(-1deg)}
+.box2 .hint{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);display:inline-flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .35s,transform .5s;pointer-events:none;white-space:nowrap}
+.box2 .hint span{background:var(--choc);color:#fff;font:600 14px/1 Inter,sans-serif;padding:12px 20px;border-radius:99px;box-shadow:0 10px 24px -10px rgba(107,46,42,.6);animation:hintp 2.4s ease-in-out infinite}
+.box2 .hint i{font-style:normal;color:var(--choc);font-size:20px;animation:hintb 2.4s ease-in-out infinite}
+.box2.open .hint{opacity:0;transform:translate(-50%,-20%)}
+.box2 figcaption{position:absolute;left:0;right:0;bottom:-34px;font:italic 400 22px Cormorant,Georgia,serif;color:var(--choc)}
+.box2:focus-visible .cl,.box2:focus-visible .op{outline:2px solid var(--choc);outline-offset:4px}
+@keyframes hintp{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes hintb{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.box2 .hint b{font-weight:600}.box2 .hint .sm{display:none}
+@media(max-width:760px){.box2 .hint{top:28%}.box2 .hint .lg{display:none}.box2 .hint .sm{display:inline}.box2 .hint span{font-size:12px;padding:9px 13px}.adv-open .ao-t{font-size:22px}.box2 figcaption{bottom:-28px}.adv-open .ao-s{font-size:13px}.box2 figcaption{font-size:18px}}
 .inside{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 44px}
 .inside div{background:var(--cream);border-radius:14px;padding:18px}
 .inside b{display:block;font-family:Cormorant,serif;font-size:30px;color:var(--choc);line-height:1}
@@ -594,18 +605,28 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
     </div>
 
     <div class="adv-open">
-      <figure class="boxshow" id="boxshow" tabindex="0" aria-label="Адвент для неё: коробка открывается">
-        <img class="on" src="img/box/neyo-1.webp" alt="Закрытый адвент для неё: розовая коробка с бордовой наклейкой" width="720" height="740">
-        <img src="img/box/neyo-3.webp" alt="Адвент для неё открыт: семь коробочек с номерами" width="720" height="740" loading="lazy">
-        <figcaption id="boxcap">Наведите, чтобы открыть</figcaption>
-        <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
-      </figure>
-      <div class="inside">
+      <p class="ao-t">Узнайте, что внутри: <b>нажмите на адвент</b></p>
+      <p class="ao-s">Семь коробочек, по одной на каждый день до праздника</p>
+      <div class="ao-grid">
+        <figure class="box2" tabindex="0" role="button" aria-pressed="false" aria-label="Открыть адвент для неё">
+          <img class="cl" src="img/box/neyo-1.webp" alt="Закрытый адвент для неё: розовая коробка с бордовой наклейкой" width="776" height="800">
+          <img class="op" src="img/box/neyo-3.webp" alt="Адвент для неё открыт: семь коробочек с номерами" width="776" height="800" loading="lazy">
+          <div class="hint" aria-hidden="true"><span><b class="lg">Нажмите, чтобы открыть</b><b class="sm">Открыть</b></span><i>↓</i></div>
+          <figcaption>для неё</figcaption>
+        </figure>
+        <figure class="box2" tabindex="0" role="button" aria-pressed="false" aria-label="Открыть адвент для него">
+          <img class="cl" src="img/box/nego-1.webp" alt="Закрытый адвент для него: чёрная коробка с красной наклейкой" width="776" height="800">
+          <img class="op" src="img/box/nego-3.webp" alt="Адвент для него открыт: семь чёрных коробочек с номерами" width="776" height="800" loading="lazy">
+          <div class="hint" aria-hidden="true"><span><b class="lg">Нажмите, чтобы открыть</b><b class="sm">Открыть</b></span><i>↓</i></div>
+          <figcaption>для него</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="inside">
       <div><b>6</b><span>ароматов от 2 мл</span></div>
       <div><b>7-я</b><span>коробочка с подарком</span></div>
       <div><b>Карточка</b><span>к каждому аромату: образ, с чем можно наслаивать, как наносить</span></div>
       <div><b>Коробка</b><span>с магнитной крышкой остаётся для вашего гардероба</span></div>
-    </div>
     </div>
 
     <!-- ДЛЯ НЕЁ -->
@@ -1134,24 +1155,12 @@ const start=LAB.findIndex(a=>a.n==='Aoud Café');pick(start<0?0:start);
 
 </script>
 <script>
-(()=>{const f=document.getElementById('boxshow');if(!f)return;
-const SETS={neyo:['img/box/neyo-1.webp','img/box/neyo-3.webp'],nego:['img/box/nego-1.webp','img/box/nego-3.webp']};
-const ALT={neyo:['Закрытый адвент для неё: розовая коробка с бордовой наклейкой','Адвент для неё открыт: семь коробочек с номерами'],nego:['Закрытый адвент для него: чёрная коробка с красной наклейкой','Адвент для него открыт: семь чёрных коробочек с номерами']};
-const cap=document.getElementById('boxcap'),dots=f.querySelector('.dots');let imgs=[...f.querySelectorAll('img')],k=0,t=null,set='neyo';
+(()=>{const bs=[...document.querySelectorAll('.box2')];if(!bs.length)return;
 const hover=matchMedia('(hover:hover)').matches;
-function show(n){k=n;imgs.forEach((im,i)=>im.classList.toggle('on',i===n));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===n));
- cap.textContent=n===0?(hover?'Наведите, чтобы открыть':'Нажмите, чтобы открыть'):n===imgs.length-1?'Семь коробочек, по одной на день':'Открываем крышку'}
-function play(dir){clearInterval(t);t=setInterval(()=>{const n=k+dir;if(n<0||n>=imgs.length){clearInterval(t);return}show(n)},650)}
-function load(name){set=name;clearInterval(t);const src=SETS[name];
- imgs.forEach(im=>im.remove());imgs=src.map((s,i)=>{const im=new Image();im.src=s;im.alt=ALT[name][i];im.width=720;im.height=740;f.insertBefore(im,cap);return im});
- dots.innerHTML=src.map(()=>'<i></i>').join('');dots.hidden=src.length<2;f.setAttribute('aria-label',name==='neyo'?'Адвент для неё: коробка открывается':'Адвент для него');
- show(0)}
-f.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play(1)});
-f.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')play(-1)});
-f.addEventListener('click',()=>{if(imgs.length<2)return;clearInterval(t);show(k+1<imgs.length?k+1:0)});
-f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click()}});
-if(!hover&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&k===0){setTimeout(()=>play(1),500);io.disconnect()}})},{threshold:.6});io.observe(f)}
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>load(b.dataset.tab)));
+const set=(b,o)=>{b.classList.toggle('open',o);b.setAttribute('aria-pressed',o)};
+bs.forEach(b=>{b.addEventListener('click',()=>set(b,!b.classList.contains('open')));
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}});
+ if(hover){b.addEventListener('mouseenter',()=>set(b,true));b.addEventListener('mouseleave',()=>set(b,false))}});
 })();
 </script>
 </body>
