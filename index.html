@@ -275,6 +275,13 @@ h1,h2{text-wrap:balance}
 .g-txt p{font-size:15px;color:#4a403b;flex:1}
 .g-go{align-self:flex-start;margin-top:8px;background:var(--choc);color:#fff;font-weight:600;padding:11px 20px;border-radius:999px}
 .a-pic{width:100%;height:100%;max-height:520px;object-fit:cover;border-radius:24px;align-self:stretch}
+.g-more{display:flex;align-items:center;gap:20px;margin-top:22px;background:rgba(251,247,240,.08);border:1px solid rgba(251,247,240,.25);border-radius:22px;padding:20px 24px;color:#fff;text-decoration:none;transition:background .3s,transform .3s}
+.g-more:hover{background:rgba(251,247,240,.15);transform:translateY(-3px)}
+.g-more .gm-ic{flex:none;width:56px;height:56px;border-radius:50%;background:var(--cream);color:var(--choc);display:grid;place-items:center;font:600 30px/1 Cormorant,serif}
+.g-more h3{font-size:26px;margin-bottom:4px;color:#fff}
+.g-more p{font-size:14px;color:rgba(255,255,255,.8);margin:0}
+.g-more .gm-go{margin-left:auto;font-size:26px}
+@media(max-width:720px){.g-more{padding:18px}.g-more .gm-go{display:none}}
 .g-note{margin-top:22px;color:rgba(255,255,255,.82);font-size:15px;max-width:640px}
 @media(max-width:720px){.g-grid{grid-template-columns:1fr}.g-pic{height:200px}.hero{min-height:auto}}
 /* распив-лаборатория */
@@ -797,6 +804,11 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
         <div class="g-txt"><small>для творческих · 2 минуты</small><h3>Соберите образ персонажу</h3><p>Оденьте героя из нашего гардероба, отправьте его на свидание, в театр или на дачу, и мы подберём три аромата под этот образ.</p><span class="g-go">Играть</span></div>
       </a>
     </div>
+    <a class="g-more" href="kvizy/">
+      <span class="gm-ic">?</span>
+      <span><h3>Парфюмерные квизы</h3><p>Семь коротких квизов: какой вы аромат по одному дню, что значат названия духов, что дороже, ваниль или ванилин, звёзды и парфюмерные династии.</p></span>
+      <span class="gm-go">→</span>
+    </a>
     <p class="g-note">В конце игры вы получите код. Напишите нам этот код в сообщения, и мы подберём пробники под ваш результат.</p>
   </div>
 </section>
@@ -1035,7 +1047,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 addEventListener('scroll',()=>{if(cur)place(cur)},{passive:true});addEventListener('resize',()=>{if(cur)place(cur)});
 const cq=document.getElementById('copyq');if(cq){const qt="Анкета подбора «Тут твой аромат»\n\n1. Где вам хорошо? (Можно выбрать несколько.)\n— кофейня с выпечкой и корицей\n— лес после дождя\n— море, соль, белая рубашка\n— вечерний бар, бархат, свечи\n— сад с цветами весной\nОтвет: \n\n2. Какой аромат вы уже любили или любите? (Название или просто запомнившийся запах на ком-то.)\nОтвет: \n\n3. Какие запахи точно не ваши? (Например: сладкое, пудра, табак, «бабушкины» цветы, резкая свежесть.)\nОтвет: \n\n4. Куда будете носить?\n— каждый день и на работу\n— на свидания и вечером\n— хочу «свой» аромат на всё\n— это подарок: кому и какой это человек?\nОтвет: \n\n5. Что хочется, чтобы думали о вас, когда вы проходите мимо?\n— «какой чистый и свежий аромат»\n— «хочу узнать, кто это»\n— «рядом с этим человеком спокойно и уютно»\n— «этот человек знает себе цену»\nОтвет: \n\nВаш бюджет (на распивы, бокс или флакон): ";cq.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(qt)}catch(e){const t=document.createElement('textarea');t.value=qt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}const o=cq.textContent;cq.textContent='Скопировано ✓';setTimeout(()=>cq.textContent=o,2200)})}
 document.documentElement.classList.add('js');
-(()=>{const sel='.card,.box,.path,.a-list>li,.gallery figure,.steps>div,.trust>div,.c-card,.cat-item,.p-list li,.nums>div,.r-grid>div,.inside>div,.g-card,.b-card';
+(()=>{const sel='.g-more,.card,.box,.path,.a-list>li,.gallery figure,.steps>div,.trust>div,.c-card,.cat-item,.p-list li,.nums>div,.r-grid>div,.inside>div,.g-card,.b-card';
 const els=document.querySelectorAll(sel);if(!('IntersectionObserver' in window)){return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
 els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('rv');io.observe(el)})})();
