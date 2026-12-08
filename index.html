@@ -170,6 +170,11 @@ button.btn{font-family:inherit;line-height:inherit}
 /* boxes */
 .boxes-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:start;margin-top:36px}
 .boxes-grid>img{border-radius:20px;position:sticky;top:90px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.bx-side{text-align:center}
+.bx-side .box2 .hint{top:20%}
+.bx-side .ao-t{font:italic 400 clamp(22px,2.4vw,28px)/1.1 Cormorant,Georgia,serif;color:var(--choc);margin:0 0 4px}.bx-side .ao-t b{font-style:normal;font-weight:600}
+.bx-side .box2{max-width:440px;margin:0 auto}
+.bx-photo{display:block;width:100%;border-radius:20px;aspect-ratio:4/3;object-fit:cover;margin-top:18px}
 .box{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:6px 20px}
 .box:first-child{padding-top:0}
 .box h3{font-size:26px}
@@ -180,7 +185,7 @@ button.btn{font-family:inherit;line-height:inherit}
 .box-personal{border-bottom:0}
 .box-personal .btn{margin-top:10px;padding:11px 20px;font-size:14px}
 .box .price s{display:block;font:400 13px Inter,sans-serif;color:var(--brown)}
-@media(max-width:860px){.boxes-grid{grid-template-columns:1fr}.boxes-grid>img{position:static;aspect-ratio:3/4;max-width:440px;margin:0 auto}}
+@media(max-width:860px){.bx-side{position:static;max-width:440px;margin:0 auto}.boxes-grid{grid-template-columns:1fr}.boxes-grid>img{position:static;aspect-ratio:3/4;max-width:440px;margin:0 auto}}
 
 /* raspiv */
 .anketa{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -611,14 +616,14 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
       <p class="ao-s">Семь коробочек, по одной на каждый день до праздника</p>
       <div class="ao-grid">
         <figure class="box2" tabindex="0" role="button" aria-pressed="false" aria-label="Открыть адвент для неё">
-          <img class="cl" src="img/box/neyo-1.webp?v=3" alt="Закрытый адвент для неё: розовая коробка с бордовой наклейкой" width="896" height="920">
-          <img class="op" src="img/box/neyo-3.webp?v=3" alt="Адвент для неё открыт: семь коробочек с номерами" width="896" height="920" loading="lazy">
+          <img class="cl" src="img/box/neyo-1.webp?v=4" alt="Закрытый адвент для неё: розовая коробка с бордовой наклейкой" width="896" height="920">
+          <img class="op" src="img/box/neyo-3.webp?v=4" alt="Адвент для неё открыт: семь коробочек с номерами" width="896" height="920" loading="lazy">
           <div class="hint" aria-hidden="true"><span><b class="lg">Нажмите, чтобы открыть</b><b class="sm">Открыть</b></span><i>↓</i></div>
           <figcaption>для неё</figcaption>
         </figure>
         <figure class="box2" tabindex="0" role="button" aria-pressed="false" aria-label="Открыть адвент для него">
-          <img class="cl" src="img/box/nego-1.webp?v=3" alt="Закрытый адвент для него: чёрная коробка с красной наклейкой" width="896" height="920">
-          <img class="op" src="img/box/nego-3.webp?v=3" alt="Адвент для него открыт: семь чёрных коробочек с номерами" width="896" height="920" loading="lazy">
+          <img class="cl" src="img/box/nego-1.webp?v=4" alt="Закрытый адвент для него: чёрная коробка с красной наклейкой" width="896" height="920">
+          <img class="op" src="img/box/nego-3.webp?v=4" alt="Адвент для него открыт: семь чёрных коробочек с номерами" width="896" height="920" loading="lazy">
           <div class="hint" aria-hidden="true"><span><b class="lg">Нажмите, чтобы открыть</b><b class="sm">Открыть</b></span><i>↓</i></div>
           <figcaption>для него</figcaption>
         </figure>
@@ -769,7 +774,15 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
     <h2>Наборы на любой случай</h2>
     <p class="lead">3–4 аромата от 2 мл в кремовой коробке с шоколадной лентой. Несколько ароматов в одном боксе, чтобы выбрать свой. В бокс кладём открытку с описанием каждого аромата одной фразой. Можно взять готовый бокс или собрать персональный.</p>
     <div class="boxes-grid">
-      <img src="img/boksy-firmennye.jpg" alt="Кремовые коробки с шоколадной лентой и роллеры с ароматами" loading="lazy">
+      <div class="bx-side">
+        <p class="ao-t">Загляните внутрь: <b>нажмите на бокс</b></p>
+        <figure class="box2" tabindex="0" role="button" aria-pressed="false" aria-label="Открыть бокс">
+          <img class="cl" src="img/box/lenta-1.webp?v=1" alt="Закрытый бокс: кремовая коробка с шоколадной лентой" width="896" height="920" loading="lazy">
+          <img class="op" src="img/box/lenta-3.webp?v=1" alt="Бокс открыт: ароматы в голографическом пакете и тишь" width="896" height="920" loading="lazy">
+          <div class="hint" aria-hidden="true"><span><b class="lg">Нажмите, чтобы открыть</b><b class="sm">Открыть</b></span><i>↓</i></div>
+        </figure>
+        <img class="bx-photo" src="img/boksy-firmennye.jpg" alt="Кремовые коробки с шоколадной лентой и роллеры с ароматами" loading="lazy">
+      </div>
       <div>
         <div class="box">
           <h3>«Осень в Петербурге»</h3><div class="price">1 790 ₽<s>1 870 ₽</s></div>
