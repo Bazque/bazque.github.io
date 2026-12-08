@@ -596,10 +596,9 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
     <div class="adv-open">
       <figure class="boxshow" id="boxshow" tabindex="0" aria-label="Адвент для неё: коробка открывается">
         <img class="on" src="img/box/neyo-1.webp" alt="Закрытый адвент для неё: розовая коробка с бордовой наклейкой" width="720" height="740">
-        <img src="img/box/neyo-2.webp" alt="Адвент для неё с открытой крышкой: коробочки в тиши" width="720" height="740" loading="lazy">
         <img src="img/box/neyo-3.webp" alt="Адвент для неё открыт: семь коробочек с номерами" width="720" height="740" loading="lazy">
         <figcaption id="boxcap">Наведите, чтобы открыть</figcaption>
-        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
       </figure>
       <div class="inside">
       <div><b>6</b><span>ароматов от 2 мл</span></div>
@@ -1136,8 +1135,8 @@ const start=LAB.findIndex(a=>a.n==='Aoud Café');pick(start<0?0:start);
 </script>
 <script>
 (()=>{const f=document.getElementById('boxshow');if(!f)return;
-const SETS={neyo:['img/box/neyo-1.webp','img/box/neyo-2.webp','img/box/neyo-3.webp'],nego:['img/box/nego-1.webp','img/box/nego-3.webp']};
-const ALT={neyo:['Закрытый адвент для неё: розовая коробка с бордовой наклейкой','Адвент для неё с открытой крышкой: коробочки в тиши','Адвент для неё открыт: семь коробочек с номерами'],nego:['Закрытый адвент для него: чёрная коробка с красной наклейкой','Адвент для него открыт: семь чёрных коробочек с номерами']};
+const SETS={neyo:['img/box/neyo-1.webp','img/box/neyo-3.webp'],nego:['img/box/nego-1.webp','img/box/nego-3.webp']};
+const ALT={neyo:['Закрытый адвент для неё: розовая коробка с бордовой наклейкой','Адвент для неё открыт: семь коробочек с номерами'],nego:['Закрытый адвент для него: чёрная коробка с красной наклейкой','Адвент для него открыт: семь чёрных коробочек с номерами']};
 const cap=document.getElementById('boxcap'),dots=f.querySelector('.dots');let imgs=[...f.querySelectorAll('img')],k=0,t=null,set='neyo';
 const hover=matchMedia('(hover:hover)').matches;
 function show(n){k=n;imgs.forEach((im,i)=>im.classList.toggle('on',i===n));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===n));
