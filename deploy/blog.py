@@ -46,12 +46,20 @@ METRIKA = """<!-- Yandex.Metrika counter -->
 <!-- /Yandex.Metrika counter -->
 """
 
+EXTRA_HEAD = """<style>@view-transition{navigation:auto}::view-transition-old(root){animation:vt-out .35s ease both}::view-transition-new(root){animation:vt-in .45s ease both}@keyframes vt-out{to{opacity:0;transform:translateY(-12px)}}@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}</style>
+<style>a.back{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid rgba(107,46,42,.25);color:#6b2e2a;margin-right:12px;background:rgba(255,255,255,.6);transition:background .2s}a.back:hover{background:#fff}header .wrap,header .bar{display:flex;align-items:center}header .logo{margin-right:auto;white-space:nowrap;flex-shrink:0}@media(max-width:430px){header nav{display:none}}</style>
+"""
+BACK = """    <a class="back" href="/" aria-label="Назад" title="Назад"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+"""
+BACK_SCRIPT = """<script>(function(){var k='y:'+location.pathname;addEventListener('pagehide',function(){try{sessionStorage.setItem(k,scrollY)}catch(e){}});var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var y=null;try{y=sessionStorage.getItem(k)}catch(e){}if(y&&n&&n.type==='back_forward'){var go=function(){scrollTo({top:+y,behavior:'instant'})};addEventListener('load',function(){go();setTimeout(go,300)})}var b=document.querySelector('a.back');if(b)b.addEventListener('click',function(e){try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}})})();</script>
+"""
+
 ICON = ('<svg viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="1" width="8" height="5" rx="1.5"/>'
         '<path d="M11 8 4 5.5v6L11 9l7 2.5v-6z" stroke-linejoin="round"/><rect x="2" y="9" width="18" height="16" rx="4"/></svg>')
 
 HEADER = f"""<header>
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Тут твой аромат, на главную">{ICON}<span class="lockup"><i aria-hidden="true">тут</i>ТВОЙ АРОМАТ</span></a>
+{BACK}    <a class="logo" href="/" aria-label="Тут твой аромат, на главную">{ICON}<span class="lockup"><i aria-hidden="true">тут</i>ТВОЙ АРОМАТ</span></a>
     <nav><a href="/#advent">Адвенты</a><a href="/#boxes">Боксы</a><a href="/#catalog">Каталог</a><a class="keep" href="/blog/">Блог</a></nav>
   </div>
 </header>"""
@@ -95,7 +103,7 @@ def head(title, desc, url, image, og_type="article", extra=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/blog/blog.css">
-{extra}{METRIKA}</head>
+{extra}{METRIKA}{EXTRA_HEAD}</head>
 <body>
 """
 
@@ -218,7 +226,7 @@ def build_post(p, others):
 {'<div class="more"><h3>Ещё в блоге</h3><ul>' + more + '</ul></div>' if more else ''}
 </article></main>
 {FOOTER}
-</body>
+{BACK_SCRIPT}</body>
 </html>
 """
     out = ROOT / "blog" / p["slug"] / "index.html"
@@ -243,7 +251,7 @@ def build_index(posts):
 {CTA}
 </div></main>
 {FOOTER}
-</body>
+{BACK_SCRIPT}</body>
 </html>
 """
     (ROOT / "blog" / "index.html").write_text(page, encoding="utf-8")
