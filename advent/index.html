@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Парфюмерные адвенты, распивы и боксы · «Тут твой аромат»</title>
+<meta name="description" content="Парфюмерные адвент-календари от 3 350 ₽, распивы оригинальных ароматов от 290 ₽, боксы от 990 ₽ и любой аромат на заказ. Санкт-Петербург.">
+<meta property="og:title" content="Адвенты, распивы и любой аромат на заказ">
+<meta property="og:description" content="Адвенты от 3 350 ₽, распивы от 290 ₽, боксы от 990 ₽. Напишите, где вам удобно.">
+<meta property="og:image" content="https://tut-tvoy-aromat.ru/img/box/neyo-1.webp">
+<link rel="canonical" href="https://tut-tvoy-aromat.ru/advent/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F3EBDD">
+<style>
+@font-face{font-family:"Cormorant";src:url(../fonts/cormorant-garamond-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(../fonts/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(../fonts/Inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--cream:#F3EBDD;--paper:#FBF7F0;--choc:#6B2E2A;--ink:#1A1A1A;--beige:#D9C7AE;--brown:#7A5A42;--line:#E2D6C3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+header{border-bottom:1px solid var(--line)}
+.bar{max-width:640px;margin:0 auto;padding:0 20px;height:58px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font:700 15px/1 Georgia,serif;letter-spacing:.14em;text-decoration:none;white-space:nowrap;color:var(--choc)}
+.logo svg{width:20px;height:24px}
+.bar .home{font-size:14px;color:var(--choc);text-decoration:none;font-weight:600}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+section{padding:32px 0}
+.alt{background:var(--paper)}
+h1{font-size:clamp(38px,10vw,56px);margin-bottom:12px}
+h2{font-size:clamp(28px,7vw,38px);margin-bottom:10px}
+.lead{font-size:17px;color:#3b3330;margin-bottom:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:14px 26px;border-radius:999px;font:600 17px/1.2 Inter,sans-serif;text-decoration:none;cursor:pointer;border:0;text-align:center;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--choc);color:#fff}
+.btn-main:hover{background:#561f1c}
+.btn-ghost{border:1.5px solid var(--choc);color:var(--choc);background:transparent}
+.btn-light{background:var(--cream);color:var(--choc)}
+.advs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.adv{background:var(--paper);border-radius:20px;padding:10px 8px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pic{position:relative;width:100%;max-width:220px;aspect-ratio:1;overflow:hidden}
+.pic img{position:absolute;width:194.8%;height:auto;left:-45.7%;top:-89.1%}
+.adv b{font-size:16px}
+.adv span{color:var(--choc);font-weight:600}
+.more{display:block;text-align:center;margin-top:14px;font-weight:600;color:var(--choc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.card{background:var(--cream);border-radius:16px;padding:16px 14px;display:flex;flex-direction:column;gap:6px;min-height:104px}
+.card b{font-size:15px;line-height:1.3}
+.card span{font-size:14px;color:var(--brown)}
+.card .p{color:var(--choc);font-weight:600}
+.steps{list-style:none;display:grid;gap:14px;margin:16px 0}
+.steps li{display:flex;gap:14px;align-items:flex-start;font-size:16px}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--choc);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.steps{counter-reset:s}
+.note{font-size:14px;color:var(--brown)}
+.final{background:var(--choc);color:#fff;padding:40px 0 calc(40px + env(safe-area-inset-bottom))}
+.final h2{color:#fff}
+.final p{color:var(--cream);margin-bottom:18px}
+.final .home2{display:block;text-align:center;margin-top:16px;color:var(--cream)}
+dialog{margin:auto auto 0;width:100%;max-width:640px;border:0;border-radius:24px 24px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(40,20,18,.55)}
+dialog[open]{animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 4px}
+.dh h2{font-size:28px;margin:0}
+.x{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
+dialog p{font-size:14px;color:var(--brown);margin-bottom:12px}
+.chs{display:grid;gap:10px}
+.ch{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px;border-radius:16px;background:var(--cream);text-decoration:none}
+.ch svg{width:24px;height:24px;flex:none;color:var(--choc)}
+.ch span{display:flex;flex-direction:column}
+.ch b{font-size:16px}
+.ch small{font-size:13px;color:var(--brown)}
+.ch i{margin-left:auto;font-style:normal;font-size:22px;color:var(--choc)}
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114928328', 'ym');
+
+    ym(114928328, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114928328" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="/" aria-label="Тут твой аромат: на главную">
+      <svg viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="1" width="8" height="5" rx="1.5"/><path d="M11 8 4 5.5v6L11 9l7 2.5v-6z" stroke-linejoin="round"/><rect x="2" y="9" width="18" height="16" rx="4"/></svg>
+      <span>ТУТ ТВОЙ АРОМАТ</span>
+    </a>
+    <a class="home" href="/">Весь сайт</a>
+  </div>
+</header>
+<main>
+<section>
+  <div class="wrap">
+    <h1>Адвент-календари с ароматами</h1>
+    <p class="lead">Тот самый, что стоит на стойке, от 3 350 до 3 500 ₽. Каждый день новый аромат.</p>
+    <div class="advs">
+      <div class="adv"><div class="pic"><img src="/img/box/neyo-1.webp" width="896" height="920" alt="Адвент-календарь для неё"></div><b>Для неё</b><span>от 3 400 ₽</span></div>
+      <div class="adv"><div class="pic"><img src="/img/box/nego-1.webp" width="896" height="920" alt="Адвент-календарь для него"></div><b>Для него</b><span>от 3 350 ₽</span></div>
+    </div>
+    <button class="btn btn-main js-order" type="button" aria-haspopup="dialog">Заказать</button>
+    <a class="more" href="/#advent">Что внутри каждого адвента</a>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Распивы, боксы и любой аромат на заказ</h2>
+    <p class="lead" style="margin-bottom:0">Не только адвенты: напишите название любого аромата, и мы привезём его в нужном формате.</p>
+    <div class="grid">
+      <div class="card"><b>Распивы оригинальных ароматов</b><span class="p">от 290 ₽ за 2 мл</span></div>
+      <div class="card"><b>Парфюмерные боксы</b><span class="p">от 990 ₽</span></div>
+      <div class="card"><b>Миниатюры и пробники</b><span>в заводской упаковке</span></div>
+      <div class="card"><b>Любой аромат на заказ</b><span>флаконы ниже, чем в сетевых</span></div>
+    </div>
+    <button class="btn btn-ghost js-order" type="button" aria-haspopup="dialog">Заказать аромат</button>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Как это работает</h2>
+    <ol class="steps">
+      <li>Нажмите «Заказать» и выберите, где вам удобно написать.</li>
+      <li>Подберём формат и подтвердим цену.</li>
+      <li>Разольём из оригинального флакона и упакуем как подарок.</li>
+    </ol>
+    <p class="note">Сомневаетесь в подлинности? Покажем оригинальный флакон и процесс распива.</p>
+  </div>
+</section>
+<section class="final">
+  <div class="wrap">
+    <h2>Какой аромат вам найти?</h2>
+    <p>Санкт-Петербург, доставка по России.</p>
+    <button class="btn btn-light js-order" type="button" aria-haspopup="dialog">Заказать</button>
+    <a class="home2" href="/">Весь сайт</a>
+  </div>
+</section>
+</main>
+<dialog id="order" aria-labelledby="order-h">
+  <div class="dh"><h2 id="order-h">Где вам удобно написать?</h2><button class="x" type="button" aria-label="Закрыть">×</button></div>
+  <p>Напишите «Адвент для неё», «Адвент для него» или название аромата. Ответим с ценой и сроком.</p>
+  <div class="chs">
+      <a class="ch" href="https://t.me/tut_tvoy_aromat" target="_blank" rel="noopener" data-ch="tg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg><span><b>Telegram</b><small>t.me/tut_tvoy_aromat</small></span><i aria-hidden="true">›</i></a>
+      <a class="ch" href="https://vk.ru/tut_tvoy_aromat" target="_blank" rel="noopener" data-ch="vk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7 9c.3 3.6 2.2 6 5.3 6v-2.3c1.2.1 2.1 1 2.5 2.3H17c-.5-1.8-1.7-2.9-2.6-3.3.9-.6 1.9-1.7 2.2-3.7h-1.8c-.4 1.5-1.5 2.6-2.5 2.7V9h-1.8v5c-1.3-.3-2.6-1.8-2.7-5z"/></svg><span><b>ВКонтакте</b><small>vk.ru/tut_tvoy_aromat</small></span><i aria-hidden="true">›</i></a>
+      <a class="ch" href="https://max.ru/channel_tut_tvoy_aromat" target="_blank" rel="noopener" data-ch="max"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3a9 9 0 1 1-4.6 16.7L3.5 21l1.2-3.8A9 9 0 0 1 12 3z"/><path d="M8.5 15V9l3.5 4 3.5-4v6"/></svg><span><b>MAX</b><small>«Тут твой аромат»</small></span><i aria-hidden="true">›</i></a>
+      <a class="ch" href="https://ig.me/m/tut_tvoy_aromat" target="_blank" rel="noopener" data-ch="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><b>Instagram</b><small>@tut_tvoy_aromat</small></span><i aria-hidden="true">›</i></a>
+      <a class="ch" href="mailto:tuttvoyaromat@yandex.ru?subject=Заказ" data-ch="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>Почта</b><small>tuttvoyaromat@yandex.ru</small></span><i aria-hidden="true">›</i></a>
+  </div>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('order');
+  function goal(n){try{ym(114928328,'reachGoal',n)}catch(e){}}
+  document.querySelectorAll('.js-order').forEach(function(b){b.addEventListener('click',function(){goal('advent_order_open');if(d.showModal)d.showModal();else d.setAttribute('open','')})});
+  d.querySelector('.x').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  d.querySelectorAll('.ch').forEach(function(a){a.addEventListener('click',function(){goal('advent_ch_'+a.dataset.ch)})});
+})();
+</script>
+</body>
+</html>
