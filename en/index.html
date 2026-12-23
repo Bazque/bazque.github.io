@@ -64,10 +64,44 @@ nav a:hover{color:var(--choc)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .hero .ctas .btn{padding:13px 18px;font-size:14.5px}
 @media(max-width:520px){.hero .ctas .btn{width:100%;justify-content:center}}
-.hero-pics{position:relative;aspect-ratio:4/4.4}
-.hero-pics img{position:absolute;border-radius:18px;object-fit:cover;box-shadow:0 24px 60px rgba(70,40,20,.22)}
-.hero-pics .p1{width:66%;height:84%;right:0;top:0}
-.hero-pics .p2{width:48%;height:58%;left:0;bottom:0;border:6px solid var(--cream)}
+.box2{position:relative;margin:0;aspect-ratio:776/800;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.box2 img{position:absolute;left:-7.732%;top:-7.5%;width:115.464%;height:115%;max-width:none;object-fit:contain;transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.box2 .op{opacity:0;transform:translateY(8px) scale(.985)}
+.box2.open .op{opacity:1;transform:none}
+.box2.open .cl{opacity:0}
+.box2:not(.open):hover .cl{transform:translateY(-6px) rotate(-1deg)}
+.box2 .hint{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);display:inline-flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .35s,transform .5s;pointer-events:none;white-space:nowrap}
+.box2 .hint span{background:var(--choc);color:#fff;font:600 14px/1 Inter,sans-serif;padding:12px 20px;border-radius:99px;box-shadow:0 10px 24px -10px rgba(107,46,42,.6);animation:hintp 2.4s ease-in-out infinite}
+.box2 .hint i{font-style:normal;color:var(--choc);font-size:20px;animation:hintb 2.4s ease-in-out infinite}
+.box2.open .hint{opacity:0;transform:translate(-50%,-20%)}
+.box2 figcaption{position:absolute;left:0;right:0;bottom:-34px;font:italic 400 22px Cormorant,Georgia,serif;color:var(--choc)}
+.box2:focus-visible .cl,.box2:focus-visible .op{outline:2px solid var(--choc);outline-offset:4px}
+@keyframes hintp{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes hintb{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.box2 .hint b{font-weight:600}.box2 .hint .sm{display:none}
+@media(max-width:760px){.box2 .hint{top:28%}.box2 .hint .lg{display:none}.box2 .hint .sm{display:inline}.box2 .hint span{font-size:12px;padding:9px 13px}.adv-open .ao-t{font-size:22px}.box2 figcaption{bottom:-28px}.adv-open .ao-s{font-size:13px}.box2 figcaption{font-size:18px}}
+.hero-show{position:relative;display:flex;flex-direction:column;gap:22px;min-width:0}
+.hs-boxes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2.4vw,28px);padding-bottom:40px}
+.hs-boxes .box2 figcaption{font-size:20px;bottom:-30px;text-align:center}
+.hs-boxes .box2 .hint{top:30%}
+.hs-adv{position:relative}
+.hs-sw{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);display:flex;padding:3px;border-radius:99px;background:rgba(255,255,255,.8);border:1px solid var(--line);white-space:nowrap;z-index:2}
+.hs-sw button{border:0;background:none;font:500 13px/1 Inter,sans-serif;color:var(--brown);padding:7px 12px;border-radius:99px;cursor:pointer;transition:background .25s,color .25s}
+.hs-sw button[aria-pressed="true"]{background:var(--choc);color:#fff}
+.hs-adv .box2 img{transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1),filter .25s}
+.hs-adv .box2.sw img{filter:opacity(0)}
+@media(max-width:520px){.hs-sw button{font-size:12px;padding:7px 9px}}
+.hs-shelf{min-width:0}
+.hs-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 10px;font:600 13px/1.2 Inter,sans-serif;color:var(--choc);letter-spacing:.02em}
+.hs-t span{font-weight:400;color:var(--brown)}
+.hs-track{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 8px;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.hs-track::-webkit-scrollbar{display:none}
+.hs-fl{flex:0 0 112px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px 10px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid var(--line);text-align:center;text-decoration:none;color:var(--choc);cursor:pointer;font:inherit;transition:transform .3s}
+.hs-fl:hover{transform:translateY(-4px)}
+.hs-fl img{height:96px;width:auto;max-width:92px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(70,40,20,.18))}
+.hs-fl small{font:500 10.5px/1.2 Inter,sans-serif;color:var(--brown);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+.hs-fl b{font:600 13px/1.2 Inter,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:860px){.hero .wrap{gap:20px}.hero-show{display:contents}.hs-boxes{order:-1;max-width:420px;margin:0 auto;width:100%;padding-bottom:40px}.hs-shelf{max-width:520px;margin:6px auto 0;width:100%}.hs-boxes .box2 figcaption{font-size:18px;bottom:-26px}}
 .assort{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;list-style:none;padding:0;margin:22px 0 0;max-width:520px}
 .assort li:last-child{grid-column:1/-1}
 .assort a{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;line-height:1.3;background:var(--paper);font-size:14px;color:var(--ink);text-decoration:none}
@@ -222,8 +256,7 @@ h1,h2{text-wrap:balance}
 .orn svg{width:16px;height:16px}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.in{opacity:1;transform:none}
-.hero-pics .p2{animation:floaty 8s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.deco-b,.deco-b2,.spark,.blk::after,.hero-pics .p2{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.deco-b,.deco-b2,.spark,.blk::after{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
 /* catalog */
 .catalog{background:var(--paper);border-top:1px solid var(--line);position:relative}
 .cat-filter{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
@@ -406,9 +439,28 @@ footer a:hover{color:#fff}
         <a class="btn btn-ghost" href="#boxes">Gift boxes</a>
       </div>
     </div>
-    <div class="hero-pics">
-      <img fetchpriority="high" decoding="async" width="1000" height="1333" class="p1" src="../img/hero-dlya-nego.webp" alt="Open advent calendar for him: a letter under the lid and seven numbered boxes">
-      <img decoding="async" width="1000" height="1333" class="p2" src="../img/hero-dlya-neyo.webp" alt="Open advent calendar for her: seven numbered boxes">
+    <div class="hero-show">
+      <div class="hs-boxes">
+        <div class="hs-adv">
+        <figure class="box2" id="heroAdv" tabindex="0" role="button" aria-pressed="false" aria-label="Open the advent calendar">
+          <img class="cl" fetchpriority="high" decoding="async" src="../img/box/neyo-1.webp?v=4" alt="Closed advent calendar: pink box with a burgundy sticker" width="896" height="920">
+          <img class="op" decoding="async" src="../img/box/neyo-3.webp?v=4" alt="Advent calendar open: seven numbered little boxes" width="896" height="920">
+          <div class="hint" aria-hidden="true"><span><b>Open</b></span></div>
+          
+        </figure>
+          <div class="hs-sw" role="group" aria-label="advent calendar"><button type="button" data-v="neyo" aria-pressed="true">for her</button><button type="button" data-v="nego" aria-pressed="false">for him</button></div>
+        </div>
+        <figure class="box2" tabindex="0" role="button" aria-pressed="false" aria-label="Open the gift box">
+          <img class="cl" decoding="async" src="../img/box/lenta-1.webp?v=1" alt="Closed signature box: cream box with a chocolate ribbon" width="896" height="920">
+          <img class="op" decoding="async" src="../img/box/lenta-3.webp?v=1" alt="Box open: fragrances in a holographic pouch and tissue paper" width="896" height="920">
+          <div class="hint" aria-hidden="true"><span><b>Open</b></span></div>
+          <figcaption>signature box</figcaption>
+        </figure>
+      </div>
+      <div class="hs-shelf">
+        <p class="hs-t">Decants in stock <span>swipe →</span></p>
+        <div class="hs-track" id="heroShelf" aria-label="Decants in stock"><a class="hs-fl" href="../#catalog"><img src="../img/fl/guidance.webp" alt="" loading="lazy" decoding="async"><small>Amouage</small><b>Guidance 46</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/banderas-her.webp" alt="" loading="lazy" decoding="async"><small>Antonio Banderas</small><b>Her Secret Temptation</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/banderas-golden.webp" alt="" loading="lazy" decoding="async"><small>Antonio Banderas</small><b>The Golden Secret</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/armaf-iconic.webp" alt="" loading="lazy" decoding="async"><small>Armaf</small><b>Club de Nuit Iconic</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/tygar.webp" alt="" loading="lazy" decoding="async"><small>Bvlgari</small><b>Tygar</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/habibi.webp" alt="" loading="lazy" decoding="async"><small>Bybozo</small><b>Habibi</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/mojave.webp" alt="" loading="lazy" decoding="async"><small>Byredo</small><b>Mojave Ghost</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/lawrence.webp" alt="" loading="lazy" decoding="async"><small>Carine Roitfeld</small><b>Lawrence</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/mademoiselle.webp" alt="" loading="lazy" decoding="async"><small>Chanel</small><b>Coco Mademoiselle</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/coconoir.webp" alt="" loading="lazy" decoding="async"><small>Chanel</small><b>Coco Noir</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/malaki.webp" alt="" loading="lazy" decoding="async"><small>Chopard</small><b>Rose Malaki</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/coach.webp" alt="" loading="lazy" decoding="async"><small>Coach</small><b>Floral</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/dkny-be-delicious.webp" alt="" loading="lazy" decoding="async"><small>DKNY</small><b>Be Delicious</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/dkny-men.webp" alt="" loading="lazy" decoding="async"><small>DKNY</small><b>Be Delicious Men</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/ambrelatte.webp" alt="" loading="lazy" decoding="async"><small>Essential Parfums</small><b>Ambre Latte</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/bois-imperial.webp" alt="" loading="lazy" decoding="async"><small>Essential Parfums</small><b>Bois Impérial</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/fleur.webp" alt="" loading="lazy" decoding="async"><small>Ex Nihilo</small><b>Fleur Narcotique</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/sorc-natale.webp" alt="" loading="lazy" decoding="async"><small>Filippo Sorcinelli</small><b>Notre-Dame Notte di Natale</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/sorc-bnt.webp" alt="" loading="lazy" decoding="async"><small>Filippo Sorcinelli</small><b>UNUM But Not Today</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/stronger.webp" alt="" loading="lazy" decoding="async"><small>Giorgio Armani</small><b>Stronger With You</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/guerlain.webp" alt="" loading="lazy" decoding="async"><small>Guerlain</small><b>Homme L'Eau</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/woodsage.webp" alt="" loading="lazy" decoding="async"><small>Jo Malone</small><b>Wood Sage & Sea Salt</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/superdose.webp" alt="" loading="lazy" decoding="async"><small>Juliette Has a Gun</small><b>Not a Perfume Superdose</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/angels.webp" alt="" loading="lazy" decoding="async"><small>Kilian</small><b>Angels' Share</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/another13.webp" alt="" loading="lazy" decoding="async"><small>Le Labo</small><b>Another 13</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/fireplace.webp" alt="" loading="lazy" decoding="async"><small>Maison Margiela</small><b>Replica By the Fireplace</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/aoudcafe.webp" alt="" loading="lazy" decoding="async"><small>Mancera</small><b>Aoud Café</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/aoudorchid.webp" alt="" loading="lazy" decoding="async"><small>Mancera</small><b>Aoud Orchid</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/rosesmusk.webp" alt="" loading="lazy" decoding="async"><small>Montale</small><b>Roses Musk</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/afgano.webp" alt="" loading="lazy" decoding="async"><small>Nasomatto</small><b>Black Afgano</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/montana.webp" alt="" loading="lazy" decoding="async"><small>RudRoss</small><b>Montana</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/vanillalove.webp" alt="" loading="lazy" decoding="async"><small>RudRoss</small><b>Vanilla Love</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/blackopium.webp" alt="" loading="lazy" decoding="async"><small>Yves Saint Laurent</small><b>Black Opium</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/zr-powder.webp" alt="" loading="lazy" decoding="async"><small>Zielinski & Rozen</small><b>Powder</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/belochka.webp" alt="" loading="lazy" decoding="async"><small>Letoile</small><b>Belochka</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/zlato.webp" alt="" loading="lazy" decoding="async"><small>Nouvelle Etoile</small><b>Or des Scythes</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/krasmoskva.webp" alt="" loading="lazy" decoding="async"><small>Nouvelle Etoile</small><b>Krasnaya Moskva</b></a><a class="hs-fl" href="../#catalog"><img src="../img/fl/kuznetsky.webp" alt="" loading="lazy" decoding="async"><small>Nouvelle Etoile</small><b>Kuznetsky Most</b></a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -966,5 +1018,33 @@ e.style.cssText=(side?'right:':'left:')+x+'%;top:'+y+'%;--sz:'+sz+'px;animation-
 const h=document.querySelector('.hero');if(h)[[30,'left:4%;top:55%',13],[31,'right:5%;top:48%',16],[32,'left:30%;top:4%',10],[33,'right:30%;bottom:6%',12]].forEach(([k,pos,sz])=>{const e=document.createElement('span');e.className='spark sp-l';e.setAttribute('aria-hidden','true');e.innerHTML=st;e.style.cssText=pos+';--sz:'+sz+'px;animation-delay:'+(k%5*.9)+'s';h.appendChild(e)})})();
 </script>
 <script>(function(){var k='y:'+location.pathname;addEventListener('pagehide',function(){try{sessionStorage.setItem(k,scrollY)}catch(e){}});var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var y=null;try{y=sessionStorage.getItem(k)}catch(e){}if(y&&n&&n.type==='back_forward'){var go=function(){scrollTo({top:+y,behavior:'instant'})};addEventListener('load',function(){go();setTimeout(go,300)})}var b=document.querySelector('a.back');if(b)b.addEventListener('click',function(e){try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}})})();</script>
+<script>
+(()=>{const bs=[...document.querySelectorAll('.box2')];if(!bs.length)return;
+const hover=matchMedia('(hover:hover)').matches;
+const set=(b,o)=>{b.classList.toggle('open',o);b.setAttribute('aria-pressed',o)};
+bs.forEach(b=>{b.addEventListener('click',()=>set(b,!b.classList.contains('open')));
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}});
+ if(hover){b.addEventListener('mouseenter',()=>set(b,true));b.addEventListener('mouseleave',()=>set(b,false))}});
+})();
+(()=>{const hs=document.querySelector('.hero-show');if(!hs)return;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const adv=document.getElementById('heroAdv'),V={"neyo": ["../img/box/neyo-1.webp?v=4", "../img/box/neyo-3.webp?v=4", "Closed advent calendar for her: pink box with a burgundy sticker", "Advent calendar for her open: seven numbered little boxes", "Open the advent calendar for her"], "nego": ["../img/box/nego-1.webp?v=5", "../img/box/nego-3.webp?v=4", "Closed advent calendar for him: black box with a red sticker", "Advent calendar for him open: seven black numbered boxes", "Open the advent calendar for him"]};
+hs.querySelectorAll('.hs-sw button').forEach(btn=>btn.addEventListener('click',()=>{const v=V[btn.dataset.v];if(btn.getAttribute('aria-pressed')==='true')return;
+ hs.querySelectorAll('.hs-sw button').forEach(x=>x.setAttribute('aria-pressed',x===btn));
+ const [cl,op]=[adv.querySelector('.cl'),adv.querySelector('.op')];const was=adv.classList.contains('open');adv.classList.add('sw');
+ setTimeout(()=>{cl.src=v[0];op.src=v[1];cl.alt=v[2];op.alt=v[3];adv.setAttribute('aria-label',v[4]);(cl.decode?cl.decode():Promise.resolve()).catch(()=>{}).then(()=>adv.classList.remove('sw'))},250);
+ if(was){adv.classList.remove('open');adv.setAttribute('aria-pressed',false)}}));
+addEventListener('load',()=>setTimeout(()=>Object.values(V).forEach(v=>[v[0],v[1]].forEach(u=>{const im=new Image();im.src=u})),1500));
+const tr=document.getElementById('heroShelf');if(!tr)return;
+ if(!tr.children.length){hs.querySelector('.hs-shelf').hidden=true;return}
+ tr.innerHTML+=tr.innerHTML.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');
+ if(calm)return;let pause=0,x=0,vis=true;
+ new IntersectionObserver(([en])=>vis=en.isIntersecting).observe(tr);
+ const hold=()=>pause=performance.now()+3500;['pointerdown','wheel','touchstart','focusin'].forEach(t=>tr.addEventListener(t,hold,{passive:true}));
+ tr.addEventListener('mouseenter',()=>pause=Infinity);tr.addEventListener('mouseleave',hold);
+ let t0=performance.now();const half=()=>tr.scrollWidth/2;
+ const tick=t=>{const dt=Math.min(t-t0,50);t0=t;if(vis&&t>pause){x+=dt*.03;if(x>=half())x-=half();tr.scrollLeft=x}else{x=tr.scrollLeft;if(x>=half()){x-=half();tr.scrollLeft=x}}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
