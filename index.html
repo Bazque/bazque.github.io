@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://tut-tvoy-aromat.ru/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Тут твой аромат", "alternateName": "Tut Tvoy Aromat", "description": "Парфюмерный бутик из Санкт-Петербурга с авторской системой подбора ароматов. Распивы от 2 мл, пробники и миниатюры, полноразмерные флаконы, готовые боксы и новогодние парфюмерные адвенты с доставкой по России.", "url": "https://tut-tvoy-aromat.ru/", "logo": "https://tut-tvoy-aromat.ru/img/logo-512.png", "image": "https://tut-tvoy-aromat.ru/img/hero-dlya-nego.jpg", "email": "tuttvoyaromat@yandex.ru", "priceRange": "от 290 ₽", "address": {"@type": "PostalAddress", "addressLocality": "Санкт-Петербург", "addressCountry": "RU"}, "areaServed": {"@type": "Country", "name": "Россия"}, "sameAs": ["https://instagram.com/tut_tvoy_aromat", "https://vk.ru/tut_tvoy_aromat", "https://t.me/tut_tvoy_aromat", "https://max.ru/channel_tut_tvoy_aromat"]}</script>
 
-<meta name="theme-color" content="#F3EBDD">
+<meta name="theme-color" content="#FFF1F6">
 <style>
 @font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Cormorant";src:url(fonts/cormorant-italic.woff2) format("woff2");font-style:italic;font-weight:400 700;font-display:swap}
@@ -530,6 +530,94 @@ footer a:hover{color:var(--choc)}
 nav a.nav-blog{color:var(--choc);font-weight:700}
 .path{background:#fff;border-color:var(--line)}
 .path p{color:#5a4d46}
+
+/* ===== яркая тема (23.12): переливы, сочетание ароматов ===== */
+:root{--choc:#C2185B;--ink:#26102C;--rose:#FFD3E6;--cream:rgba(255,255,255,.62);--paper:rgba(255,255,255,.74);--line:rgba(120,30,90,.13);--brown:#76506E;--beige:#F6C6DA;
+ --g1:#FF4F9A;--g2:#FF8A3D;--g3:#FFD23F;--g4:#2EC4B6;--g5:#8B5CF6;--grad:linear-gradient(100deg,#FF4F9A 0%,#FF8A3D 35%,#8B5CF6 70%,#FF4F9A 100%)}
+html{background:#FFF4EE;overflow-x:clip}
+body{overflow-x:clip}
+body{background:transparent!important;color:var(--ink)}
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,#FFF0F6 0%,#FFF6E9 45%,#F1F0FF 100%)}
+.blobs i{position:absolute;display:block;border-radius:50%;opacity:.55;will-change:transform;animation:blob 26s ease-in-out infinite alternate}
+.blobs .b1{width:62vmax;height:62vmax;left:-18vmax;top:-20vmax;background:radial-gradient(circle at 50% 50%,rgba(255,79,154,.7),rgba(255,79,154,0) 62%)}
+.blobs .b2{width:54vmax;height:54vmax;right:-16vmax;top:8vh;background:radial-gradient(circle,rgba(255,138,61,.62),rgba(255,138,61,0) 62%);animation-duration:31s;animation-delay:-7s}
+.blobs .b3{width:58vmax;height:58vmax;left:10vw;bottom:-26vmax;background:radial-gradient(circle,rgba(139,92,246,.55),rgba(139,92,246,0) 62%);animation-duration:35s;animation-delay:-13s}
+.blobs .b4{width:40vmax;height:40vmax;right:4vw;bottom:-10vmax;background:radial-gradient(circle,rgba(46,196,182,.5),rgba(46,196,182,0) 62%);animation-duration:29s;animation-delay:-4s}
+.blobs .b5{width:34vmax;height:34vmax;left:34vw;top:18vh;background:radial-gradient(circle,rgba(255,210,63,.55),rgba(255,210,63,0) 62%);animation-duration:23s;animation-delay:-18s}
+@keyframes blob{0%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(6vw,4vh,0) scale(1.12)}66%{transform:translate3d(-4vw,8vh,0) scale(.92)}100%{transform:translate3d(3vw,-6vh,0) scale(1.06)}}
+@media(max-width:700px){.blobs .b5,.blobs .b4{display:none}.blobs i{opacity:.5}}
+header{background:rgba(255,255,255,.72)!important;border-bottom-color:transparent}
+.pour{position:absolute;left:0;right:0;bottom:-3px;height:3px;overflow:hidden}
+.pour i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:var(--grad);background-size:200% 100%;animation:shine 4s linear infinite;border-radius:0 3px 3px 0}
+/* секции прозрачные, чтобы просвечивали пятна */
+.about,.boxes-sec,.anketa,.partners,.contacts,.blog-teaser,.advent,.catalog,.tg,.raspiv{background:transparent!important;border-color:transparent!important}
+.advent,.catalog{background:rgba(255,255,255,.38)!important}
+/* заголовки и переливы */
+h1 em,h2 em,.adv-open .ao-t b{background:var(--grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:shine 9s linear infinite;padding-right:.06em}
+@keyframes shine{to{background-position:-220% 0}}
+.kicker,.blk,.raspiv .blk,.raspiv .kicker{color:var(--choc)}
+.blk{border-bottom:0;position:relative}
+.blk::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--grad);background-size:200% 100%;transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.blk.in::before,.no-io .blk::before{transform:scaleX(1)}
+.blk span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* капля, которая «наливается» в линию под заголовком блока */
+.drip,.drip-r{position:absolute;left:14px;bottom:0;pointer-events:none;opacity:0}
+.drip{width:11px;height:15px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(180deg,#FF8A3D,#FF4F9A)}
+.drip-r{width:12px;height:12px;margin-bottom:-6px;border-radius:50%;border:2px solid #FF4F9A}
+.blk.in .drip{animation:drop .9s cubic-bezier(.55,0,.85,.35) .1s 1 both}
+.blk.in .drip-r{animation:ripple .8s ease-out .95s 1 both}
+@keyframes drop{0%{opacity:0;transform:translateY(-80px) scaleY(.7)}15%{opacity:1}92%{opacity:1;transform:translateY(-2px) scaleY(1.1)}100%{opacity:0;transform:translateY(4px) scale(1.4,.3)}}
+@keyframes ripple{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(5,1.3)}}
+/* кнопки */
+.btn-main,.raspiv .btn-main{background:linear-gradient(100deg,#E91E63,#FF6A3D 60%,#FF4F9A);background-size:200% 100%;color:#fff;box-shadow:0 12px 26px -12px rgba(233,30,99,.65);transition:transform .2s,background-position .6s,box-shadow .2s}
+.btn-main:hover{background-position:100% 0;box-shadow:0 16px 32px -12px rgba(233,30,99,.75)}
+.btn-ghost{border-color:var(--choc);color:var(--choc)}
+/* карточки: светлое стекло с цветной тенью */
+.card,.g-card,.b-card,.path,.tg-card,.pillars li,.nums div,.inside div,.r-grid div,.raspiv .r-grid div,.trust div,.steps>div,.c-card,.cat-item,.assort a{background:rgba(255,255,255,.8)!important;border-color:rgba(255,255,255,.9)!important;box-shadow:0 18px 40px -26px rgba(139,40,120,.45)}
+.card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 26px 50px -24px rgba(233,30,99,.45)}
+.inside b,.r-grid b,.price,.panel .price{color:var(--choc)}
+.tabs{background:rgba(255,255,255,.7)}
+.igry{background:linear-gradient(135deg,#5B21B6 0%,#C2185B 55%,#FF7A3D 100%)!important;position:relative;overflow:hidden}
+.igry::before{content:"";position:absolute;width:70vmax;height:70vmax;right:-30vmax;top:-30vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,210,63,.45),rgba(255,210,63,0) 60%);animation:blob 24s ease-in-out infinite alternate;pointer-events:none}
+.igry .wrap{position:relative}
+.igry .blk span{background:none;-webkit-text-fill-color:#fff;color:#fff}
+.igry h2 em{background:linear-gradient(100deg,#FFE27A,#FFB1D3,#FFE27A);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+.spark,.raspiv .spark,footer .spark{color:#FF4F9A}
+footer{background:rgba(255,255,255,.7)!important}
+.hero-pics img{box-shadow:0 30px 60px -20px rgba(194,24,91,.4)}
+.hero-pics .p2{border-color:#fff}
+/* адвенты: последний шанс */
+.badge-hot{background:linear-gradient(100deg,#FF4F9A,#FF8A3D);color:#fff;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,79,154,.14)}}
+.adv-last{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 8px}
+.adv-last div{padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.82);box-shadow:0 18px 40px -26px rgba(139,40,120,.45)}
+.adv-last b{display:block;font:600 34px/1 Cormorant,Georgia,serif;font-variant-numeric:lining-nums;background:var(--grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.adv-last span{font-size:14px;color:var(--brown)}
+@media(max-width:700px){.adv-last{grid-template-columns:1fr}.adv-last div{display:flex;align-items:baseline;gap:12px}.adv-last b{font-size:28px;flex:0 0 auto}}
+.advent .card .price s{display:block;font:400 13px/1.2 Inter,sans-serif;color:var(--brown);text-align:right}
+.advent .card .price{line-height:1}
+/* боксы */
+.boxes-grid>*{min-width:0}
+.boxes-grid>div:last-child{background:rgba(255,255,255,.78);border-radius:26px;padding:22px 26px;box-shadow:0 24px 60px -34px rgba(139,40,120,.5)}
+@media(max-width:600px){.boxes-grid>div:last-child{padding:18px 16px}}
+.tag-new{display:inline-block;vertical-align:middle;margin-left:6px;font:600 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(100deg,#8B5CF6,#FF4F9A);padding:5px 8px;border-radius:99px}
+.pick{margin:26px 0 0}
+.pick-t{font:italic 400 24px/1.2 Cormorant,Georgia,serif;margin-bottom:12px}
+.pick-t b{font-style:normal;font-weight:600}
+.pick-b{display:flex;flex-wrap:wrap;gap:8px}
+.pick-b button{font:600 14px/1 Inter,sans-serif;padding:11px 16px;border-radius:99px;border:1.5px solid rgba(194,24,91,.25);background:rgba(255,255,255,.75);color:var(--ink);cursor:pointer;transition:all .2s}
+.pick-b button:hover{border-color:var(--choc)}
+.pick-b button[aria-pressed=true]{background:linear-gradient(100deg,#E91E63,#FF6A3D);color:#fff;border-color:transparent}
+.pick-s{font-size:14px;color:var(--brown);margin-top:10px;min-height:1.4em}
+details.box{transition:opacity .35s,filter .35s}
+details.box.dim{opacity:.32;filter:saturate(.3)}
+details.box.hit summary h3{color:var(--choc)}
+/* появление при прокрутке */
+.js .rv{transform:translateY(26px) scale(.98)}
+.js .rvh{opacity:0;transform:translateY(18px);clip-path:inset(0 0 100% 0);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),clip-path .9s cubic-bezier(.2,.7,.2,1)}
+.js .rvh.in{opacity:1;transform:none;clip-path:inset(0 0 -20% 0)}
+@media (prefers-reduced-motion:reduce){.blobs i,.pour i,.igry::before,h1 em,h2 em,.adv-last b,.badge-hot{animation:none!important}.drip,.drip-r{display:none}.js .rvh{opacity:1;transform:none;clip-path:none;transition:none}.blk::before{transform:scaleX(1);transition:none}.card:hover{transform:none}}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -546,6 +634,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
 <!-- /Yandex.Metrika counter -->
 </head>
 <body>
+<div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i></div>
 
 <header>
   <div class="wrap bar">
@@ -567,6 +656,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
       <button class="btn btn-main js-contact" id="cbtn" aria-haspopup="true" aria-expanded="false" aria-controls="cpop">Написать нам</button>
     </div>
   </div>
+<div class="pour" aria-hidden="true"><i></i></div>
 </header>
 
 <main id="top">
@@ -582,7 +672,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z" stroke-linejoin="round"/></svg>
           Напишите нам в сообщения</button>
       </div>
-      <a class="scroll-cue" href="#advent">Листайте: адвенты, боксы, игры и распивы</a>
+      <a class="scroll-cue" href="#advent">Листайте: боксы, последние адвенты, игры и распивы</a>
     </div>
     <div class="hero-pics">
       <img fetchpriority="high" decoding="async" width="1000" height="1333" class="p1" src="img/hero-dlya-nego.webp" alt="Открытый адвент для него: письмо под крышкой и семь пронумерованных коробочек">
@@ -613,9 +703,15 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
     <div class="adv-top">
       <div>
         <div class="blk" data-i="adv"><span>01</span>Адвенты</div>
-        <h2>Новогодний парфюмерный адвент</h2>
-        <p class="lead">Семь дней, семь коробочек. Две версии: розовая для неё и чёрная для него. Открываете по одной коробочке в день и слушаете каждый аромат на себе.</p>
+        <span class="badge badge-hot">Последние в этом сезоне</span>
+        <h2>Последние новогодние адвенты <em>по&nbsp;спеццене</em></h2>
+        <p class="lead">Предзаказ закрыт. Остались последние адвенты этого сезона, и на любой вариант теперь одна цена — <b>3&nbsp;000&nbsp;₽</b>. Следующие адвенты соберём только к 23 февраля и 8 марта.</p>
       </div>
+    </div>
+    <div class="adv-last">
+      <div><b>3 000 ₽</b><span>за любой адвент вместо 3 350–3 500 ₽</span></div>
+      <div><b>до 25.12</b><span>отправим по России, чтобы успел к празднику</span></div>
+      <div><b>до 30.12</b><span>привезём по Петербургу</span></div>
     </div>
 
     <div class="adv-open">
@@ -656,7 +752,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
       <article class="card">
         <div class="pic"><img decoding="async" width="900" height="1125" src="img/advent-neyo-1.webp" alt="Состав адвента для неё, Парфюмерный гардероб 1" loading="lazy"></div>
         <div class="body">
-          <div class="head"><h3>Парфюмерный гардероб&nbsp;1</h3><span class="price">3 400 ₽</span></div>
+          <div class="head"><h3>Парфюмерный гардероб&nbsp;1</h3><span class="price">3 000 ₽<s>3 400 ₽</s></span></div>
           <div class="sub">Узнаваемые ароматы на каждый день и на вечер</div>
           <ul>
             <li>Juliette Has a Gun Not a Perfume Superdose</li>
@@ -673,7 +769,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
       <article class="card">
         <div class="pic"><img decoding="async" width="900" height="1125" src="img/advent-neyo-2.webp" alt="Состав адвента для неё, Парфюмерный гардероб 2" loading="lazy"></div>
         <div class="body">
-          <div class="head"><h3>Парфюмерный гардероб&nbsp;2</h3><span class="price">3 490 ₽</span></div>
+          <div class="head"><h3>Парфюмерный гардероб&nbsp;2</h3><span class="price">3 000 ₽<s>3 490 ₽</s></span></div>
           <div class="sub">Тёплые, уютные и вечерние ароматы</div>
           <ul>
             <li>Juliette Has a Gun Not a Perfume Superdose</li>
@@ -690,7 +786,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
       <article class="card niche" data-group="neyo">
         <div class="pic"><img decoding="async" width="900" height="1125" src="img/advent-neyo-3a.webp" data-a="img/advent-neyo-3a.webp" data-b="img/advent-neyo-3b.webp" alt="Состав адвента для неё, Ниша для ценителя" loading="lazy"></div>
         <div class="body">
-          <div class="head"><h3>Ниша для ценителя</h3><span class="price">3 500 ₽</span></div>
+          <div class="head"><h3>Ниша для ценителя</h3><span class="price">3 000 ₽<s>3 500 ₽</s></span></div>
           <div class="sub">Нишевая парфюмерия и редкие дуэты</div>
           <div class="choose"><button aria-pressed="true" data-v="a">Вариант А</button><button aria-pressed="false" data-v="b">Вариант Б</button></div>
           <ul>
@@ -715,7 +811,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
       <article class="card">
         <div class="pic"><img decoding="async" width="900" height="1125" src="img/advent-nego-1.webp" alt="Состав адвента для него, Парфюмерный гардероб 1" loading="lazy"></div>
         <div class="body">
-          <div class="head"><h3>Парфюмерный гардероб&nbsp;1</h3><span class="price">3 490 ₽</span></div>
+          <div class="head"><h3>Парфюмерный гардероб&nbsp;1</h3><span class="price">3 000 ₽<s>3 490 ₽</s></span></div>
           <div class="sub">Свежие и пряные ароматы на каждый день</div>
           <ul>
             <li>Emporio Armani Stronger With You</li>
@@ -732,7 +828,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
       <article class="card">
         <div class="pic"><img decoding="async" width="900" height="1125" src="img/advent-nego-2.webp" alt="Состав адвента для него, Парфюмерный гардероб 2" loading="lazy"></div>
         <div class="body">
-          <div class="head"><h3>Парфюмерный гардероб&nbsp;2</h3><span class="price">3 390 ₽</span></div>
+          <div class="head"><h3>Парфюмерный гардероб&nbsp;2</h3><span class="price">3 000 ₽<s>3 390 ₽</s></span></div>
           <div class="sub">Тёплые, древесные и вечерние ароматы</div>
           <ul>
             <li>Emporio Armani Stronger With You</li>
@@ -749,7 +845,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
       <article class="card niche" data-group="nego">
         <div class="pic"><img decoding="async" width="900" height="1125" src="img/advent-nego-3a.webp" data-a="img/advent-nego-3a.webp" data-b="img/advent-nego-3b.webp" alt="Состав адвента для него, Ниша для ценителя" loading="lazy"></div>
         <div class="body">
-          <div class="head"><h3>Ниша для ценителя</h3><span class="price">3 350 ₽</span></div>
+          <div class="head"><h3>Ниша для ценителя</h3><span class="price">3 000 ₽<s>3 350 ₽</s></span></div>
           <div class="sub">Нишевые ароматы с характером</div>
           <div class="choose"><button aria-pressed="true" data-v="a">Вариант А</button><button aria-pressed="false" data-v="b">Вариант Б</button></div>
           <ul>
@@ -768,7 +864,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
       </article>
     </div>
 
-    <p class="adv-note">Хотите заменить аромат в составе? Напишите нам, подберём замену под ваш вкус.</p>
+    <p class="adv-note">Хотите заменить аромат в составе? Напишите нам, подберём замену под ваш вкус. Цена останется 3 000 ₽.</p>
   <div class="look">
     <h3 class="sub-h">Как это выглядит вживую</h3>
     <p class="swipe" aria-hidden="true">Листайте <span>→</span></p>
@@ -785,8 +881,20 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
 <section class="boxes-sec" id="boxes">
   <div class="wrap">
     <div class="blk" data-i="box"><span>02</span>Готовые боксы</div>
-    <h2>Наборы на любой случай</h2>
-    <p class="lead">3–4 аромата от 2 мл в кремовой коробке с шоколадной лентой. Несколько ароматов в одном боксе, чтобы выбрать свой. В бокс кладём открытку с описанием каждого аромата одной фразой. Можно взять готовый бокс или собрать персональный.</p>
+    <h2>Боксы, где ароматы <em>встречаются</em></h2>
+    <p class="lead">В каждом боксе 3–4 аромата от 2 мл, разных по настроению. Вы слушаете их по очереди, сочетаете и наслаиваете друг на друга и находите свой. К боксу кладём открытку, где каждый аромат описан одной фразой. Можно взять готовый бокс или собрать персональный.</p>
+    <div class="pick" role="group" aria-label="Подобрать бокс">
+      <p class="pick-t">Как выбрать бокс: <b>что вам ближе?</b></p>
+      <div class="pick-b">
+        <button type="button" aria-pressed="true" data-p="all">Все боксы</button>
+        <button type="button" aria-pressed="false" data-p="fresh">Свежее, на каждый день</button>
+        <button type="button" aria-pressed="false" data-p="warm">Тёплое и уютное</button>
+        <button type="button" aria-pressed="false" data-p="evening">Вечер и свидание</button>
+        <button type="button" aria-pressed="false" data-p="him">Для него</button>
+        <button type="button" aria-pressed="false" data-p="gift">Подарок, не знаю вкус</button>
+      </div>
+      <p class="pick-s" aria-live="polite"></p>
+    </div>
     <div class="boxes-grid">
       <div class="bx-side">
         <p class="ao-t">Загляните внутрь: <b>нажмите на бокс</b></p>
@@ -798,7 +906,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
         <img decoding="async" width="1000" height="1333" class="bx-photo" src="img/boksy-firmennye.webp" alt="Кремовые коробки с шоколадной лентой и роллеры с ароматами" loading="lazy">
       </div>
       <div>
-        <details class="box" name="bx" open>
+        <details class="box" name="bx" data-t="warm gift" open>
           <summary><h3>«Осень в Петербурге»</h3><div class="price">1 790 ₽<s>1 870 ₽</s></div><i class="chev" aria-hidden="true"></i></summary>
           <div class="box-b">
             <p>Когда сыро, темно в пять вечера и хочется завернуться в плед. Тёплые и сладкие ароматы.</p>
@@ -806,7 +914,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
             <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Осень в Петербурге» за 1 790 ₽.">Хочу этот бокс</button>
           </div>
         </details>
-        <details class="box" name="bx">
+        <details class="box" name="bx" data-t="evening">
           <summary><h3>«Я знаю себе цену»</h3><div class="price">2 090 ₽<s>2 170 ₽</s></div><i class="chev" aria-hidden="true"></i></summary>
           <div class="box-b">
             <p>На свидание и ужин, когда хочется, чтобы на вас оборачивались. Тёмные, магнетичные ароматы.</p>
@@ -814,7 +922,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
             <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Я знаю себе цену» за 2 090 ₽.">Хочу этот бокс</button>
           </div>
         </details>
-        <details class="box" name="bx">
+        <details class="box" name="bx" data-t="fresh gift">
           <summary><h3>«Подозрительно всё в порядке»</h3><div class="price">1 090 ₽<s>1 380 ₽</s></div><i class="chev" aria-hidden="true"></i></summary>
           <div class="box-b">
             <p>Чистые и спокойные ароматы на каждый день. Для тех, кому говорят: «Чем от вас всегда так приятно пахнет?».</p>
@@ -822,7 +930,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
             <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Подозрительно всё в порядке» за 1 090 ₽.">Хочу этот бокс</button>
           </div>
         </details>
-        <details class="box" name="bx">
+        <details class="box" name="bx" data-t="him fresh">
           <summary><h3>«Для него»</h3><div class="price">990 ₽<s>1 170 ₽</s></div><i class="chev" aria-hidden="true"></i></summary>
           <div class="box-b">
             <p>Подарок мужчине, чтобы точно угодить. Свежие и понятные ароматы.</p>
@@ -830,7 +938,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
             <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Для него» за 990 ₽.">Хочу этот бокс</button>
           </div>
         </details>
-        <details class="box" name="bx">
+        <details class="box" name="bx" data-t="gift fresh warm evening">
           <summary><h3>«Не могу решить»</h3><div class="price">1 890 ₽<s>2 260 ₽</s></div><i class="chev" aria-hidden="true"></i></summary>
           <div class="box-b">
             <p>Подарок, когда не знаете, что любит человек: по одному аромату из четырёх настроений.</p>
@@ -838,7 +946,23 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
             <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Не могу решить» за 1 890 ₽.">Хочу этот бокс</button>
           </div>
         </details>
-        <div class="box box-personal">
+        <details class="box" name="bx" data-t="warm gift">
+          <summary><h3>«Зимние ароматы для неё» <span class="tag-new">новинка</span></h3><div class="price">2 290 ₽<s>2 480 ₽</s></div><i class="chev" aria-hidden="true"></i></summary>
+          <div class="box-b">
+            <p>Минус десять, темно в четыре, а хочется пахнуть так, будто вы только что из тёплого дома. Три оттенка зимнего тепла: праздничный десерт, вечер у камина и плотная сладкая «шуба».</p>
+            <div class="comp">Kilian Angels' Share · Maison Margiela Replica By the Fireplace · Mancera Aoud Orchid</div>
+            <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Зимние ароматы для неё» за 2 290 ₽.">Хочу этот бокс</button>
+          </div>
+        </details>
+        <details class="box" name="bx" data-t="him gift evening">
+          <summary><h3>«Для него. С утра до ночи» <span class="tag-new">новинка</span></h3><div class="price">2 190 ₽<s>2 380 ₽</s></div><i class="chev" aria-hidden="true"></i></summary>
+          <div class="box-b">
+            <p>Три аромата на разное время дня: свежий на утро и работу, тёплый на свидание, сладкий и уютный на вечер. Он послушает каждый и сам поймёт, какой его.</p>
+            <div class="comp">Bvlgari Tygar · Giorgio Armani Stronger With You · Mancera Aoud Café</div>
+            <button class="btn btn-main js-contact box-order" aria-haspopup="true" aria-expanded="false" data-msg="Здравствуйте! Хочу заказать бокс «Для него. С утра до ночи» за 2 190 ₽.">Хочу этот бокс</button>
+          </div>
+        </details>
+        <div class="box box-personal" data-t="all">
           <h3>Персональный бокс</h3><div class="price">цена зависит от состава</div>
           <p>Расскажите, что вам нравится, или сыграйте в одну из наших игр ниже, и мы соберём бокс из ароматов под ваш вкус.</p>
           <div class="comp"><a class="btn btn-main" href="#igry">К играм</a></div>
@@ -892,7 +1016,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
       <div><b>от 290 ₽</b><span>Распив от 2 мл. 2 мл — это около 40 распылений: достаточно, чтобы познакомиться с ароматом и решить, подходит он вам или нет.</span></div>
       <div><b>Пробники и миниатюры</b><span>в заводской упаковке</span></div>
       <div><b>Полные флаконы</b><span>полноразмерные флаконы по ценам ниже, чем в сетевых магазинах</span></div>
-      <div><b>от 990 ₽</b><span>готовые боксы. Адвенты от 3 350 ₽</span></div>
+      <div><b>от 990 ₽</b><span>готовые боксы. Последние адвенты по 3 000 ₽</span></div>
     </div>
   </div>
 </section>
@@ -958,7 +1082,7 @@ nav a.nav-blog{color:var(--choc);font-weight:700}
     <div class="kicker">Блог</div>
     <h2>Об ароматах простыми словами</h2>
     <p class="lead">Как выбрать аромат себе и в подарок, не разбираясь в молекулах и сложных названиях.</p>
-    <div class="b-grid"><a class="b-card" href="blog/duhi-v-podarok-mame/"><small>Подарки на Новый год</small><b>Какие духи подарить маме на Новый год, если боитесь не угадать</b><span>Как выбрать духи маме в подарок на Новый год: что подсмотреть дома, почему набор лучше флакона наугад и какие боксы подойдут. От 1 090 ₽, доставка по России.</span></a><a class="b-card" href="blog/podarok-kollege-do-2000/"><small>Подарки на Новый год</small><b>Что подарить коллеге на Новый год до 2 000 ₽, чтобы подарок не пылился</b><span>Что подарить коллеге на Новый год до 2 000 ₽: распивы духов от 290 ₽ и готовые боксы из 3–4 ароматов от 990 ₽ в подарочной упаковке. Доставка по России, в СПб лично.</span></a><a class="b-card" href="blog/duhi-v-podarok-devushke/"><small>Подарки на Новый год</small><b>Какие духи подарить девушке на Новый год, чтобы она их носила</b><span>Как выбрать духи в подарок девушке на Новый год, если не знаете её любимый аромат. Наборы распивов от 1 090 ₽, адвент для неё от 3 400 ₽, бесплатный подбор и доставка по России.</span></a></div>
+    <div class="b-grid"><a class="b-card" href="blog/duhi-v-podarok-mame/"><small>Подарки на Новый год</small><b>Какие духи подарить маме на Новый год, если боитесь не угадать</b><span>Как выбрать духи маме в подарок на Новый год: что подсмотреть дома, почему набор лучше флакона наугад и какие боксы подойдут. От 1 090 ₽, доставка по России.</span></a><a class="b-card" href="blog/podarok-kollege-do-2000/"><small>Подарки на Новый год</small><b>Что подарить коллеге на Новый год до 2 000 ₽, чтобы подарок не пылился</b><span>Что подарить коллеге на Новый год до 2 000 ₽: распивы духов от 290 ₽ и готовые боксы из 3–4 ароматов от 990 ₽ в подарочной упаковке. Доставка по России, в СПб лично.</span></a><a class="b-card" href="blog/duhi-v-podarok-devushke/"><small>Подарки на Новый год</small><b>Какие духи подарить девушке на Новый год, чтобы она их носила</b><span>Как выбрать духи в подарок девушке на Новый год, если не знаете её любимый аромат. Наборы распивов от 1 090 ₽, адвент для неё по 3 000 ₽, бесплатный подбор и доставка по России.</span></a></div>
     <a class="btn btn-ghost" href="blog/">Все статьи</a>
   </div>
 </section>
@@ -1088,7 +1212,7 @@ const place=t=>{const r=t.getBoundingClientRect(),w=cp.offsetWidth,h=cp.offsetHe
 const cpMsg=document.getElementById('cpop-msg'),cpText=document.getElementById('cpop-text'),cpCopy=document.getElementById('cpop-copy'),cpMail=cp.querySelector('a[href^="mailto:"]');let curMsg='';
 const msgFor=t=>{if(t.dataset.msg)return t.dataset.msg;
  const card=t.closest('.advent .card');if(card){const h=card.querySelector('h3'),pr=card.querySelector('.price'),v=card.querySelector('.choose button[aria-pressed="true"]'),who=t.closest('#v-nego')?'для него':'для неё';
-  return 'Здравствуйте! Хочу заказать адвент '+who+' «'+h.textContent.replace(/\s+/g,' ').trim()+'»'+(v?', '+v.textContent.trim():'')+(pr?', '+pr.textContent.trim().replace(/ /g,'\u00a0'):'')+'.'}
+  return 'Здравствуйте! Хочу заказать адвент '+who+' «'+h.textContent.replace(/\s+/g,' ').trim()+'»'+(v?', '+v.textContent.trim():'')+(pr?', '+pr.firstChild.textContent.trim().replace(/ /g,'\u00a0'):'')+'.'}
  const it=t.closest('.cat-item');if(it){const n=it.querySelector('.cat-name'),b=n.querySelector('small');const brand=b?b.textContent.split('·')[0].trim():'';const name=[...n.childNodes].filter(x=>x!==b).map(x=>x.textContent).join('').trim();
   return 'Здравствуйте! Хочу заказать '+brand+' '+name+'. Подскажите, пожалуйста, какие есть объёмы и цены?'}
  return ''};
@@ -1202,5 +1326,24 @@ bs.forEach(b=>{b.addEventListener('click',()=>set(b,!b.classList.contains('open'
 })();
 </script>
 <script>(function(){var k='y:'+location.pathname;addEventListener('pagehide',function(){try{sessionStorage.setItem(k,scrollY)}catch(e){}});var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var y=null;try{y=sessionStorage.getItem(k)}catch(e){}if(y&&n&&n.type==='back_forward'){var go=function(){scrollTo({top:+y,behavior:'instant'})};addEventListener('load',function(){go();setTimeout(go,300)})}var b=document.querySelector('a.back');if(b)b.addEventListener('click',function(e){try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}})})();</script>
+<script>
+/* яркая тема: налив при прокрутке, капли у заголовков, подбор боксов */
+(()=>{const root=document.documentElement,pi=document.querySelector('.pour');let tk=0;
+const upd=()=>{tk=0;const h=root.scrollHeight-innerHeight;if(pi)pi.style.setProperty('--sp',h>0?Math.min(1,scrollY/h).toFixed(4):0)};
+addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(upd)}},{passive:true});upd();
+const blks=document.querySelectorAll('.blk');blks.forEach(b=>{['drip','drip-r'].forEach(c=>{const d=document.createElement('i');d.className=c;d.setAttribute('aria-hidden','true');b.appendChild(d)})});
+const hs=document.querySelectorAll('section h2,section .lead');
+if(!('IntersectionObserver' in window)){root.classList.add('no-io');return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+blks.forEach(b=>io.observe(b));
+hs.forEach(el=>{if(el.closest('.hero'))return;const r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('rvh');io.observe(el)});
+})();
+(()=>{const bs=document.querySelectorAll('.pick-b button'),items=[...document.querySelectorAll('details.box[data-t]')],out=document.querySelector('.pick-s');if(!bs.length)return;
+const say={all:'',fresh:'Чистые и свежие ароматы, которые подходят на работу и на каждый день.',warm:'Тёплые и сладкие ароматы, в которые хочется завернуться зимой.',evening:'Ароматы для вечера и свидания, когда хочется, чтобы на вас обернулись.',him:'Боксы для мужчины: от свежих на каждый день до тёплых вечерних.',gift:'Когда не знаете вкус человека, берите бокс с ароматами разного настроения: свой найдётся.'};
+bs.forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.p;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));let first=null;
+items.forEach(d=>{const ok=p==='all'||d.dataset.t.split(' ').includes(p);d.classList.toggle('dim',!ok);d.classList.toggle('hit',ok&&p!=='all');if(ok&&!first)first=d});
+items.forEach(d=>d.open=false);if(first)first.open=true;
+if(out){const n=p==='all'?0:items.filter(d=>!d.classList.contains('dim')).length;out.textContent=p==='all'?'':say[p]+' Подходит: '+n+' '+(n===1?'бокс':n<5?'бокса':'боксов')+'.'}}))})();
+</script>
 </body>
 </html>
