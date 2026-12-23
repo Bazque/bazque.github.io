@@ -29,7 +29,8 @@ MONTHS = ["января", "февраля", "марта", "апреля", "ма�
 
 # Страницы сайта, которые всегда идут в sitemap (кроме статей)
 STATIC_PAGES = [("/", "weekly", "1.0"), ("/blog/", "weekly", "0.8"), ("/quiz/", "monthly", "0.6"),
-                ("/obraz/", "monthly", "0.6"), ("/en/", "monthly", "0.3")]
+                ("/obraz/", "monthly", "0.6"), ("/kvizy/", "monthly", "0.6"),
+                ("/advent/", "weekly", "0.7"), ("/en/", "monthly", "0.3")]
 
 METRIKA = """<!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -79,6 +80,23 @@ CTA = """<div class="cta">
   <a class="btn" href="https://ig.me/m/tut_tvoy_aromat" target="_blank" rel="noopener">Напишите нам в директ</a>
 </div>"""
 
+
+
+def img_attrs(src):
+    """src картинки статьи: если рядом лежит .webp той же картинки, берём его (он легче),
+    и добавляем размеры, чтобы страница не прыгала при загрузке."""
+    local = ROOT / src.lstrip("/")
+    webp = local.with_suffix(".webp")
+    if src.startswith("/img/") and webp.exists():
+        src, local = src.rsplit(".", 1)[0] + ".webp", webp
+    attrs = f'src="{html.escape(src)}"'
+    try:
+        from PIL import Image
+        with Image.open(local) as im:
+            attrs += f' width="{im.width}" height="{im.height}"'
+    except Exception:
+        pass
+    return attrs
 
 def head(title, desc, url, image, og_type="article", extra=""):
     t, d = html.escape(title), html.escape(desc)
@@ -155,7 +173,7 @@ def md(text):
         m = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)", line)
         if m:
             flush(); alt = html.escape(m.group(1))
-            out.append(f'<figure><img src="{html.escape(m.group(2))}" alt="{alt}" loading="lazy"><figcaption>{alt}</figcaption></figure>'); continue
+            out.append(f'<figure><img {img_attrs(m.group(2))} alt="{alt}" loading="lazy" decoding="async"><figcaption>{alt}</figcaption></figure>'); continue
         if line.startswith("> "):
             flush(); out.append(f'<div class="note">{inline(line[2:])}</div>'); continue
         m = re.match(r"^(-|\d+\.)\s+(.*)", line)
