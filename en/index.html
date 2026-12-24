@@ -84,6 +84,8 @@ nav a:hover{color:var(--choc)}
 .hs-boxes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2.4vw,28px);padding-bottom:40px}
 .hs-boxes .box2 figcaption{font-size:20px;bottom:-30px;text-align:center}
 .hs-boxes .box2 .hint{top:30%}
+/* бокс стоит на одной линии с адвентом: на фото он выше */
+.hs-boxes .hs-lenta .cl{top:15.5%}.hs-boxes .hs-lenta .op{top:-3.7%}
 .hs-adv{position:relative}
 .hs-sw{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);display:flex;padding:3px;border-radius:99px;background:rgba(255,255,255,.8);border:1px solid var(--line);white-space:nowrap;z-index:2}
 .hs-sw button{border:0;background:none;font:500 13px/1 Inter,sans-serif;color:var(--brown);padding:7px 12px;border-radius:99px;cursor:pointer;transition:background .25s,color .25s}
@@ -454,7 +456,7 @@ footer a:hover{color:#fff}
         </figure>
           <div class="hs-sw" role="group" aria-label="advent calendar"><button type="button" data-v="neyo" aria-pressed="true">for her</button><button type="button" data-v="nego" aria-pressed="false">for him</button></div>
         </div>
-        <figure class="box2" tabindex="0" role="button" aria-pressed="false" aria-label="Open the gift box">
+        <figure class="box2 hs-lenta" tabindex="0" role="button" aria-pressed="false" aria-label="Open the gift box">
           <img class="cl" decoding="async" src="../img/box/lenta-1.webp?v=1" alt="Closed signature box: cream box with a chocolate ribbon" width="896" height="920">
           <img class="op" decoding="async" src="../img/box/lenta-3.webp?v=1" alt="Box open: fragrances in a holographic pouch and tissue paper" width="896" height="920">
           <div class="hint" aria-hidden="true"><span><b>Open</b></span></div>
