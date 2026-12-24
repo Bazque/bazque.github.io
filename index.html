@@ -96,8 +96,12 @@ nav a:hover{color:var(--choc)}
 .hs-adv .box2.sw img{filter:opacity(0)}
 @media(max-width:520px){.hs-sw button{font-size:12px;padding:7px 9px}}
 .hs-shelf{min-width:0}
-.hs-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 10px;font:600 13px/1.2 Inter,sans-serif;color:var(--choc);letter-spacing:.02em}
+.hs-t{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 10px;font:600 13px/1.2 Inter,sans-serif;color:var(--choc);letter-spacing:.02em}
 .hs-t span{font-weight:400;color:var(--brown)}
+.hs-nav{display:flex;align-items:center;gap:8px}
+.hs-nav button{width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--choc);font:500 17px/1 Inter,sans-serif;cursor:pointer;touch-action:manipulation;transition:background .25s,color .25s}
+.hs-nav button:active{background:var(--choc);color:#fff}
+@media(hover:hover){.hs-nav button:hover{background:var(--choc);color:#fff}.hs-track{cursor:grab}.hs-track.drag{cursor:grabbing;user-select:none}.hs-track.drag .hs-fl{pointer-events:none}}
 .hs-track{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 8px;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .hs-track::-webkit-scrollbar{display:none}
 .hs-fl{flex:0 0 112px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px 10px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid var(--line);text-align:center;text-decoration:none;color:var(--choc);cursor:pointer;font:inherit;transition:transform .3s}
@@ -707,7 +711,7 @@ details.box.hit summary h3{color:var(--choc)}
         </figure>
       </div>
       <div class="hs-shelf">
-        <p class="hs-t">Распивы в наличии <span>листайте →</span></p>
+        <p class="hs-t">Распивы в наличии <span class="hs-nav">листайте<button type="button" data-d="-1" aria-label="Листать распивы назад">←</button><button type="button" data-d="1" aria-label="Листать распивы вперёд">→</button></span></p>
         <div class="hs-track" id="heroShelf" aria-label="Распивы в наличии"></div>
       </div>
     </div>
@@ -1374,12 +1378,26 @@ const tr=document.getElementById('heroShelf');if(!tr)return;
  tr.addEventListener('click',ev=>{const a=ev.target.closest('.hs-fl');if(!a)return;const b=document.querySelector(`#shelf button[data-i="${a.dataset.i}"]`);if(!b)return;ev.preventDefault();document.getElementById('catalog').scrollIntoView({behavior:'smooth'});setTimeout(()=>{b.scrollIntoView({block:'nearest',inline:'center'});b.click()},700)});
  if(!tr.children.length){hs.querySelector('.hs-shelf').hidden=true;return}
  tr.innerHTML+=tr.innerHTML.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');
- if(calm)return;let pause=0,x=0,vis=true;
+ let pause=calm?Infinity:0,x=0,vis=true,go=0,drag=null,moved=false;
+ const kids=tr.children,period=()=>kids[kids.length/2].offsetLeft-kids[0].offsetLeft;
+ const put=v=>{const p=period();x=((v%p)+p)%p;tr.scrollLeft=x};
  new IntersectionObserver(([en])=>vis=en.isIntersecting).observe(tr);
- const hold=()=>pause=performance.now()+3500;['pointerdown','wheel','touchstart','focusin'].forEach(t=>tr.addEventListener(t,hold,{passive:true}));
- tr.addEventListener('mouseenter',()=>pause=Infinity);tr.addEventListener('mouseleave',hold);
- let t0=performance.now();const half=()=>tr.scrollWidth/2;
- const tick=t=>{const dt=Math.min(t-t0,50);t0=t;if(vis&&t>pause){x+=dt*.03;if(x>=half())x-=half();tr.scrollLeft=x}else{x=tr.scrollLeft;if(x>=half()){x-=half();tr.scrollLeft=x}}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+ const hold=()=>{if(!calm)pause=performance.now()+3500};['pointerdown','wheel','touchstart','touchmove','focusin'].forEach(t=>tr.addEventListener(t,()=>{go=0;hold()},{passive:true}));
+ tr.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pause=Infinity});tr.addEventListener('pointerleave',hold);
+ /* стрелки: сдвиг на столько флаконов, сколько видно целиком */
+ hs.querySelectorAll('.hs-nav button').forEach(b=>b.addEventListener('click',()=>{const w=kids[1].offsetLeft-kids[0].offsetLeft,d=b.dataset.d*w*Math.max(1,Math.floor(tr.clientWidth/w));hold();if(calm)put(tr.scrollLeft+d);else{if(!go)x=tr.scrollLeft;go+=d}}));
+ /* мышью ленту можно тянуть */
+ tr.addEventListener('dragstart',e=>e.preventDefault());
+ tr.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType==='mouse'&&e.button===0)drag={px:e.clientX,x:tr.scrollLeft}});
+ addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.px;if(!moved&&Math.abs(d)<6)return;moved=true;tr.classList.add('drag');put(drag.x-d)});
+ ['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{if(!drag)return;drag=null;tr.classList.remove('drag');if(moved&&!tr.matches(':hover'))hold()}));
+ tr.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false}},true);
+ let t0=performance.now();
+ const tick=t=>{const dt=Math.min(t-t0,50);t0=t;
+  if(go){const s=Math.abs(go)<.5?go:go*(1-Math.exp(-dt/130));go-=s;put(x+s)}
+  else if(!drag&&vis&&t>pause)put(x+dt*.03);
+  else if(!drag){x=tr.scrollLeft;if(x>=period())put(x)}
+  requestAnimationFrame(tick)};requestAnimationFrame(tick);
 })();
 </script>
 <script>(function(){var k='y:'+location.pathname;addEventListener('pagehide',function(){try{sessionStorage.setItem(k,scrollY)}catch(e){}});var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var y=null;try{y=sessionStorage.getItem(k)}catch(e){}if(y&&n&&n.type==='back_forward'){var go=function(){scrollTo({top:+y,behavior:'instant'})};addEventListener('load',function(){go();setTimeout(go,300)})}var b=document.querySelector('a.back');if(b)b.addEventListener('click',function(e){try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}})})();</script>
