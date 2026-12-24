@@ -445,13 +445,23 @@ h1,h2{text-wrap:balance}
 footer.has-sp{overflow:hidden}
 /* /stars-all */
 /* how */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px;counter-reset:s}
-.steps div{counter-increment:s}
-.steps div::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--choc);color:#fff;font:600 22px Cormorant,serif;margin-bottom:14px}
-.steps h3{font-size:24px;margin-bottom:6px}
-.steps p{font-size:15px;color:#4a403b}
-@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.steps>div{display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto auto 1fr;column-gap:28px;padding:34px 34px 36px;border-radius:26px}
+.steps .fl{grid-row:1/4;width:84px;height:auto;color:var(--choc);overflow:visible}
+.steps .st-n{font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--choc);margin:8px 0 10px}
+.steps h3{font-size:28px;line-height:1.15;margin-bottom:10px}
+.steps p{font-size:16px;line-height:1.6;color:#4a403b}
+/* флакон наполняется с каждым шагом: --lv — верх жидкости */
+.steps .lq{transform:translateY(var(--lv));transition:transform 1.8s cubic-bezier(.3,.7,.2,1) .35s}
+.js .steps>.rv:not(.in) .lq{transform:translateY(92px)}
+.steps .wv{animation:wave 3.6s linear infinite}
+@keyframes wave{to{transform:translateX(-40px)}}
+.steps .tw{color:#FF8A3D;transform-box:fill-box;transform-origin:center;animation:twinkle 2.6s ease-in-out infinite}
+.steps .tw+.tw{color:#FF4F9A;animation-delay:-1.3s}
+@keyframes twinkle{50%{transform:scale(.45);opacity:.35}}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:18px}}
+@media(max-width:600px){.steps>div{grid-template-columns:58px 1fr;grid-template-rows:auto auto auto;column-gap:18px;padding:26px 24px 28px;border-radius:22px}.steps .fl{width:58px;grid-row:1/3}.steps .st-n{align-self:end}.steps h3{font-size:26px;margin:0;align-self:start}.steps p{grid-column:1/3;margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.steps .wv,.steps .tw{animation:none}.steps .lq{transition:none}}
 .trust{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:48px}
 .trust div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
 .trust h3{font-size:23px;margin-bottom:6px}
@@ -1132,10 +1142,10 @@ details.box.hit summary h3{color:var(--choc)}
     <div class="kicker">Как заказать</div>
     <h2>Четыре шага до вашего аромата</h2>
     <div class="steps">
-      <div><h3>Напишите нам</h3><p>Куда удобно: директ Instagram, ВКонтакте, Telegram или почта (<a href="#contacts">все контакты</a>). Расскажите, что выбрали или для кого ищете подарок.</p></div>
-      <div><h3>Подберём бесплатно</h3><p>Зададим пару вопросов о вкусе и настроении и предложим варианты.</p></div>
-      <div><h3>Упакуем как подарок</h3><p>Коробка, лента, тишью и пупырка с сердечками. Можно сразу дарить.</p></div>
-      <div><h3>Доставим</h3><p>Лично по договорённости в Санкт-Петербурге. По России сервисами доставки: СДЭК, Яндекс Доставка, 5Post, Почта России, а также через Ozon и Wildberries.</p></div>
+      <div><svg class="fl" style="--lv:77px" viewBox="0 0 72 96" aria-hidden="true"><defs><clipPath id="flc"><rect x="9" y="33" width="54" height="58" rx="11"/></clipPath><linearGradient id="flg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="60" y2="58"><stop stop-color="#FF8A3D"/><stop offset=".5" stop-color="#FF4F9A"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><g clip-path="url(#flc)"><rect x="9" y="33" width="54" height="58" fill="#fff" opacity=".7"/><g class="lq"><path class="wv" fill="url(#flg)" d="M-4 0q10-5 20 0t20 0 20 0 20 0 20 0 20 0V70H-4z"/></g></g><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="30" width="60" height="64" rx="14"/><path d="M28 30v-8h16v8"/><rect x="24" y="4" width="24" height="18" rx="5"/></g><path d="M16 44v26" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".75"/></svg><span class="st-n">Шаг 1</span><h3>Напишите нам</h3><p>Куда удобно: директ Instagram, ВКонтакте, Telegram или почта (<a href="#contacts">все контакты</a>). Расскажите, что выбрали или для кого ищете подарок.</p></div>
+      <div><svg class="fl" style="--lv:65px" viewBox="0 0 72 96" aria-hidden="true"><g clip-path="url(#flc)"><rect x="9" y="33" width="54" height="58" fill="#fff" opacity=".7"/><g class="lq"><path class="wv" fill="url(#flg)" d="M-4 0q10-5 20 0t20 0 20 0 20 0 20 0 20 0V70H-4z"/></g></g><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="30" width="60" height="64" rx="14"/><path d="M28 30v-8h16v8"/><rect x="24" y="4" width="24" height="18" rx="5"/></g><path d="M16 44v26" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".75"/></svg><span class="st-n">Шаг 2</span><h3>Подберём бесплатно</h3><p>Зададим пару вопросов о вкусе и настроении и предложим варианты.</p></div>
+      <div><svg class="fl" style="--lv:53px" viewBox="0 0 72 96" aria-hidden="true"><g clip-path="url(#flc)"><rect x="9" y="33" width="54" height="58" fill="#fff" opacity=".7"/><g class="lq"><path class="wv" fill="url(#flg)" d="M-4 0q10-5 20 0t20 0 20 0 20 0 20 0 20 0V70H-4z"/></g></g><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="30" width="60" height="64" rx="14"/><path d="M28 30v-8h16v8"/><rect x="24" y="4" width="24" height="18" rx="5"/></g><path d="M16 44v26" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".75"/></svg><span class="st-n">Шаг 3</span><h3>Упакуем как подарок</h3><p>Коробка, лента, тишью и пупырка с сердечками. Можно сразу дарить.</p></div>
+      <div><svg class="fl" style="--lv:41px" viewBox="0 0 72 96" aria-hidden="true"><g clip-path="url(#flc)"><rect x="9" y="33" width="54" height="58" fill="#fff" opacity=".7"/><g class="lq"><path class="wv" fill="url(#flg)" d="M-4 0q10-5 20 0t20 0 20 0 20 0 20 0 20 0V70H-4z"/></g></g><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="30" width="60" height="64" rx="14"/><path d="M28 30v-8h16v8"/><rect x="24" y="4" width="24" height="18" rx="5"/></g><path d="M16 44v26" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".75"/><path class="tw" fill="currentColor" d="M70 4c.5 5 4 8.5 9 9-5 .5-8.5 4-9 9-.5-5-4-8.5-9-9 5-.5 8.5-4 9-9z"/><path class="tw" fill="currentColor" d="M3 14c.5 5 4 8.5 9 9-5 .5-8.5 4-9 9-.5-5-4-8.5-9-9 5-.5 8.5-4 9-9z"/></svg><span class="st-n">Шаг 4</span><h3>Доставим</h3><p>Лично по договорённости в Санкт-Петербурге. По России сервисами доставки: СДЭК, Яндекс Доставка, 5Post, Почта России, а также через Ozon и Wildberries.</p></div>
     </div>
     <div class="trust">
       <div><h3>Только оригиналы</h3><p>Работаем только с оригинальными ароматами во всех форматах: от полноразмерных флаконов до распивов в наших адвентах и боксах.</p></div>
