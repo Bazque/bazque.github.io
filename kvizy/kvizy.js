@@ -3,24 +3,20 @@ const Q=[{"id":"parfyumeriya","t":"Парфюмерная разминка","sub
 const D={"Juliette Has a Gun Not a Perfume Superdose": "как ваша кожа, только в свой лучший день", "RudRoss Montana": "аромат человека, у которого всё в порядке", "DKNY Be Delicious": "бодрый и хрустящий, как утро без опозданий", "Jo Malone Wood Sage & Sea Salt": "прогулка по берегу в ветреный день", "Guerlain Homme L'Eau": "свежий и собранный, как утро с планом", "Bvlgari Le Gemme Tygar": "яркий, солнечный и с характером", "Kilian Angels' Share": "как десерт, который вы честно заслужили", "Essential Parfums Ambre Latte": "большая кружка чего-то тёплого в руках", "Mancera Aoud Café": "вечер в кофейне, когда за окном мокрый снег", "Chanel Coco Noir": "маленькое чёрное платье, только в жидком виде", "Carine Roitfeld Lawrence": "магнетичный и очень близкий, как шёпот", "Bybozo Habibi": "пряный, тёплый и немного дерзкий", "Chopard Rose Malaki": "роза, которая знает себе цену", "Coach Floral": "лёгкий и светлый, как первое тепло", "Ex Nihilo Fleur Narcotique": "букет, от которого кружится голова", "Le Labo Another 13": "тихий, но его почему-то замечают все", "Essential Parfums Bois Impérial": "прогулка по лесу в хорошем пальто", "Maison Margiela By the Fireplace": "камин на даче, когда за окном ноябрь"};
 const DM='https://ig.me/m/tut_tvoy_aromat';
 
-/* Акция: 3 квиза с правильными ответами на 80% и выше → код. Условия меняются здесь. */
-const PROMO={bonus:'распив 1 мл в подарок к первому заказу',until:'20 декабря',draw:'21 декабря',end:'2026-12-21'};
+/* Бонус: любой квиз с правильными ответами на 80% и выше → код на скидку. Условия меняются здесь. */
+const PROMO={short:'Скидка 10% на распивы',bonus:'скидку 10% на распивы в первом заказе'};
 const best=JSON.parse(localStorage.getItem('kvizy-best')||'{}');
 function passed(){return Q.filter(x=>x.type==='v'&&best[x.id]!=null&&best[x.id]/x.q.length>=0.8)}
-function promoOn(){return new Date()<new Date(PROMO.end+'T00:00:00+03:00')}
 function code(){let c=localStorage.getItem('kvizy-code');if(!c){c='КВИЗ-'+String(Math.floor(1000+Math.random()*9000));localStorage.setItem('kvizy-code',c)}return c}
-function promoBox(){
-  if(!promoOn())return'';
-  const n=passed().length;
-  if(n>=3)return `<div class="promo win"><small>Акция выполнена</small><h3>Ваш код: <span>${code()}</span></h3><p>Напишите этот код нам в сообщения до ${PROMO.until}. Дарим ${PROMO.bonus}, и вы участвуете в розыгрыше адвента ${PROMO.draw}.</p><a class="btn btn-main wide" href="${DM}" target="_blank" rel="noopener">Напишите нам в сообщения</a>${rules()}</div>`;
-  return `<div class="promo"><small>Акция до ${PROMO.until}</small><h3>Три квиза на 80% — и адвент может стать вашим</h3><p>Ответьте верно хотя бы на 80% вопросов в любых трёх викторинах. Каждый, кто справится, получит ${PROMO.bonus}, а ${PROMO.draw} мы разыграем один новогодний адвент среди всех участников.</p><div class="pbar"><i style="width:${n/3*100}%"></i></div><p class="pn">Пройдено: ${n} из 3</p>${rules()}</div>`;
+/* cta=false, когда кнопка «Напишите нам» уже есть ниже на экране */
+function promoBox(cta=true){
+  if(passed().length)return `<div class="promo win"><small>${PROMO.short} ваша</small><h3>Ваш код: <span>${code()}</span></h3><p>Напишите этот код нам в сообщения, и мы дадим ${PROMO.bonus}.</p>${cta?`<a class="btn btn-main wide" href="${DM}" target="_blank" rel="noopener">Напишите нам в сообщения</a>`:''}${rules()}</div>`;
+  return `<div class="promo"><small>Бонус за знания</small><h3>${PROMO.short}</h3><p>Ответьте верно хотя бы на 80% вопросов в любом квизе. Покажем ваш личный код, он даёт ${PROMO.bonus}.</p>${rules()}</div>`
 }
-function rules(){return `<details class="rules"><summary>Условия акции</summary><ul>
-<li>Сроки: код принимаем в сообщениях Instagram @tut_tvoy_aromat до ${PROMO.until} включительно.</li>
-<li>Засчитываются викторины, где верно не меньше 80% ответов. Каждую викторину можно пройти один раз, засчитывается первая попытка.</li>
-<li>Подарок за код: ${PROMO.bonus}. Один подарок на одного человека.</li>
-<li>Приз розыгрыша: один новогодний парфюмерный адвент, «для неё» или «для него» на выбор победителя.</li>
-<li>Победителя выберем ${PROMO.draw} случайным образом среди всех, кто прислал код, и объявим в сторис. Участие бесплатное, публиковать что-либо не нужно.</li>
+function rules(){return `<details class="rules"><summary>Условия</summary><ul>
+<li>Засчитывается квиз, где верно не меньше 80% ответов. Каждый квиз можно пройти один раз, но подойдёт любой из них.</li>
+<li>Код пришлите нам в сообщения Instagram @tut_tvoy_aromat до оформления заказа.</li>
+<li>Один код на одного человека, на один заказ. Скидка действует на распивы, на боксы и адвенты не распространяется.</li>
 </ul></details>`}
 const app=document.getElementById('app');
 const L='АБВГ';
@@ -73,11 +69,11 @@ function result(locked){
     <p>Это разминка из пяти вопросов. Полный портрет с кодом и подборкой пробников даёт игра «Парфюмерный портрет».</p>
     <div class="cta"><a class="btn btn-main wide" href="${DM}" target="_blank" rel="noopener">Напишите нам в сообщения</a><a class="btn btn-ghost wide" href="../quiz/">Пройти «Парфюмерный портрет»</a></div>${others()}</div>`;
   }else{
-    const n=cur.q.length;done[cur.id]=score;const was=passed().length;best[cur.id]=Math.max(best[cur.id]||0,score);localStorage.setItem('kvizy-best',JSON.stringify(best));const now=passed().length;
+    const n=cur.q.length;done[cur.id]=score;best[cur.id]=Math.max(best[cur.id]||0,score);localStorage.setItem('kvizy-best',JSON.stringify(best));
     const msg=score===n?'Безупречно. Вы точно разбираетесь в ароматах лучше многих.':score>=n*0.6?'Отличный результат! Почти всё знали.':score>=n*0.3?'Неплохо! Теперь вы знаете больше, чем утром.':'Зато теперь вы знаете то, чего не знают ваши друзья.';
     h=`<div class="res"><p class="kicker">${esc(cur.t)}</p><div class="big">${score}<span style="font-size:.45em;color:var(--brown)"> из ${n}</span></div><h2>${msg}</h2><p style="font-size:13px;color:var(--brown)">${locked?'Вы уже прошли этот квиз. Каждую викторину можно пройти один раз, результат засчитан.':'Каждую викторину можно пройти один раз, этот результат засчитан.'}</p>
     <p>Знания знаниями, а аромат лучше всего выбирать на себе. Подберём пробники под ваш характер и настроение.</p>
-    ${promoBox()}<div class="cta"><a class="btn btn-main wide" href="${DM}" target="_blank" rel="noopener">Напишите нам в сообщения</a><a class="btn btn-ghost wide" href="../quiz/">Пройти «Парфюмерный портрет»</a></div>${others()}</div>`;
+    ${promoBox(false)}<div class="cta"><a class="btn btn-main wide" href="${DM}" target="_blank" rel="noopener">Напишите нам в сообщения</a><a class="btn btn-ghost wide" href="../quiz/">Пройти «Парфюмерный портрет»</a></div>${others()}</div>`;
   }
   localStorage.setItem('kvizy-done',JSON.stringify(done));
   render(h);bindOthers();
