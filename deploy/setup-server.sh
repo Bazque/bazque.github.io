@@ -66,6 +66,8 @@ fi
 
 # 3. Настройки nginx
 CERT="/etc/letsencrypt/live/$DOMAIN/fullchain.pem"
+# Чужие сайты не могут показать наш внутри своей страницы. Исключение: Вебвизор Яндекс.Метрики.
+CSP="object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://*.yandex.ru https://*.yandex.com https://*.ya.ru https://webvisor.com https://*.webvisor.com"
 write_conf() {
   local names listen_extra=""
   if [ -n "$DOMAIN" ]; then names="$DOMAIN www.$DOMAIN"; else names="_"; listen_extra=" default_server"; fi
@@ -101,10 +103,17 @@ server {
     server_name $DOMAIN;
     ssl_certificate     $CERT;
     ssl_certificate_key /etc/letsencrypt/live/$DOMAIN/privkey.pem;
+    # Заголовки защиты. Внутри location ниже нельзя писать add_header:
+    # nginx тогда перестаёт отдавать все заголовки отсюда.
     add_header Strict-Transport-Security "max-age=31536000" always;
 CONF
     fi
     cat <<CONF
+    server_tokens off;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Content-Security-Policy "$CSP" always;
+
     root $SITE_DIR;
     index index.html;
     charset utf-8;
@@ -116,7 +125,7 @@ CONF
 
     location / { try_files \$uri \$uri/ =404; }
     location ~* \.(jpg|jpeg|png|webp|gif|svg|woff2|ico)$ { expires 7d; try_files \$uri =404; }
-    location ~* \.html$ { add_header Cache-Control "no-cache"; try_files \$uri =404; }
+    location ~* \.html$ { expires -1; try_files \$uri =404; }
     location ~ /\. { deny all; }
 }
 CONF
@@ -170,16 +179,40 @@ fi
 
 # 5. Ключ для GitHub (создаётся один раз)
 KEYDIR=/root/.tut-tvoy-aromat-deploy
+RECEIVER=/usr/local/bin/site-receive
+# Ключ GitHub умеет только одно: принять файлы сайта через rsync в папку сайта.
+cat > "$RECEIVER" <<RECV
+#!/bin/bash
+# Создан deploy/setup-server.sh. Любая другая команда по ключу выкладки отклоняется.
+set -f
+read -r -a a <<< "\${SSH_ORIGINAL_COMMAND:-}"
+n=\${#a[@]}
+deny() { echo "Этот ключ умеет только выкладывать сайт." >&2; exit 1; }
+[ "\$n" -ge 5 ] && [ "\${a[0]}" = rsync ] && [ "\${a[1]}" = --server ] || deny
+[ "\${a[n-2]}" = . ] && [ "\${a[n-1]}" = "$SITE_DIR/" ] || deny
+for ((i = 2; i < n - 2; i++)); do
+  case "\${a[i]}" in
+    --delete|--delete-before|--delete-during|--delete-after) ;;
+    --*) deny ;;
+    -*) [[ "\${a[i]}" =~ ^-[A-Za-z0-9.]+\$ ]] || deny ;;
+    *) deny ;;
+  esac
+done
+exec /usr/bin/rsync "\${a[@]:1}"
+RECV
+chmod 755 "$RECEIVER"
 if [ ! -f "$KEYDIR/key.pub" ]; then
   mkdir -p "$KEYDIR"; chmod 700 "$KEYDIR"
   ssh-keygen -q -t ed25519 -N "" -C "github-deploy-tut-tvoy-aromat" -f "$KEYDIR/key"
   install -d -m 700 -o "$DEPLOY_USER" -g "$DEPLOY_USER" "/home/$DEPLOY_USER/.ssh"
-  echo "restrict $(cat "$KEYDIR/key.pub")" >> "/home/$DEPLOY_USER/.ssh/authorized_keys"
+  echo "restrict,command=\"$RECEIVER\" $(cat "$KEYDIR/key.pub")" >> "/home/$DEPLOY_USER/.ssh/authorized_keys"
   chown "$DEPLOY_USER:$DEPLOY_USER" "/home/$DEPLOY_USER/.ssh/authorized_keys"
   chmod 600 "/home/$DEPLOY_USER/.ssh/authorized_keys"
   NEWKEY=yes
 else
   NEWKEY=no
+  # Ключ создан старой версией скрипта: добавляем ему то же ограничение.
+  sed -i "/github-deploy-tut-tvoy-aromat/s#^restrict ssh-#restrict,command=\"$RECEIVER\" ssh-#" "/home/$DEPLOY_USER/.ssh/authorized_keys"
 fi
 
 SSHPORT="$(sshd -T 2>/dev/null | awk '$1=="port"{print $2; exit}' || true)"; SSHPORT="${SSHPORT:-22}"

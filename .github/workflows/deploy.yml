@@ -9,6 +9,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-server
   cancel-in-progress: false
@@ -30,8 +33,11 @@ jobs:
             echo "ready=yes" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      # Версия закреплена по коммиту: подмена тега v4 до нас не доедет.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: steps.check.outputs.ready == 'yes'
+        with:
+          persist-credentials: false
 
       - name: Отправка файлов на сервер
         if: steps.check.outputs.ready == 'yes'
