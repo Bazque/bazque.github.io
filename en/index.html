@@ -107,7 +107,7 @@ nav a:hover{color:var(--choc)}
 .hs-fl img{height:96px;width:auto;max-width:92px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(70,40,20,.18))}
 .hs-fl small{font:500 10.5px/1.2 Inter,sans-serif;color:var(--brown);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
 .hs-fl b{font:600 13px/1.2 Inter,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media(max-width:860px){.hero .wrap{gap:20px}.hero-show{display:contents}.hs-boxes{order:-1;max-width:420px;margin:0 auto;width:100%;padding-bottom:40px}.hs-shelf{max-width:520px;margin:6px auto 0;width:100%}.hs-boxes .box2 figcaption{font-size:18px;bottom:-26px}}
+@media(max-width:860px){.hero .wrap{gap:20px}.hero-show{display:contents}.hs-boxes,.hero .deco{display:none}.hs-shelf{max-width:520px;margin:6px auto 0;width:100%}}
 .assort{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;list-style:none;padding:0;margin:22px 0 0;max-width:520px}
 .assort li:last-child{grid-column:1/-1}
 .assort a{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;line-height:1.3;background:var(--paper);font-size:14px;color:var(--ink);text-decoration:none}
@@ -449,16 +449,16 @@ footer a:hover{color:#fff}
       <div class="hs-boxes">
         <div class="hs-adv">
         <figure class="box2" id="heroAdv" tabindex="0" role="button" aria-pressed="false" aria-label="Open the advent calendar">
-          <img class="cl" fetchpriority="high" decoding="async" src="../img/box/neyo-1.webp?v=4" alt="Closed advent calendar: pink box with a burgundy sticker" width="896" height="920">
-          <img class="op" decoding="async" src="../img/box/neyo-3.webp?v=4" alt="Advent calendar open: seven numbered little boxes" width="896" height="920">
+          <img class="cl" fetchpriority="high" loading="lazy" decoding="async" src="../img/box/neyo-1.webp?v=4" alt="Closed advent calendar: pink box with a burgundy sticker" width="896" height="920">
+          <img class="op" loading="lazy" decoding="async" src="../img/box/neyo-3.webp?v=4" alt="Advent calendar open: seven numbered little boxes" width="896" height="920">
           <div class="hint" aria-hidden="true"><span><b>Open</b></span></div>
           
         </figure>
           <div class="hs-sw" role="group" aria-label="advent calendar"><button type="button" data-v="neyo" aria-pressed="true">for her</button><button type="button" data-v="nego" aria-pressed="false">for him</button></div>
         </div>
         <figure class="box2 hs-lenta" tabindex="0" role="button" aria-pressed="false" aria-label="Open the gift box">
-          <img class="cl" decoding="async" src="../img/box/lenta-1.webp?v=1" alt="Closed signature box: cream box with a chocolate ribbon" width="896" height="920">
-          <img class="op" decoding="async" src="../img/box/lenta-3.webp?v=1" alt="Box open: fragrances in a holographic pouch and tissue paper" width="896" height="920">
+          <img class="cl" loading="lazy" decoding="async" src="../img/box/lenta-1.webp?v=1" alt="Closed signature box: cream box with a chocolate ribbon" width="896" height="920">
+          <img class="op" loading="lazy" decoding="async" src="../img/box/lenta-3.webp?v=1" alt="Box open: fragrances in a holographic pouch and tissue paper" width="896" height="920">
           <div class="hint" aria-hidden="true"><span><b>Open</b></span></div>
           <figcaption>signature box</figcaption>
         </figure>
@@ -1040,7 +1040,7 @@ hs.querySelectorAll('.hs-sw button').forEach(btn=>btn.addEventListener('click',(
  const [cl,op]=[adv.querySelector('.cl'),adv.querySelector('.op')];const was=adv.classList.contains('open');adv.classList.add('sw');
  setTimeout(()=>{cl.src=v[0];op.src=v[1];cl.alt=v[2];op.alt=v[3];adv.setAttribute('aria-label',v[4]);(cl.decode?cl.decode():Promise.resolve()).catch(()=>{}).then(()=>adv.classList.remove('sw'))},250);
  if(was){adv.classList.remove('open');adv.setAttribute('aria-pressed',false)}}));
-addEventListener('load',()=>setTimeout(()=>Object.values(V).forEach(v=>[v[0],v[1]].forEach(u=>{const im=new Image();im.src=u})),1500));
+if(!matchMedia('(max-width:860px)').matches)addEventListener('load',()=>setTimeout(()=>Object.values(V).forEach(v=>[v[0],v[1]].forEach(u=>{const im=new Image();im.src=u})),1500));
 const tr=document.getElementById('heroShelf');if(!tr)return;
  if(!tr.children.length){hs.querySelector('.hs-shelf').hidden=true;return}
  tr.innerHTML+=tr.innerHTML.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');
