@@ -30,7 +30,6 @@ image: /img/g-atomaizer.jpg
 - **Ей, если любит чистое и спокойное.** «Подозрительно всё в порядке», 1 090 ₽: RudRoss Montana, DKNY Be Delicious, Juliette Has a Gun Not a Perfume Superdose.
 - **Ему, на каждый день.** «Для него», 990 ₽: Armaf Club de Nuit Iconic, DKNY Be Delicious Men, Guerlain Homme L'Eau.
 - **Ему, на разное время дня.** «Для него. С утра до ночи», 2 190 ₽: Bvlgari Tygar, Giorgio Armani Stronger With You, Mancera Aoud Café.
-- **Тому, кто любит распаковывать.** Адвент для неё или для него, 3 000 ₽: шесть ароматов от 2 мл и подарок в седьмой коробочке. Это последние адвенты сезона.
 
 Все наборы с описанием смотрите [на главной странице](/#boxes). Состав подтвердим перед заказом.
 
