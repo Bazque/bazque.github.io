@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tut Tvoy Aromat: Russian fragrance boutique. Decants, samples, full bottles, boxes and advent calendars</title>
-<meta name="description" content="Russian fragrance boutique with delivery across Russia: decants, full-size bottles, New Year advent calendars and discovery gift boxes. Partnership for fragrance brands and distributors.">
+<title>Tut Tvoy Aromat: Russian fragrance boutique. Decants, samples, full bottles and gift boxes</title>
+<meta name="description" content="Russian fragrance boutique with delivery across Russia: decants, full-size bottles and discovery gift boxes for her and for him. Partnership for fragrance brands and distributors.">
 <meta property="og:title" content="Tut Tvoy Aromat">
-<meta property="og:description" content="Fragrance boutique: decants, full bottles, boxes and advent calendars. Delivery across Russia.">
+<meta property="og:description" content="Fragrance boutique: decants, full bottles and gift boxes. Delivery across Russia.">
 <meta property="og:image" content="https://tut-tvoy-aromat.ru/img/hero-dlya-nego.jpg">
 <link rel="alternate" hreflang="ru" href="https://tut-tvoy-aromat.ru/">
 <link rel="alternate" hreflang="en" href="https://tut-tvoy-aromat.ru/en/">
@@ -386,6 +386,53 @@ footer .links{display:flex;gap:22px;flex-wrap:wrap}
 footer a{text-decoration:none}
 footer a:hover{color:#fff}
 
+
+/* каталог боксов и новогодняя скидка */
+[hidden]{display:none!important}
+.sale{background:transparent}
+.sale-g{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+.sale-b{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 18px}
+.sale-n{font-size:14px;color:var(--brown);max-width:56ch}
+.sale-pic{position:relative;max-width:460px;width:100%;margin:0 auto}
+.sale-pic .box2 .hint{top:20%}
+.sale-pct{position:absolute;right:-34px;top:0;z-index:2;width:118px;height:118px;border-radius:50%;display:grid;place-content:center;text-align:center;background:linear-gradient(120deg,#C2185B,#8B3FE0);color:#fff;font:600 40px/1 Cormorant,Georgia,serif;font-variant-numeric:lining-nums;transform:rotate(8deg);box-shadow:0 18px 34px -16px rgba(139,40,120,.7);pointer-events:none}
+.sale-pct small{display:block;font:600 12px/1.25 Inter,sans-serif;margin-top:4px}
+@media(max-width:860px){.sale-g{grid-template-columns:1fr;gap:20px}.sale-pic{max-width:330px}.sale-pct{right:0;width:92px;height:92px;font-size:31px}.sale-pct small{font-size:11px}}
+nav .nav-sale{color:#C2185B;font-weight:600}
+.hs-sale{display:flex;flex-direction:column;justify-content:center;gap:8px;aspect-ratio:776/800;padding:24px;border-radius:26px;text-decoration:none;color:#fff;background:linear-gradient(140deg,#C2185B,#8B3FE0)}
+.hs-sale b{font:600 clamp(48px,5.4vw,78px)/.95 Cormorant,Georgia,serif;font-variant-numeric:lining-nums}
+.hs-sale span{font-size:15px;line-height:1.35}.hs-sale i{font:600 14px/1 Inter,sans-serif;margin-top:8px}
+.hs-boxes:has(.hs-sale[hidden]){grid-template-columns:minmax(0,340px);justify-content:center}
+.bc-g .sub-h{margin:38px 0 16px}
+.bc-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bc{display:flex;flex-direction:column;background:rgba(255,255,255,.85);border-radius:22px;padding:18px 20px 20px;box-shadow:0 18px 40px -26px rgba(139,40,120,.45)}
+.bc-fl{display:flex;align-items:flex-end;justify-content:center;gap:12px;height:150px;margin-bottom:16px;padding:14px 12px 10px;border-radius:16px;background:linear-gradient(140deg,#FFE3EE,#EFE3FF)}
+.bc[data-t^=him] .bc-fl{background:linear-gradient(140deg,#DDEBFF,#E9E0FF)}
+.bc-fl img{min-width:0;max-width:30%;max-height:100%;object-fit:contain;object-position:50% 100%;height:100%}
+.bc-fl.n4{gap:8px}.bc-fl.n4 img{max-width:23%}
+.bc h4{font:600 24px/1.12 Cormorant,Georgia,serif;font-variant-numeric:lining-nums;margin-bottom:8px}
+.bc p{font-size:15px;line-height:1.5;color:#4a403b}
+.bc ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:5px;font-size:14px;line-height:1.35}
+.bc li small{color:var(--brown);font-size:13px;margin-right:6px}
+.bc p.bc-n{font-size:13px;color:var(--brown);margin-top:8px}
+.bc-f{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bc-f .price{font-size:28px;line-height:1.05}.bc-f .price s{display:block}
+.bc-f .btn{padding:12px 16px;font-size:14px;width:auto}
+.price s,[data-p] s{font:400 14px/1.2 Inter,sans-serif;color:var(--brown);-webkit-text-fill-color:var(--brown);letter-spacing:0;margin-left:8px;white-space:nowrap}
+.bc-f .price s{margin-left:0}
+.bc-p{grid-column:span 3;display:grid;grid-template-columns:1fr 1.1fr;gap:22px;padding:0;overflow:hidden}
+.bc-p img{width:100%;height:100%;min-height:100%;object-fit:cover;max-height:420px}
+.bc-p>div{align-self:center;padding:22px 22px 22px 0}.bc-p .btn{margin-top:16px;width:auto}
+@media(max-width:1180px){.bc-row{grid-template-columns:repeat(3,minmax(0,1fr))}.bc-p{grid-column:span 2}}
+@media(max-width:1000px){.bc-row{grid-template-columns:repeat(2,minmax(0,1fr))}.bc-p{grid-column:span 1;grid-template-columns:1fr}.bc-p img{max-height:200px}.bc-p>div{padding:0 20px 20px}}
+@media(max-width:700px){.bc-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px 22px;scroll-padding:0 20px;scrollbar-width:none}.bc-row::-webkit-scrollbar{display:none}.bc{flex:0 0 min(300px,82%);scroll-snap-align:start}}
+.pick{margin:26px 0 0}
+.pick-t{font:italic 400 24px/1.2 Cormorant,Georgia,serif;margin-bottom:12px}.pick-t b{font-style:normal;font-weight:600}
+.pick-b{display:flex;flex-wrap:wrap;gap:8px}
+.pick-b button{font:600 14px/1 Inter,sans-serif;padding:11px 16px;border-radius:99px;border:1.5px solid var(--beige);background:#fff;color:var(--ink);cursor:pointer}
+.pick-b button[aria-pressed=true]{background:var(--choc);border-color:var(--choc);color:#fff}
+.pick-s{font-size:14px;color:var(--brown);margin-top:10px;min-height:1.4em}
+.sale-pct,.hs-sale{background:var(--choc)}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -411,7 +458,7 @@ footer a:hover{color:#fff}
     </a>
     <nav>
       <a href="#partners">For brands</a>
-      <a href="#advent">Advent calendars</a>
+      <a href="#skidka" data-sale>10% off</a>
       <a href="#boxes">Gift boxes</a>
       <a href="#anketa">Survey</a>
       <a href="#catalog">Catalogue</a>
@@ -436,26 +483,17 @@ footer a:hover{color:#fff}
         <li><a href="#raspiv">Samples and miniatures</a></li>
         <li><a href="#raspiv">Full-size bottles</a></li>
         <li><a href="#anketa">Personal boxes</a></li>
-        <li><a href="#advent">Advent calendars for her and for him</a></li>
+        <li><a href="#boxes">Gift boxes for her and for him</a></li>
       </ul>
       <p class="lead">Tut Tvoy Aromat (Russian for “Here is your scent”) is a Russian fragrance boutique with perfumery from affordable to niche. We sell full-size bottles at prices below Russian retail chains and put together personal boxes based on a 5-question survey.</p>
       <div class="ctas">
         <a class="btn btn-main" href="#partners">Partner with us</a>
-        <a class="btn btn-ghost" href="#advent">Advent calendars</a>
         <a class="btn btn-ghost" href="#boxes">Gift boxes</a>
       </div>
     </div>
     <div class="hero-show">
       <div class="hs-boxes">
-        <div class="hs-adv">
-        <figure class="box2" id="heroAdv" tabindex="0" role="button" aria-pressed="false" aria-label="Open the advent calendar">
-          <img class="cl" fetchpriority="high" loading="lazy" decoding="async" src="../img/box/neyo-1.webp?v=4" alt="Closed advent calendar: pink box with a burgundy sticker" width="896" height="920">
-          <img class="op" loading="lazy" decoding="async" src="../img/box/neyo-3.webp?v=4" alt="Advent calendar open: seven numbered little boxes" width="896" height="920">
-          <div class="hint" aria-hidden="true"><span><b>Open</b></span></div>
-          
-        </figure>
-          <div class="hs-sw" role="group" aria-label="advent calendar"><button type="button" data-v="neyo" aria-pressed="true">for her</button><button type="button" data-v="nego" aria-pressed="false">for him</button></div>
-        </div>
+        <a class="hs-sale" href="#skidka" data-sale><b>−10%</b><span>on all boxes and decants for the New Year holidays</span><i>See the offer →</i></a>
         <figure class="box2 hs-lenta" tabindex="0" role="button" aria-pressed="false" aria-label="Open the gift box">
           <img class="cl" loading="lazy" decoding="async" src="../img/box/lenta-1.webp?v=1" alt="Closed signature box: cream box with a chocolate ribbon" width="896" height="920">
           <img class="op" loading="lazy" decoding="async" src="../img/box/lenta-3.webp?v=1" alt="Box open: fragrances in a holographic pouch and tissue paper" width="896" height="920">
@@ -471,198 +509,148 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="advent" id="advent">
-  <div class="wrap">
-    <div class="adv-top">
-      <div>
-        <div class="blk" data-i="adv"><span>01</span>Advent calendars</div>
-        <span class="badge">Pre-orders open</span>
-        <h2>New Year fragrance advent calendar</h2>
-        <p class="lead">Seven days, seven little boxes. Two versions: pink for her and black for him. Open one box a day and wear each scent on your own skin.</p>
-      </div>
-      <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-tab="neyo">For her</button>
-        <button role="tab" aria-selected="false" data-tab="nego">For him</button>
-      </div>
+<section class="sale" id="skidka" data-sale><span id="advent"></span>
+  <div class="wrap sale-g">
+    <div>
+      <div class="blk" data-i="adv"><span>01</span>New Year offer</div>
+      <span class="badge badge-hot">New Year holidays</span>
+      <h2>Start the year with a new scent: <em>10% off</em></h2>
+      <p class="lead">For the New Year holidays all boxes and decants are 10% off. The discount is already included in the prices below.</p>
+      <div class="sale-b"><a class="btn btn-main" href="#boxes">Choose a box</a><a class="btn btn-ghost" href="#catalog">Decants</a></div>
+      <p class="sale-n">The offer covers ready-made boxes and decants. It does not apply to samples, miniatures or full-size bottles.</p>
     </div>
-
-    <div class="inside">
-      <div><b>6</b><span>fragrances, from 2&nbsp;ml each</span></div>
-      <div><b>7th</b><span>box holds a gift</span></div>
-      <div><b>A card</b><span>for every scent: its mood, what it can be layered with, how to apply it</span></div>
-      <div><b>The box</b><span>with a magnetic lid stays with you as a home for your scent wardrobe</span></div>
+    <div class="sale-pic">
+      <div class="sale-pct" aria-hidden="true">−10%<small>boxes and<br>decants</small></div>
+      <figure class="box2" tabindex="0" role="button" aria-pressed="false" aria-label="Open the gift box">
+        <img class="cl" src="../img/box/lenta-1.webp?v=1" alt="Closed signature box: cream box with a chocolate ribbon" width="896" height="920" loading="lazy">
+        <img class="op" src="../img/box/lenta-3.webp?v=1" alt="Box open: fragrances in a holographic pouch and tissue paper" width="896" height="920" loading="lazy">
+        <div class="hint" aria-hidden="true"><span><b class="lg">Tap to open</b><b class="sm">Open</b></span><i>↓</i></div>
+      </figure>
     </div>
-
-    <p class="swipe" aria-hidden="true">Swipe <span>→</span></p>
-    <div class="variants" id="v-neyo">
-      <article class="card">
-        <div class="pic"><img decoding="async" width="900" height="1125" src="../img/advent-neyo-1.webp" alt="Advent calendar for her, Fragrance Wardrobe 1" loading="lazy"></div>
-        <div class="body">
-          <div class="head"><h3>Fragrance Wardrobe&nbsp;1</h3><span class="price">3 400 ₽</span></div>
-          <div class="sub">Recognisable scents for every day and for the evening</div>
-          <ul>
-            <li>Juliette Has a Gun Not a Perfume Superdose</li>
-            <li>Kilian Angels' Share</li>
-            <li>Mancera Aoud Café</li>
-            <li>Jo Malone Wood Sage &amp; Sea Salt</li>
-            <li>RudRoss Montana</li>
-            <li>Coach Floral</li>
-          </ul>
-          <p class="value">The same scents in full bottles cost <b>over 64 000 ₽</b></p>
-          <button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “ADVENT” and the name of the version">Order</button>
-        </div>
-      </article>
-      <article class="card">
-        <div class="pic"><img decoding="async" width="900" height="1125" src="../img/advent-neyo-2.webp" alt="Advent calendar for her, Fragrance Wardrobe 2" loading="lazy"></div>
-        <div class="body">
-          <div class="head"><h3>Fragrance Wardrobe&nbsp;2</h3><span class="price">3 490 ₽</span></div>
-          <div class="sub">Warm, cosy and evening scents</div>
-          <ul>
-            <li>Juliette Has a Gun Not a Perfume Superdose</li>
-            <li>Chanel Coco Noir</li>
-            <li>Essential Parfums Ambre Latte</li>
-            <li>Kilian Angels' Share</li>
-            <li>Maison Margiela By the Fireplace</li>
-            <li>Chopard Rose Malaki</li>
-          </ul>
-          <p class="value">The same scents in full bottles cost <b>over 82 000 ₽</b></p>
-          <button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “ADVENT” and the name of the version">Order</button>
-        </div>
-      </article>
-      <article class="card niche" data-group="neyo">
-        <div class="pic"><img decoding="async" width="900" height="1125" src="../img/advent-neyo-3a.webp" data-a="../img/advent-neyo-3a.webp" data-b="../img/advent-neyo-3b.webp" alt="Advent calendar for her, Niche for Connoisseurs" loading="lazy"></div>
-        <div class="body">
-          <div class="head"><h3>Niche for Connoisseurs</h3><span class="price">3 500 ₽</span></div>
-          <div class="sub">Niche perfumery and rare duets</div>
-          <div class="choose"><button aria-pressed="true" data-v="a">Version A</button><button aria-pressed="false" data-v="b">Version B</button></div>
-          <ul>
-            <li>Juliette Has a Gun Not a Perfume Superdose</li>
-            <li>Bybozo Habibi</li>
-            <li>Amouage Guidance 46</li>
-            <li>Le Labo Another 13</li>
-            <li class="va">UNUM · Filippo Sorcinelli But Not Today</li>
-            <li class="va">Duet, 1&nbsp;ml each: Ex Nihilo Fleur Narcotique + Vertus Narcos'is</li>
-            <li class="vb" hidden>Filippo Sorcinelli Notre-Dame Notte di Natale</li>
-            <li class="vb" hidden>Duet, 1&nbsp;ml each: Chanel Coco Mademoiselle + Chanel 1932</li>
-          </ul>
-          <p class="value">The same scents in full bottles cost <b>over 109 000 ₽</b></p>
-          <button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “ADVENT” and the name of the version">Order</button>
-        </div>
-      </article>
-    </div>
-
-    <p class="swipe sw-nego" hidden aria-hidden="true">Swipe <span>→</span></p>
-    <div class="variants" id="v-nego" hidden>
-      <article class="card">
-        <div class="pic"><img decoding="async" width="900" height="1125" src="../img/advent-nego-1.webp" alt="Advent calendar for him, Fragrance Wardrobe 1" loading="lazy"></div>
-        <div class="body">
-          <div class="head"><h3>Fragrance Wardrobe&nbsp;1</h3><span class="price">3 490 ₽</span></div>
-          <div class="sub">Fresh and spicy scents for every day</div>
-          <ul>
-            <li>Emporio Armani Stronger With You</li>
-            <li>RudRoss Montana</li>
-            <li>Guerlain Homme L'Eau</li>
-            <li>Bvlgari Le Gemme Tygar</li>
-            <li>Jo Malone Wood Sage &amp; Sea Salt</li>
-            <li>Maison Margiela By the Fireplace</li>
-          </ul>
-          <p class="value">The same scents in full bottles cost <b>over 79 000 ₽</b></p>
-          <button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “ADVENT” and the name of the version">Order</button>
-        </div>
-      </article>
-      <article class="card">
-        <div class="pic"><img decoding="async" width="900" height="1125" src="../img/advent-nego-2.webp" alt="Advent calendar for him, Fragrance Wardrobe 2" loading="lazy"></div>
-        <div class="body">
-          <div class="head"><h3>Fragrance Wardrobe&nbsp;2</h3><span class="price">3 390 ₽</span></div>
-          <div class="sub">Warm, woody and evening scents</div>
-          <ul>
-            <li>Emporio Armani Stronger With You</li>
-            <li>RudRoss Montana</li>
-            <li>Maison Margiela By the Fireplace</li>
-            <li>Mancera Aoud Café</li>
-            <li>Essential Parfums Bois Impérial</li>
-            <li>Jo Malone Wood Sage &amp; Sea Salt</li>
-          </ul>
-          <p class="value">The same scents in full bottles cost <b>over 62 000 ₽</b></p>
-          <button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “ADVENT” and the name of the version">Order</button>
-        </div>
-      </article>
-      <article class="card niche" data-group="nego">
-        <div class="pic"><img decoding="async" width="900" height="1125" src="../img/advent-nego-3a.webp" data-a="../img/advent-nego-3a.webp" data-b="../img/advent-nego-3b.webp" alt="Advent calendar for him, Niche for Connoisseurs" loading="lazy"></div>
-        <div class="body">
-          <div class="head"><h3>Niche for Connoisseurs</h3><span class="price">3 350 ₽</span></div>
-          <div class="sub">Niche scents with character</div>
-          <div class="choose"><button aria-pressed="true" data-v="a">Version A</button><button aria-pressed="false" data-v="b">Version B</button></div>
-          <ul>
-            <li>Emporio Armani Stronger With You</li>
-            <li>RudRoss Montana</li>
-            <li>Le Labo Another 13</li>
-            <li>Essential Parfums Bois Impérial</li>
-            <li class="va">Filippo Sorcinelli Notre-Dame Notte di Natale</li>
-            <li class="vb" hidden>UNUM · Filippo Sorcinelli But Not Today</li>
-            <li>Nasomatto Black Afgano, 1&nbsp;ml</li>
-          </ul>
-          <div class="alt">As a gift: Filippo Sorcinelli Ennui Noir and Quando Rapita in Estasi, 1&nbsp;ml each</div>
-          <p class="value">The same scents in full bottles cost <b>over 100 000 ₽</b></p>
-          <button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “ADVENT” and the name of the version">Order</button>
-        </div>
-      </article>
-    </div>
-
-    <p class="adv-note">Prices are in Russian roubles. Want to swap a scent? Write to us and we will find a replacement to your taste.</p>
-  <div class="look">
-    <h3 class="sub-h">What it looks like in real life</h3>
-    <p class="swipe" aria-hidden="true">Swipe <span>→</span></p>
-    <div class="gallery">
-      <figure><img decoding="async" width="1000" height="1333" src="../img/g-dlya-nego.webp" alt="Open advent calendar for him" loading="lazy"><figcaption>For him: a magnetic lid and 7 little boxes</figcaption></figure>
-      <figure><img decoding="async" width="1000" height="1333" src="../img/g-atomaizer.webp" alt="A 2 ml atomizer next to a bottle of Jo Malone Wood Sage &amp; Sea Salt" loading="lazy"><figcaption>Every box holds 2&nbsp;ml or more of a fragrance</figcaption></figure>
-      <figure><img decoding="async" width="1000" height="1333" src="../img/g-kartochka.webp" alt="A scent card" loading="lazy"><figcaption>Every scent has its own card</figcaption></figure>
-      <figure><img decoding="async" width="1000" height="1333" src="../img/g-dlya-neyo.webp" alt="Advent calendar for her and an atomizer next to a bottle of Le Labo Another 13" loading="lazy"><figcaption>For her: a pink box with a magnetic lid</figcaption></figure>
-    </div>
-  </div>
   </div>
 </section>
 
-<section id="boxes">
+<section class="boxes-sec" id="boxes">
   <div class="wrap">
     <div class="blk" data-i="box"><span>02</span>Gift boxes</div>
     <h2>A box for every occasion</h2>
-    <p class="lead">3–4 fragrances, from 2&nbsp;ml each, in a cream box with a chocolate ribbon. Several scents in one box, so you can choose your own. Inside is a card that describes each scent in one line. Choose a ready-made box or let us put together a personal one.</p>
-    <div class="boxes-grid">
-      <img decoding="async" width="1000" height="1333" src="../img/boksy-firmennye.webp" alt="Cream boxes with chocolate ribbon and fragrance rollers" loading="lazy">
-      <div>
-        <div class="box">
-          <h3>“Autumn in Saint Petersburg”</h3><div class="price">1 790 ₽<s>1 870 ₽</s></div>
-          <p>For damp evenings when it is dark by five and all you want is a blanket. Warm and sweet scents.</p>
-          <div class="comp">Mancera Aoud Café · Mancera Aoud Orchid · YSL Black Opium</div>
-        </div>
-        <div class="box">
-          <h3>“I Know My Worth”</h3><div class="price">2 090 ₽<s>2 170 ₽</s></div>
+    <p class="lead">3–4 fragrances in each box, mostly 2&nbsp;ml decants, in a cream box with a chocolate ribbon and a card that describes each scent in one line.</p>
+    <div class="pick" role="group" aria-label="Choose a box">
+      <p class="pick-t">How to choose: <b>what feels closer?</b></p>
+      <div class="pick-b">
+        <button type="button" aria-pressed="true" data-f="all">All boxes</button>
+        <button type="button" aria-pressed="false" data-f="her">For her</button>
+        <button type="button" aria-pressed="false" data-f="him">For him</button>
+        <button type="button" aria-pressed="false" data-f="fresh">Fresh, every day</button>
+        <button type="button" aria-pressed="false" data-f="warm">Warm and cosy</button>
+        <button type="button" aria-pressed="false" data-f="evening">Evening and dates</button>
+        <button type="button" aria-pressed="false" data-f="gift">A gift, taste unknown</button>
+      </div>
+      <p class="pick-s" aria-live="polite"></p>
+    </div>
+      <div class="bc-g" data-g="her">
+        <h3 class="sub-h">For her</h3>
+        <div class="bc-row">
+        <article class="bc" data-t="her warm gift">
+          <div class="bc-fl n3" aria-hidden="true"><img src="../img/fl/angels.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/fireplace.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/aoudorchid.webp" alt="" loading="lazy" decoding="async"></div>
+          <h4>“Winter Scents for Her”</h4>
+          <p>Three shades of winter warmth: a festive dessert, an evening by the fire and a thick, sweet “fur coat”.</p>
+          <ul><li><small>Kilian</small>Angels' Share</li><li><small>Maison Margiela</small>By the Fireplace</li><li><small>Mancera</small>Aoud Orchid</li></ul>
+          <div class="bc-f"><div class="price" data-p="2290">2 290 ₽</div><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “Winter Scents for Her” and we will put this box together">Order</button></div>
+        </article>
+        <article class="bc" data-t="her evening">
+          <div class="bc-fl n3" aria-hidden="true"><img src="../img/fl/coconoir.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/aoudorchid.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/lawrence.webp" alt="" loading="lazy" decoding="async"></div>
+          <h4>“I Know My Worth”</h4>
           <p>For a date or a dinner, when you want heads to turn. Dark, magnetic scents.</p>
-          <div class="comp">Chanel Coco Noir · Mancera Aoud Orchid · Carine Roitfeld Lawrence. With a factory Chanel Les Exclusifs 1932 sample: 2 490 ₽</div>
-        </div>
-        <div class="box">
-          <h3>“Suspiciously Fine”</h3><div class="price">1 090 ₽<s>1 380 ₽</s></div>
+          <ul><li><small>Chanel</small>Coco Noir</li><li><small>Mancera</small>Aoud Orchid</li><li><small>Carine Roitfeld</small>Lawrence</li></ul>
+          <div class="bc-f"><div class="price" data-p="2090">2 090 ₽</div><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “I Know My Worth” and we will put this box together">Order</button></div>
+        </article>
+        <article class="bc" data-t="her evening gift">
+          <div class="bc-fl n4" aria-hidden="true"><img src="../img/fl/mademoiselle.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/coconoir.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/aoudorchid.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/lawrence.webp" alt="" loading="lazy" decoding="async"></div>
+          <h4>“I Know My Worth. Two Cocos”</h4>
+          <p>A scent wardrobe for four looks: coffee with a friend, a black dress, a coat and scarf, a leather jacket.</p>
+          <ul><li><small>Chanel</small>Coco Mademoiselle</li><li><small>Chanel</small>Coco Noir</li><li><small>Mancera</small>Aoud Orchid</li><li><small>Carine Roitfeld</small>Lawrence</li></ul><p class="bc-n">Coco Mademoiselle is an original 1.4 ml sample</p>
+          <div class="bc-f"><div class="price" data-p="2380">2 380 ₽</div><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “I Know My Worth. Two Cocos” and we will put this box together">Order</button></div>
+        </article>
+        <article class="bc" data-t="her evening gift">
+          <div class="bc-fl n4" aria-hidden="true"><img src="../img/fl/chanel-1932.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/coconoir.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/aoudorchid.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/lawrence.webp" alt="" loading="lazy" decoding="async"></div>
+          <h4>“I Know My Worth. Chanel 1932”</h4>
+          <p>The same evening character with a rare detail: a scent from Chanel’s exclusive line.</p>
+          <ul><li><small>Chanel</small>Les Exclusifs 1932</li><li><small>Chanel</small>Coco Noir</li><li><small>Mancera</small>Aoud Orchid</li><li><small>Carine Roitfeld</small>Lawrence</li></ul><p class="bc-n">Les Exclusifs 1932 is an original 1 ml sample</p>
+          <div class="bc-f"><div class="price" data-p="2490">2 490 ₽</div><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “I Know My Worth. Chanel 1932” and we will put this box together">Order</button></div>
+        </article>
+        <article class="bc" data-t="her evening">
+          <div class="bc-fl n3" aria-hidden="true"><img src="../img/fl/coconoir.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/lawrence.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/habibi.webp" alt="" loading="lazy" decoding="async"></div>
+          <h4>“Magnet”</h4>
+          <p>For everyone who wants their scent to be remembered.</p>
+          <ul><li><small>Chanel</small>Coco Noir</li><li><small>Carine Roitfeld</small>Lawrence</li><li><small>Bybozo</small>Habibi</li></ul>
+          <div class="bc-f"><div class="price" data-p="2190">2 190 ₽</div><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “Magnet” and we will put this box together">Order</button></div>
+        </article>
+        <article class="bc" data-t="her warm gift">
+          <div class="bc-fl n3" aria-hidden="true"><img src="../img/fl/aoudcafe.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/aoudorchid.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/blackopium.webp" alt="" loading="lazy" decoding="async"></div>
+          <h4>“Autumn in Saint Petersburg”</h4>
+          <p>For damp evenings when it is dark by five and all you want is a blanket. Warm and sweet scents.</p>
+          <ul><li><small>Mancera</small>Aoud Café</li><li><small>Mancera</small>Aoud Orchid</li><li><small>YSL</small>Black Opium</li></ul>
+          <div class="bc-f"><div class="price" data-p="1790">1 790 ₽</div><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “Autumn in Saint Petersburg” and we will put this box together">Order</button></div>
+        </article>
+        <article class="bc" data-t="her fresh gift">
+          <div class="bc-fl n3" aria-hidden="true"><img src="../img/fl/montana.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/dkny-be-delicious.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/superdose.webp" alt="" loading="lazy" decoding="async"></div>
+          <h4>“Suspiciously Fine”</h4>
           <p>Clean, calm scents for every day. For people who keep hearing “Why do you always smell so good?”.</p>
-          <div class="comp">RudRoss Montana · DKNY Be Delicious · Juliette Has a Gun Not a Perfume Superdose</div>
-        </div>
-        <div class="box">
-          <h3>“For Him”</h3><div class="price">990 ₽<s>1 170 ₽</s></div>
-          <p>A gift for a man that is sure to please. Fresh, easy-to-love scents.</p>
-          <div class="comp">Armaf Club de Nuit Iconic · DKNY Be Delicious Men · Guerlain Homme L'Eau. Premium version with Bvlgari Tygar: 2 090 ₽</div>
-        </div>
-        <div class="box">
-          <h3>“Can’t Decide”</h3><div class="price">1 890 ₽<s>2 260 ₽</s></div>
-          <p>A gift when you don’t know what someone likes: one scent from each of four moods.</p>
-          <div class="comp">DKNY Be Delicious · RudRoss Montana · Mancera Aoud Café · Chanel Coco Noir</div>
-        </div>
-        <div class="box box-personal">
-          <h3>Personal box</h3><div class="price">price depends on the scents</div>
-          <p>Answer 5 questions about what you like, and we will put together a box of scents to your taste.</p>
-          <div class="comp"><a class="btn btn-main" href="#anketa">Take the survey</a></div>
+          <ul><li><small>RudRoss</small>Montana</li><li><small>DKNY</small>Be Delicious</li><li><small>Juliette Has a Gun</small>Not a Perfume Superdose</li></ul>
+          <div class="bc-f"><div class="price" data-p="1090">1 090 ₽</div><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “Suspiciously Fine” and we will put this box together">Order</button></div>
+        </article>
         </div>
       </div>
-    </div>
+      <div class="bc-g" data-g="him">
+        <h3 class="sub-h">For him</h3>
+        <div class="bc-row">
+        <article class="bc" data-t="him fresh gift">
+          <div class="bc-fl n3" aria-hidden="true"><img src="../img/fl/armaf-iconic.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/dkny-men.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/guerlain.webp" alt="" loading="lazy" decoding="async"></div>
+          <h4>“For Him”</h4>
+          <p>A gift for a man that is sure to please. Fresh, easy-to-love scents for every day.</p>
+          <ul><li><small>Armaf</small>Club de Nuit Iconic</li><li><small>DKNY</small>Be Delicious Men</li><li><small>Guerlain</small>Homme L'Eau</li></ul>
+          <div class="bc-f"><div class="price" data-p="990">990 ₽</div><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “For Him” and we will put this box together">Order</button></div>
+        </article>
+        <article class="bc" data-t="him fresh gift">
+          <div class="bc-fl n3" aria-hidden="true"><img src="../img/fl/armaf-iconic.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/dkny-men.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/tygar.webp" alt="" loading="lazy" decoding="async"></div>
+          <h4>“For Him. Premium”</h4>
+          <p>For the office, the gym and an important meeting. The same freshness, led by the bold Bvlgari Tygar.</p>
+          <ul><li><small>Armaf</small>Club de Nuit Iconic</li><li><small>DKNY</small>Be Delicious Men</li><li><small>Bvlgari</small>Tygar</li></ul>
+          <div class="bc-f"><div class="price" data-p="2090">2 090 ₽</div><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “For Him. Premium” and we will put this box together">Order</button></div>
+        </article>
+        <article class="bc" data-t="him gift evening">
+          <div class="bc-fl n3" aria-hidden="true"><img src="../img/fl/tygar.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/stronger.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/aoudcafe.webp" alt="" loading="lazy" decoding="async"></div>
+          <h4>“For Him. Morning to Night”</h4>
+          <p>Three scents for different times of day: fresh for the morning, warm for a date, sweet and cosy for the evening.</p>
+          <ul><li><small>Bvlgari</small>Tygar</li><li><small>Giorgio Armani</small>Stronger With You</li><li><small>Mancera</small>Aoud Café</li></ul>
+          <div class="bc-f"><div class="price" data-p="2190">2 190 ₽</div><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “For Him. Morning to Night” and we will put this box together">Order</button></div>
+        </article>
+        <article class="bc" data-t="him fresh gift evening">
+          <div class="bc-fl n3" aria-hidden="true"><img src="../img/fl/armaf-iconic.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/woodsage.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/stronger.webp" alt="" loading="lazy" decoding="async"></div>
+          <h4>“For Him. Three Occasions”</h4>
+          <p>One for every day, one for going out, one to get noticed.</p>
+          <ul><li><small>Armaf</small>Club de Nuit Iconic</li><li><small>Jo Malone</small>Wood Sage &amp; Sea Salt</li><li><small>Giorgio Armani</small>Stronger With You</li></ul>
+          <div class="bc-f"><div class="price" data-p="1490">1 490 ₽</div><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “For Him. Three Occasions” and we will put this box together">Order</button></div>
+        </article>
+        </div>
+      </div>
+      <div class="bc-g" data-g="her him">
+        <h3 class="sub-h">For her or for him</h3>
+        <div class="bc-row">
+        <article class="bc" data-t="her him gift fresh warm evening">
+          <div class="bc-fl n4" aria-hidden="true"><img src="../img/fl/dkny-be-delicious.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/montana.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/aoudcafe.webp" alt="" loading="lazy" decoding="async"><img src="../img/fl/coconoir.webp" alt="" loading="lazy" decoding="async"></div>
+          <h4>“Can’t Decide”</h4>
+          <p>A gift when you don’t know what someone likes: one scent from each of four moods.</p>
+          <ul><li><small>DKNY</small>Be Delicious</li><li><small>RudRoss</small>Montana</li><li><small>Mancera</small>Aoud Café</li><li><small>Chanel</small>Coco Noir</li></ul>
+          <div class="bc-f"><div class="price" data-p="1890">1 890 ₽</div><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Write “Can’t Decide” and we will put this box together">Order</button></div>
+        </article>
+        <article class="bc bc-p" data-t="all">
+          <img decoding="async" width="1000" height="1333" src="../img/boksy-firmennye.webp" alt="Cream boxes with chocolate ribbon" loading="lazy">
+          <div><h4>Personal box</h4><p>Answer 5 questions about what you like, and we will put together a box of scents to your taste.</p><a class="btn btn-main" href="#anketa">Take the survey</a></div>
+        </article>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -699,10 +687,10 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <h3 class="sub-h">Formats and prices</h3>
     <div class="r-grid" id="raspiv">
-      <div><b>from 290 ₽</b><span>decants from 2&nbsp;ml. 2&nbsp;ml is about 40 sprays: enough to get to know a scent and decide whether it suits you.</span></div>
+      <div><b data-p="290" data-pre="from " data-one>from 290 ₽</b><span>decants from 2&nbsp;ml. 2&nbsp;ml is about 40 sprays: enough to get to know a scent and decide whether it suits you.</span></div>
       <div><b>Samples and miniatures</b><span>in factory packaging</span></div>
       <div><b>Full bottles</b><span>full-size bottles at prices below Russian retail chains</span></div>
-      <div><b>from 990 ₽</b><span>ready-made gift boxes. Advent calendars from 3 350 ₽</span></div>
+      <div><b data-p="990" data-pre="from " data-one>from 990 ₽</b><span>ready-made gift boxes for her and for him</span></div>
     </div>
   </div>
 </section>
@@ -722,68 +710,68 @@ footer a:hover{color:#fff}
     </div>
     <ul class="cat-list" id="catlist">
       <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Amouage · <span class="cat-uni">unisex</span></small>Guidance 46</span><span class="cat-tag">from 1 400 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A deep, luxurious niche scent.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 1 400 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Amouage Guidance 46">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Amouage · <span class="cat-uni">unisex</span></small>Guidance 46</span><span class="cat-tag" data-p="1400" data-pre="from ">from 1 400 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A deep, luxurious niche scent.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="1400" data-pre="from ">from 1 400 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Amouage Guidance 46">Order</button></div>
       </li>
       <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Antonio Banderas</small>Her Secret Temptation</span><span class="cat-tag">from 290 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A light, sweet scent.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Antonio Banderas Her Secret Temptation">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Antonio Banderas</small>Her Secret Temptation</span><span class="cat-tag" data-p="290" data-pre="from ">from 290 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A light, sweet scent.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="290" data-pre="from ">from 290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Antonio Banderas Her Secret Temptation">Order</button></div>
       </li>
       <li class="cat-item" data-g="him">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Antonio Banderas</small>The Golden Secret</span><span class="cat-tag">from 290 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A fresh men’s scent for every day.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Antonio Banderas The Golden Secret">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Antonio Banderas</small>The Golden Secret</span><span class="cat-tag" data-p="290" data-pre="from ">from 290 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A fresh men’s scent for every day.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="290" data-pre="from ">from 290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Antonio Banderas The Golden Secret">Order</button></div>
       </li>
       <li class="cat-item" data-g="him">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Armaf</small>Club de Nuit Iconic</span><span class="cat-tag">from 290 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A fresh, sharp-suit men’s scent, confident.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Armaf Club de Nuit Iconic">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Armaf</small>Club de Nuit Iconic</span><span class="cat-tag" data-p="290" data-pre="from ">from 290 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A fresh, sharp-suit men’s scent, confident.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="290" data-pre="from ">from 290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Armaf Club de Nuit Iconic">Order</button></div>
       </li>
       <li class="cat-item" data-g="him">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Bvlgari</small>Tygar</span><span class="cat-tag">from 1 300 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A fresh, bold men’s scent.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 1 300 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Bvlgari Tygar">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Bvlgari</small>Tygar</span><span class="cat-tag" data-p="1300" data-pre="from ">from 1 300 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A fresh, bold men’s scent.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="1300" data-pre="from ">from 1 300 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Bvlgari Tygar">Order</button></div>
       </li>
       <li class="cat-item" data-g="warm">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Bybozo</small>Habibi</span><span class="cat-tag">from 590 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A light, spicy cherry with touches of freshness and magnetism.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 590 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Bybozo Habibi">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Bybozo</small>Habibi</span><span class="cat-tag" data-p="590" data-pre="from ">from 590 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A light, spicy cherry with touches of freshness and magnetism.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="590" data-pre="from ">from 590 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Bybozo Habibi">Order</button></div>
       </li>
       <li class="cat-item" data-g="fresh him uni">
         <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Byredo · <span class="cat-uni">unisex</span></small>Mojave Ghost</span><span class="cat-tag">from 1 790 ₽</span><i aria-hidden="true"></i></button>
         <div class="cat-body" hidden><p>Soft and airy. A close-to-the-skin, truly luxurious scent.</p><ul class="cat-prices"><li><span>whole sample, 2 ml</span><b>1 790 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Byredo Mojave Ghost">Order</button></div>
       </li>
       <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Carine Roitfeld · <span class="cat-uni">unisex</span></small>Lawrence</span><span class="cat-tag">from 890 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>An intimate, eye-catching scent with character.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 890 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Carine Roitfeld Lawrence">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Carine Roitfeld · <span class="cat-uni">unisex</span></small>Lawrence</span><span class="cat-tag" data-p="890" data-pre="from ">from 890 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>An intimate, eye-catching scent with character.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="890" data-pre="from ">from 890 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Carine Roitfeld Lawrence">Order</button></div>
       </li>
       <li class="cat-item" data-g="floral">
         <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Chanel</small>Coco Mademoiselle</span><span class="cat-tag">from 290 ₽</span><i aria-hidden="true"></i></button>
         <div class="cat-body" hidden><p>An elegant classic for all time.</p><ul class="cat-prices"><li><span>whole sample, 1,4 ml</span><b>290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Chanel Coco Mademoiselle">Order</button></div>
       </li>
       <li class="cat-item" data-g="warm">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Chanel</small>Coco Noir</span><span class="cat-tag">from 790 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Dark and elegant. Evening chic.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 790 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Chanel Coco Noir">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Chanel</small>Coco Noir</span><span class="cat-tag" data-p="790" data-pre="from ">from 790 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>Dark and elegant. Evening chic.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="790" data-pre="from ">from 790 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Chanel Coco Noir">Order</button></div>
       </li>
       <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Chopard</small>Rose Malaki</span><span class="cat-tag">from 402 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A luxurious rose for special occasions.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 402 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Chopard Rose Malaki">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Chopard</small>Rose Malaki</span><span class="cat-tag" data-p="402" data-pre="from ">from 402 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A luxurious rose for special occasions.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="402" data-pre="from ">from 402 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Chopard Rose Malaki">Order</button></div>
       </li>
       <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Coach</small>Floral</span><span class="cat-tag">from 472 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Soft and romantic.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 472 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Coach Floral">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Coach</small>Floral</span><span class="cat-tag" data-p="472" data-pre="from ">from 472 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>Soft and romantic.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="472" data-pre="from ">from 472 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Coach Floral">Order</button></div>
       </li>
       <li class="cat-item" data-g="fresh">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>DKNY</small>Be Delicious</span><span class="cat-tag">from 490 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A crisp, fresh apple that leaves no one indifferent.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: DKNY Be Delicious">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>DKNY</small>Be Delicious</span><span class="cat-tag" data-p="490" data-pre="from ">from 490 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A crisp, fresh apple that leaves no one indifferent.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="490" data-pre="from ">from 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: DKNY Be Delicious">Order</button></div>
       </li>
       <li class="cat-item" data-g="him">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>DKNY</small>Be Delicious Men</span><span class="cat-tag">from 490 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A light, fresh men’s scent.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: DKNY Be Delicious Men">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>DKNY</small>Be Delicious Men</span><span class="cat-tag" data-p="490" data-pre="from ">from 490 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A light, fresh men’s scent.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="490" data-pre="from ">from 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: DKNY Be Delicious Men">Order</button></div>
       </li>
       <li class="cat-item" data-g="warm him uni">
         <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Essential Parfums · <span class="cat-uni">unisex</span></small>Ambre Latte</span><span class="cat-tag">from 800 ₽</span><i aria-hidden="true"></i></button>
         <div class="cat-body" hidden><p>Soft and cosy, like a blanket and a hot mug of cocoa.</p><ul class="cat-prices"><li><span>whole sample, 2 ml</span><b>800 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Essential Parfums Ambre Latte">Order</button></div>
       </li>
       <li class="cat-item" data-g="him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Essential Parfums · <span class="cat-uni">unisex</span></small>Bois Impérial</span><span class="cat-tag">from 573 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Noble and woody.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 573 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Essential Parfums Bois Impérial">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Essential Parfums · <span class="cat-uni">unisex</span></small>Bois Impérial</span><span class="cat-tag" data-p="573" data-pre="from ">from 573 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>Noble and woody.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="573" data-pre="from ">from 573 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Essential Parfums Bois Impérial">Order</button></div>
       </li>
       <li class="cat-item" data-g="floral him uni">
         <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Ex Nihilo · <span class="cat-uni">unisex</span></small>Fleur Narcotique</span><span class="cat-tag">from 490 ₽</span><i aria-hidden="true"></i></button>
@@ -794,52 +782,52 @@ footer a:hover{color:#fff}
         <div class="cat-body" hidden><p>Dark and velvety, with a touch of mystery.</p><ul class="cat-prices"><li><span>whole sample, 1 ml</span><b>300 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Filippo Sorcinelli Ennui Noir">Order</button></div>
       </li>
       <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Filippo Sorcinelli · <span class="cat-uni">unisex</span></small>Notre-Dame Notte di Natale</span><span class="cat-tag">from 600 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Solemn and warm, like Christmas night.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 600 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Filippo Sorcinelli Notre-Dame Notte di Natale">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Filippo Sorcinelli · <span class="cat-uni">unisex</span></small>Notre-Dame Notte di Natale</span><span class="cat-tag" data-p="600" data-pre="from ">from 600 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>Solemn and warm, like Christmas night.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="600" data-pre="from ">from 600 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Filippo Sorcinelli Notre-Dame Notte di Natale">Order</button></div>
       </li>
       <li class="cat-item" data-g="floral him uni">
         <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Filippo Sorcinelli · <span class="cat-uni">unisex</span></small>Quando Rapita in Estasi</span><span class="cat-tag">from 300 ₽</span><i aria-hidden="true"></i></button>
         <div class="cat-body" hidden><p>Tender and sensual, like a moment of rapture.</p><ul class="cat-prices"><li><span>whole sample, 1 ml</span><b>300 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Filippo Sorcinelli Quando Rapita in Estasi">Order</button></div>
       </li>
       <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Filippo Sorcinelli · <span class="cat-uni">unisex</span></small>UNUM But Not Today</span><span class="cat-tag">from 600 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Deep and thoughtful, for a special mood.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 600 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Filippo Sorcinelli UNUM But Not Today">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Filippo Sorcinelli · <span class="cat-uni">unisex</span></small>UNUM But Not Today</span><span class="cat-tag" data-p="600" data-pre="from ">from 600 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>Deep and thoughtful, for a special mood.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="600" data-pre="from ">from 600 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Filippo Sorcinelli UNUM But Not Today">Order</button></div>
       </li>
       <li class="cat-item" data-g="warm him">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Giorgio Armani</small>Stronger With You</span><span class="cat-tag">from 590 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A warm, slightly sweet men’s scent, soft and charming.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 590 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Giorgio Armani Stronger With You">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Giorgio Armani</small>Stronger With You</span><span class="cat-tag" data-p="590" data-pre="from ">from 590 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A warm, slightly sweet men’s scent, soft and charming.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="590" data-pre="from ">from 590 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Giorgio Armani Stronger With You">Order</button></div>
       </li>
       <li class="cat-item" data-g="him">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Guerlain</small>Homme L&#x27;Eau</span><span class="cat-tag">from 390 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A fresh, light men’s scent for every day.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 390 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Guerlain Homme L&#x27;Eau">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Guerlain</small>Homme L&#x27;Eau</span><span class="cat-tag" data-p="390" data-pre="from ">from 390 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A fresh, light men’s scent for every day.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="390" data-pre="from ">from 390 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Guerlain Homme L&#x27;Eau">Order</button></div>
       </li>
       <li class="cat-item" data-g="fresh him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Jo Malone · <span class="cat-uni">unisex</span></small>Wood Sage &amp; Sea Salt</span><span class="cat-tag">from 700 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Fresh, like a walk by the sea.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 700 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Jo Malone Wood Sage &amp; Sea Salt">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Jo Malone · <span class="cat-uni">unisex</span></small>Wood Sage &amp; Sea Salt</span><span class="cat-tag" data-p="700" data-pre="from ">from 700 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>Fresh, like a walk by the sea.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="700" data-pre="from ">from 700 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Jo Malone Wood Sage &amp; Sea Salt">Order</button></div>
       </li>
       <li class="cat-item" data-g="fresh him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Juliette Has a Gun · <span class="cat-uni">unisex</span></small>Not a Perfume Superdose</span><span class="cat-tag">from 400 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A stronger take on "clean skin": just as light, but more noticeable and longer-lasting.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 400 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Juliette Has a Gun Not a Perfume Superdose">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Juliette Has a Gun · <span class="cat-uni">unisex</span></small>Not a Perfume Superdose</span><span class="cat-tag" data-p="400" data-pre="from ">from 400 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A stronger take on "clean skin": just as light, but more noticeable and longer-lasting.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="400" data-pre="from ">from 400 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Juliette Has a Gun Not a Perfume Superdose">Order</button></div>
       </li>
       <li class="cat-item" data-g="warm">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Kilian</small>Angels&#x27; Share</span><span class="cat-tag">from 1 200 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Warm and festive, like dessert on a winter evening with friends.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 1 200 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Kilian Angels&#x27; Share">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Kilian</small>Angels&#x27; Share</span><span class="cat-tag" data-p="1200" data-pre="from ">from 1 200 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>Warm and festive, like dessert on a winter evening with friends.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="1200" data-pre="from ">from 1 200 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Kilian Angels&#x27; Share">Order</button></div>
       </li>
       <li class="cat-item" data-g="fresh him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Le Labo · <span class="cat-uni">unisex</span></small>Another 13</span><span class="cat-tag">from 1 900 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Quiet and very personal, it feels like your own skin.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 1 900 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Le Labo Another 13">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Le Labo · <span class="cat-uni">unisex</span></small>Another 13</span><span class="cat-tag" data-p="1900" data-pre="from ">from 1 900 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>Quiet and very personal, it feels like your own skin.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="1900" data-pre="from ">from 1 900 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Le Labo Another 13">Order</button></div>
       </li>
       <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Maison Margiela · <span class="cat-uni">unisex</span></small>Replica By the Fireplace</span><span class="cat-tag">from 790 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Warm and cosy, like an evening by the fire in a country house.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 790 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Maison Margiela Replica By the Fireplace">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Maison Margiela · <span class="cat-uni">unisex</span></small>Replica By the Fireplace</span><span class="cat-tag" data-p="790" data-pre="from ">from 790 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>Warm and cosy, like an evening by the fire in a country house.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="790" data-pre="from ">from 790 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Maison Margiela Replica By the Fireplace">Order</button></div>
       </li>
       <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Mancera · <span class="cat-uni">unisex</span></small>Aoud Café</span><span class="cat-tag">from 490 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Sweet and cosy, like an evening in your favourite coffee shop.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Mancera Aoud Café">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Mancera · <span class="cat-uni">unisex</span></small>Aoud Café</span><span class="cat-tag" data-p="490" data-pre="from ">from 490 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>Sweet and cosy, like an evening in your favourite coffee shop.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="490" data-pre="from ">from 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Mancera Aoud Café">Order</button></div>
       </li>
       <li class="cat-item" data-g="warm him uni">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Mancera · <span class="cat-uni">unisex</span></small>Aoud Orchid</span><span class="cat-tag">from 490 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Warm, dense and sweet. For cold evenings and anyone who loves a noticeable trail.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Mancera Aoud Orchid">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Mancera · <span class="cat-uni">unisex</span></small>Aoud Orchid</span><span class="cat-tag" data-p="490" data-pre="from ">from 490 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>Warm, dense and sweet. For cold evenings and anyone who loves a noticeable trail.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="490" data-pre="from ">from 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Mancera Aoud Orchid">Order</button></div>
       </li>
       <li class="cat-item" data-g="floral">
         <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Montale</small>Roses Musk</span><span class="cat-tag">from 290 ₽</span><i aria-hidden="true"></i></button>
@@ -850,36 +838,36 @@ footer a:hover{color:#fff}
         <div class="cat-body" hidden><p>Dark, dense and bold. For those who are not afraid of a noticeable scent.</p><ul class="cat-prices"><li><span>whole sample, 1 ml</span><b>800 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Nasomatto Black Afgano">Order</button></div>
       </li>
       <li class="cat-item" data-g="fresh">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>RudRoss</small>Montana</span><span class="cat-tag">from 490 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Calm and clean. The scent of someone who has it all together.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: RudRoss Montana">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>RudRoss</small>Montana</span><span class="cat-tag" data-p="490" data-pre="from ">from 490 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>Calm and clean. The scent of someone who has it all together.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="490" data-pre="from ">from 490 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: RudRoss Montana">Order</button></div>
       </li>
       <li class="cat-item" data-g="warm">
         <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>RudRoss</small>Vanilla Love</span><span class="cat-tag">from 390 ₽</span><i aria-hidden="true"></i></button>
         <div class="cat-body" hidden><p>Sweet and cosy, like a favourite dessert.</p><ul class="cat-prices"><li><span>whole sample, 2 ml</span><b>390 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: RudRoss Vanilla Love">Order</button></div>
       </li>
       <li class="cat-item" data-g="warm">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Yves Saint Laurent</small>Black Opium</span><span class="cat-tag">from 890 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>Sweet and energising. For evenings and dates.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 890 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Yves Saint Laurent Black Opium">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Yves Saint Laurent</small>Black Opium</span><span class="cat-tag" data-p="890" data-pre="from ">from 890 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>Sweet and energising. For evenings and dates.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="890" data-pre="from ">from 890 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Yves Saint Laurent Black Opium">Order</button></div>
       </li>
       <li class="cat-item" data-g="floral">
         <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Zielinski &amp; Rozen</small>Powder</span><span class="cat-tag">from 290 ₽</span><i aria-hidden="true"></i></button>
         <div class="cat-body" hidden><p>Soft and gentle.</p><ul class="cat-prices"><li><span>whole sample, 2 ml</span><b>290 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Zielinski &amp; Rozen Powder">Order</button></div>
       </li>
       <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Лэтуаль · Letoile</small>Belochka</span><span class="cat-tag">from 100 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A juicy, tender floral-fruity scent with pear and red berries.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 100 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Лэтуаль · Letoile Belochka">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Лэтуаль · Letoile</small>Belochka</span><span class="cat-tag" data-p="100" data-pre="from ">from 100 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A juicy, tender floral-fruity scent with pear and red berries.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="100" data-pre="from ">from 100 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Лэтуаль · Letoile Belochka">Order</button></div>
       </li>
       <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Новая Заря · Nouvelle Etoile</small>Злато Скифов · Or des Scythes</span><span class="cat-tag">from 70 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A classic with history: warm, refined and a little vintage.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 70 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Новая Заря · Nouvelle Etoile Злато Скифов · Or des Scythes">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Новая Заря · Nouvelle Etoile</small>Злато Скифов · Or des Scythes</span><span class="cat-tag" data-p="70" data-pre="from ">from 70 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A classic with history: warm, refined and a little vintage.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="70" data-pre="from ">from 70 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Новая Заря · Nouvelle Etoile Злато Скифов · Or des Scythes">Order</button></div>
       </li>
       <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Новая Заря · Nouvelle Etoile</small>Красная Москва · Krasnaya Moskva</span><span class="cat-tag">from 70 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>A legendary classic with a century of history, festive and recognisable.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 70 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Новая Заря · Nouvelle Etoile Красная Москва · Krasnaya Moskva">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Новая Заря · Nouvelle Etoile</small>Красная Москва · Krasnaya Moskva</span><span class="cat-tag" data-p="70" data-pre="from ">from 70 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>A legendary classic with a century of history, festive and recognisable.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="70" data-pre="from ">from 70 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Новая Заря · Nouvelle Etoile Красная Москва · Krasnaya Moskva">Order</button></div>
       </li>
       <li class="cat-item" data-g="floral">
-        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Новая Заря · Nouvelle Etoile</small>Кузнецкий мост · Kuznetsky Most</span><span class="cat-tag">from 100 ₽</span><i aria-hidden="true"></i></button>
-        <div class="cat-body" hidden><p>An elegant floral scent with iris and lily of the valley, a little vintage.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b>from 100 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Новая Заря · Nouvelle Etoile Кузнецкий мост · Kuznetsky Most">Order</button></div>
+        <button type="button" class="cat-head" aria-expanded="false"><span class="cat-name"><small>Новая Заря · Nouvelle Etoile</small>Кузнецкий мост · Kuznetsky Most</span><span class="cat-tag" data-p="100" data-pre="from ">from 100 ₽</span><i aria-hidden="true"></i></button>
+        <div class="cat-body" hidden><p>An elegant floral scent with iris and lily of the valley, a little vintage.</p><ul class="cat-prices"><li><span>decant from 2 ml</span><b data-p="100" data-pre="from ">from 100 ₽</b></li></ul><button class="btn btn-main js-contact" aria-haspopup="true" aria-expanded="false" data-hint="Send the name of the fragrance and the volume you need: Новая Заря · Nouvelle Etoile Кузнецкий мост · Kuznetsky Most">Order</button></div>
       </li>
     </ul>
     <div class="cat-more"><button type="button" class="btn btn-ghost" id="catmore" data-more="Show all fragrances" data-less="Show less">Show all fragrances</button></div>
@@ -927,7 +915,7 @@ footer a:hover{color:#fff}
       <div><h3>Delivery</h3><p>In person by arrangement in Saint Petersburg. Across Russia by CDEK, Yandex Delivery, 5Post and Russian Post, as well as via Ozon and Wildberries.</p></div>
     </div>
     <div class="trust">
-      <div><h3>Originals only</h3><p>We work only with original fragrances in every format, from full-size bottles to the decants in our advent calendars and boxes.</p></div>
+      <div><h3>Originals only</h3><p>We work only with original fragrances in every format, from full-size bottles to the decants in our boxes.</p></div>
       <div><h3>Simple words</h3><p>We talk about fragrances in an easy, clear way: the mood of a scent, how it unfolds on the skin and what to wear it with.</p></div>
     </div>
   </div>
@@ -949,6 +937,7 @@ footer a:hover{color:#fff}
 </section>
 
 </main>
+<script src="/sale.js?v=1"></script><script>SALE.apply()</script>
 
 <footer>
   <div class="wrap">
@@ -975,21 +964,6 @@ footer a:hover{color:#fff}
 </div>
 
 <script>
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
-  document.getElementById('v-neyo').hidden=b.dataset.tab!=='neyo';
-  document.getElementById('v-nego').hidden=b.dataset.tab!=='nego';
-  document.querySelectorAll('.swipe').forEach((x,i)=>{if(i<2)x.hidden=(i===0)===(b.dataset.tab==='nego')});
-}));
-document.querySelectorAll('.card.niche').forEach(card=>{
-  card.querySelectorAll('.choose button').forEach(b=>b.addEventListener('click',()=>{
-    const v=b.dataset.v;
-    card.querySelectorAll('.choose button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    card.querySelectorAll('.va').forEach(li=>li.hidden=v!=='a');
-    card.querySelectorAll('.vb').forEach(li=>li.hidden=v!=='b');
-    const img=card.querySelector('.pic img'); img.src=img.dataset[v];
-  }));
-});
 const cp=document.getElementById('cpop'),hint=document.getElementById('cpop-hint');let cur=null;
 const close=()=>{cp.hidden=true;if(cur)cur.setAttribute('aria-expanded',false);cur=null};
 const place=t=>{const r=t.getBoundingClientRect(),w=cp.offsetWidth,h=cp.offsetHeight,vw=innerWidth,vh=innerHeight;
@@ -1034,13 +1008,6 @@ bs.forEach(b=>{b.addEventListener('click',()=>set(b,!b.classList.contains('open'
 })();
 (()=>{const hs=document.querySelector('.hero-show');if(!hs)return;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const adv=document.getElementById('heroAdv'),V={"neyo": ["../img/box/neyo-1.webp?v=4", "../img/box/neyo-3.webp?v=4", "Closed advent calendar for her: pink box with a burgundy sticker", "Advent calendar for her open: seven numbered little boxes", "Open the advent calendar for her"], "nego": ["../img/box/nego-1.webp?v=5", "../img/box/nego-3.webp?v=4", "Closed advent calendar for him: black box with a red sticker", "Advent calendar for him open: seven black numbered boxes", "Open the advent calendar for him"]};
-hs.querySelectorAll('.hs-sw button').forEach(btn=>btn.addEventListener('click',()=>{const v=V[btn.dataset.v];if(btn.getAttribute('aria-pressed')==='true')return;
- hs.querySelectorAll('.hs-sw button').forEach(x=>x.setAttribute('aria-pressed',x===btn));
- const [cl,op]=[adv.querySelector('.cl'),adv.querySelector('.op')];const was=adv.classList.contains('open');adv.classList.add('sw');
- setTimeout(()=>{cl.src=v[0];op.src=v[1];cl.alt=v[2];op.alt=v[3];adv.setAttribute('aria-label',v[4]);(cl.decode?cl.decode():Promise.resolve()).catch(()=>{}).then(()=>adv.classList.remove('sw'))},250);
- if(was){adv.classList.remove('open');adv.setAttribute('aria-pressed',false)}}));
-if(!matchMedia('(max-width:860px)').matches)addEventListener('load',()=>setTimeout(()=>Object.values(V).forEach(v=>[v[0],v[1]].forEach(u=>{const im=new Image();im.src=u})),1500));
 const tr=document.getElementById('heroShelf');if(!tr)return;
  if(!tr.children.length){hs.querySelector('.hs-shelf').hidden=true;return}
  tr.innerHTML+=tr.innerHTML.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');
@@ -1066,5 +1033,11 @@ const tr=document.getElementById('heroShelf');if(!tr)return;
   requestAnimationFrame(tick)};requestAnimationFrame(tick);
 })();
 </script>
+<script>(()=>{const bs=document.querySelectorAll('.pick-b button'),items=[...document.querySelectorAll('.bc[data-t]')],gs=document.querySelectorAll('.bc-g'),out=document.querySelector('.pick-s');if(!bs.length)return;
+const say={};
+bs.forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.f;let n=0;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+items.forEach(d=>{const t=d.dataset.t.split(' '),per=t[0]==='all',ok=p==='all'||per||t.includes(p);d.hidden=!ok;if(ok&&!per)n++});
+gs.forEach(g=>{g.hidden=![...g.querySelectorAll('.bc')].some(d=>!d.hidden);g.querySelector('.bc-row').scrollLeft=0});
+if(out)out.textContent=p==='all'?'':n+(n===1?' box':' boxes')}))})();</script>
 </body>
 </html>

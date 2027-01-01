@@ -61,7 +61,7 @@ ICON = ('<svg viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width
 HEADER = f"""<header>
   <div class="wrap">
 {BACK}    <a class="logo" href="/" aria-label="Тут твой аромат, на главную">{ICON}<span class="lockup"><i aria-hidden="true">тут</i>ТВОЙ АРОМАТ</span></a>
-    <nav><a href="/#advent">Адвенты</a><a href="/#boxes">Боксы</a><a href="/#catalog">Каталог</a><a class="keep" href="/blog/">Блог</a></nav>
+    <nav><a href="/#boxes">Боксы</a><a href="/#catalog">Каталог</a><a class="keep" href="/blog/">Блог</a></nav>
   </div>
 </header>"""
 
@@ -76,7 +76,7 @@ FOOTER = """<footer>
 
 CTA = """<div class="cta">
   <h2>Подберём аромат под вас</h2>
-  <p>Расскажите, кому выбираете подарок и что этот человек любит, и мы предложим варианты: распив, бокс или адвент. Подбор бесплатный.</p>
+  <p>Расскажите, кому выбираете подарок и что этот человек любит, и мы предложим варианты: распив, бокс или полный флакон. Подбор бесплатный.</p>
   <a class="btn" href="https://ig.me/m/tut_tvoy_aromat" target="_blank" rel="noopener">Напишите нам в директ</a>
 </div>"""
 
